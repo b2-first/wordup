@@ -204,16 +204,9 @@ addEventListener('resize', () => moveLens(false));
   nav.addEventListener('pointerup', end); nav.addEventListener('pointercancel', end);
   nav.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
 })();
-/* theme: day (7:00–19:00) = poster, evening/night = terminal.
-   The button flips to the other look; a manual pick lasts until the next 7:00/19:00 switch, then auto resumes. */
-const THEME_KEY = 'wordup.theme.v2';
-const autoTheme = () => { const h = new Date().getHours(); return h >= 7 && h < 19 ? 'day' : 'night'; };
-const nextSwitch = () => { const d = new Date(), h = d.getHours(); const n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (h >= 19 ? 1 : 0), h >= 7 && h < 19 ? 19 : 7); return n.getTime(); };
-function manualTheme() {
-  try { const o = JSON.parse(localStorage.getItem(THEME_KEY)); if (o && (o.t === 'day' || o.t === 'night') && Date.now() < o.until) return o.t; } catch { }
-  return null;
-}
-const currentTheme = () => manualTheme() || autoTheme();
+/* theme: light («Пиксель-постер») by default; the button switches to dark («Терминал») and the choice is remembered. */
+const THEME_KEY = 'wordup.theme.v3';
+const currentTheme = () => { try { return localStorage.getItem(THEME_KEY) === 'night' ? 'night' : 'day'; } catch { return 'day'; } };
 function applyTheme() {
   const t = currentTheme();
   if (document.documentElement.dataset.theme !== t) { document.documentElement.dataset.theme = t; if ($('#hud') && DATA) renderHud(); }
@@ -221,12 +214,11 @@ function applyTheme() {
 }
 function toggleTheme() {
   const next = currentTheme() === 'day' ? 'night' : 'day';
-  try { if (next === autoTheme()) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, JSON.stringify({ t: next, until: nextSwitch() })); } catch { }
+  try { if (next === 'day') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, 'night'); } catch { }
   const root = document.documentElement; root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 500);
   applyTheme(); renderHud();
-  toast(next === autoTheme() ? 'Снова по времени: днём светлая, вечером тёмная' : (next === 'day' ? 'Светлая тема' : 'Тёмная тема') + ' до ' + (new Date(nextSwitch()).getHours() === 7 ? '7:00' : '19:00'));
+  toast(next === 'day' ? 'Светлая тема' : 'Тёмная тема');
 }
-setInterval(applyTheme, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) applyTheme(); });
 
 function renderHud() {
