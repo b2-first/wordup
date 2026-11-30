@@ -122,12 +122,8 @@ function clipQuery(it) {
   s = parts.sort((a, b) => b.length - a.length)[0] || s;
   return s.replace(/^to\s+/i, '').replace(/^[\s,.;:!?—–-]+|[\s,.;:!?—–-]+$/g, '').replace(/\s+/g, ' ');
 }
-function clips(it) {
-  const q = encodeURIComponent(clipQuery(it));
-  return `<details class="clips"><summary class="btn sm">${px('film', 12)} в фильмах</summary><div class="menu">
-    <a href="https://www.playphrase.me/#/search?q=${q}" target="_blank" rel="noopener">PlayPhrase<span>короткие отрывки из фильмов</span></a>
-    <a href="https://getyarn.io/yarn-find?text=${q}" target="_blank" rel="noopener">Yarn<span>клипы из фильмов и сериалов</span></a>
-    <a href="https://youglish.com/pronounce/${q}/english" target="_blank" rel="noopener">YouGlish<span>как говорят на YouTube</span></a></div></details>`;
+function clips(it) { // real film clips with this phrase: PlayPhrase only (the user found it the most useful)
+  return `<a class="btn sm" href="https://www.playphrase.me/#/search?q=${encodeURIComponent(clipQuery(it))}" target="_blank" rel="noopener">${px('film', 12)} в фильмах</a>`;
 }
 function markEx(ex, it) {
   const t = esc(ex);
@@ -581,9 +577,7 @@ document.addEventListener('click', e => {
     if (b.dataset.act === 'dict') addToDict(id); else { removeFromDict(id); toast('Убрано из словаря'); }
     b.outerHTML = dictBtn(id);
   }
-  document.querySelectorAll('details.clips[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.clips[open]').forEach(d => { d.open = false; }); });
 
 /* ---------- router ---------- */
 let lastRoute = null;
