@@ -481,3 +481,26 @@ html.ios .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* computers: quiet bookmark hint instead of an install card */
 .foot.bm{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:12px}
 .foot.bm kbd{font:600 11px/1 var(--mono);padding:3px 5px;color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--track)}
+
+/* ================= picture stickers ================= */
+.sticker{display:block;padding:6px 6px 16px;background:#fff;border:0;cursor:default;flex:none;
+  box-shadow:0 0 0 2px var(--line),5px 5px 0 0 var(--cta-sh);rotate:-4deg;animation:stickin .6s var(--spring) both}
+:root:not([data-theme="day"]) .sticker{background:#e9fff0;box-shadow:0 0 0 2px var(--frame-hot),0 0 22px rgba(61,255,127,.25)}
+.sticker img{display:block;width:100%;height:auto;aspect-ratio:400/560;object-fit:cover}
+@keyframes stickin{from{opacity:0;scale:.7;rotate:8deg}to{opacity:1;scale:1;rotate:-4deg}}
+@keyframes wiggle{0%{rotate:-4deg;scale:1}30%{rotate:5deg;scale:1.08}60%{rotate:-7deg;scale:.97}100%{rotate:-4deg;scale:1}}
+.sticker.wiggle{animation:wiggle .5s var(--ease)}
+button.sticker{cursor:pointer}
+button.sticker:active{scale:.95}
+.today-top{display:flex;gap:14px;align-items:flex-start}
+.today-txt{display:grid;gap:12px;min-width:0;flex:1}
+.sticker.corner{width:86px;margin:-4px -2px 0 0}
+@media (min-width:600px){.sticker.corner{width:110px}}
+.sticker.mid{width:min(190px,55%);justify-self:center;margin:6px 0 10px;rotate:3deg;animation-name:stickin2}
+@keyframes stickin2{from{opacity:0;scale:.7;rotate:-8deg}to{opacity:1;scale:1;rotate:3deg}}
+.sticker.reward{width:min(210px,60%);margin:0 0 6px}
+.done .streak{display:flex;align-items:center;gap:8px}
+.done .streak b{font-size:44px}
+.empty p b{color:var(--ink)}
+.empty{max-width:520px;justify-self:center;width:100%}
+@media (prefers-reduced-motion:reduce){.sticker{rotate:-4deg}}

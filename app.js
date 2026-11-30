@@ -43,6 +43,15 @@ const px = (name, size = 16, color = 'currentColor') => {
   return `<svg class="px" viewBox="0 0 8 8" width="${size}" height="${size}" fill="${color}" aria-hidden="true"><path d="${ICON_CACHE[name]}"/></svg>`;
 };
 
+/* ---------- pictures: small «stickers» that make the site feel alive ---------- */
+const PICS = [
+  { src: 'img/cat-nihao.webp', alt: 'Три котика и надпись «nihao»' },
+  { src: 'img/cat-bike.webp', alt: 'Кот едет на старинном велосипеде, надпись «Destination unknown»' },
+  { src: 'img/cat-table.webp', alt: 'Кот за столом с рождественским пудингом и кексами' }
+];
+const sticker = (i, cls = '', tag = 'div') => `<${tag} class="sticker ${cls}"${tag === 'button' ? ' type="button" data-pic aria-label="Следующая картинка"' : ''}><img src="${PICS[i].src}" alt="${PICS[i].alt}" width="400" height="560" decoding="async"></${tag}>`;
+let picShift = 0; // taps on the home sticker step through the set
+
 /* ---------- storage ---------- */
 const DICT_KEY = 'wordup.mydict.v1', STATS_KEY = 'wordup.stats.v1';
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch { return d; } };
@@ -240,12 +249,15 @@ PAGES.home = main => {
   const done = r.done;
   main.innerHTML = `
     <section class="today frame">
-      <div class="prompt">сегодня · ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</div>
+      <div class="today-top"><div class="today-txt">
+        <div class="prompt">сегодня · ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</div>
+        ${done
+          ? `<h1>Норма на сегодня есть</h1><p class="lead">${plural(r.cards, 'карточка', 'карточки', 'карточек')} и ${plural(r.chal, 'фраза', 'фразы', 'фраз')}. Серия: ${plural(curStreak(), 'день', 'дня', 'дней')} подряд.</p>`
+          : `<h1>5 минут английского</h1><p class="lead">Слово дня, ${due ? plural(Math.min(due, GOAL_CARDS), 'карточка', 'карточки', 'карточек') + ' на повторение' : 'новые слова'} и одна фраза, которую нужно прокачать.</p>`}
+      </div>${sticker((hash(today() + ':pic') + picShift) % PICS.length, 'corner', 'button')}</div>
       ${done
-        ? `<h1>Норма на сегодня есть</h1><p class="lead">${plural(r.cards, 'карточка', 'карточки', 'карточек')} и ${plural(r.chal, 'фраза', 'фразы', 'фраз')}. Серия: ${plural(curStreak(), 'день', 'дня', 'дней')} подряд.</p>
-           <div class="row"><a class="btn pri big" href="#today">${px('play', 14)} Ещё 5 минут</a></div>`
-        : `<h1>5 минут английского</h1><p class="lead">Слово дня, ${due ? plural(Math.min(due, GOAL_CARDS), 'карточка', 'карточки', 'карточек') + ' на повторение' : 'новые слова'} и одна фраза, которую нужно прокачать.</p>
-           <div class="meter" aria-label="Прогресс дня"><i style="width:${Math.min(100, Math.round(r.cards / GOAL_CARDS * 100))}%"></i></div>
+        ? `<div class="row"><a class="btn pri big" href="#today">${px('play', 14)} Ещё 5 минут</a></div>`
+        : `<div class="meter" aria-label="Прогресс дня"><i style="width:${Math.min(100, Math.round(r.cards / GOAL_CARDS * 100))}%"></i></div>
            <div class="row"><a class="btn pri big" href="#today">${px('play', 14)} ${r.cards ? 'Продолжить' : 'Начать'}</a></div>`}
     </section>
     <div id="install">${installCard()}</div>
@@ -298,7 +310,7 @@ const rowHtml = it => `<div class="ri${inDict(it.id) ? ' in' : ''}" data-id="${e
     <div class="rb"><div class="rbi"></div></div></div>`;
 const groupHtml = (title, sub, rows) => `<section class="grp"><h2>${title}${sub !== '' && sub != null ? ` <small>${sub}</small>` : ''}</h2><div class="rows">${rows}</div></section>`;
 const countLine = n => `<p class="count">${plural(n, 'результат', 'результата', 'результатов')}</p>`;
-const emptyLine = `<div class="empty"><p>Ничего не нашлось.</p><button type="button" class="btn sm" data-reset>Сбросить поиск и фильтры</button></div>`;
+const emptyLine = `<div class="empty">${sticker(1, 'mid')}<p><b>Ничего не нашлось.</b> Такого слова пока нет в базе.</p><button type="button" class="btn sm" data-reset>Сбросить поиск и фильтры</button></div>`;
 
 function catalog(main, sec, o) {
   const active = () => (o.keys || []).filter(k => F[k] !== F_DEFAULT[k]).length;
@@ -449,7 +461,7 @@ PAGES.today = main => {
     onFinish: res => chalStep(main, chal, () => {
       const first = markDayDone();
       const good = res.filter(Boolean).length;
-      main.innerHTML = `<section class="done frame">${px('flame', 48, 'var(--warn)')}<b>${curStreak()}</b>
+      main.innerHTML = `<section class="done frame">${sticker(0, 'reward')}<div class="streak">${px('flame', 30, 'var(--warn)')}<b>${curStreak()}</b></div>
         <h2>${first ? plural(curStreak(), 'день', 'дня', 'дней') + ' подряд' : 'Отлично, ещё подход'}</h2>
         <p class="lead">${good} из ${res.length} вспомнил${first ? ' · +10 XP за день' : ''}. Завтра будут новые слова и повторение этих.</p>
         <div class="row center"><a class="btn pri" href="#today">${px('play', 14)} Ещё 5 минут</a><a class="btn" href="#home">Готово</a></div></section>`;
@@ -584,7 +596,8 @@ PAGES.dict = main => {
       <div><div class="w">${esc(it.en)}</div><div class="r">${esc(it.ru)}</div></div>
       <button class="btn sm" data-del="${esc(id)}" aria-label="Убрать «${esc(it.en)}» из словаря">${px('trash', 12)}</button>
       <div class="meta"><span class="tag st-${e.status}">${ST[e.status]}</span><span class="boxes" title="Коробка ${e.box} из 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= e.box ? 'f' : ''}"></i>`).join('')}</span><span class="count">${e.status === 'known' ? 'выучено' : e.due <= today() ? 'повторить сегодня' : 'повтор ' + new Date(e.due + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}</span><span class="tag mute">${KIND_LABEL[it.kind]}</span></div></div>`; }).join('')
-      : `<p class="empty">${ent.length ? 'Таких слов нет.' : 'Словарь пуст. Нажимай «в словарь» на любой карточке в Базе, или просто пройди «Сегодня»: новые слова попадут сюда сами.'}</p>`;
+      : ent.length ? `<p class="empty">Таких слов нет.</p>`
+      : `<div class="empty">${sticker(2, 'mid')}<p><b>Словарь голодный.</b> Покорми его: нажимай «в словарь» на карточках в Базе или пройди «Сегодня», и новые слова попадут сюда сами.</p><a class="btn pri" href="#today">${px('play', 14)} Пройти «Сегодня»</a></div>`;
   };
   drawList();
   main.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; D.st = b.dataset.st; PAGES.dict(main); });
@@ -645,6 +658,8 @@ addEventListener('appinstalled', () => { installEvt = null; refreshInstall(); to
 
 document.addEventListener('click', e => {
   if (e.target.closest('[data-theme-btn]')) return toggleTheme();
+  const pic = e.target.closest('[data-pic]');
+  if (pic) { picShift++; const i = (hash(today() + ':pic') + picShift) % PICS.length, img = pic.querySelector('img'); img.src = PICS[i].src; img.alt = PICS[i].alt; pic.classList.remove('wiggle'); void pic.offsetWidth; pic.classList.add('wiggle'); return; }
   if (e.target.closest('[data-install]') && installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); ev.userChoice.finally(refreshInstall); return; }
   if (e.target.closest('[data-install-x]')) { try { localStorage.setItem(INSTALL_KEY, today()); } catch { } route(); toast('Установить можно внизу главной'); return; }
   if (e.target.closest('[data-install-show]')) { try { localStorage.removeItem(INSTALL_KEY); } catch { } route(); return; }
