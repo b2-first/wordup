@@ -80,10 +80,10 @@ p{margin:0}
 .hud>span,.hud>button{display:flex;align-items:center;gap:6px;padding:7px 9px;background:var(--chip-bg);border:0}
 .hud .xp{color:var(--xp)}.hud .st{color:var(--fill)}
 :root[data-theme="day"] .hud .st{color:var(--xp)}
-.hud .theme{cursor:pointer;color:var(--dim)}
-:root[data-theme="day"] .hud .theme{color:var(--xp)}
+.hud .theme{cursor:pointer;color:var(--ink);font:inherit;box-shadow:inset 0 0 0 2px var(--frame-hot)}
+:root[data-theme="day"] .hud .theme{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 2px var(--line)}
 .hud .theme:hover{color:var(--ink)}
-:root[data-theme="day"] .hud .theme:hover{color:#fff}
+:root[data-theme="day"] .hud .theme:hover{background:var(--fill);color:var(--on-fill)}
 /* bottom tab bar on phones (thumb zone), top row on wide screens */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
@@ -215,6 +215,8 @@ mark{background:var(--mark-bg);color:var(--mark-fg);font-weight:700;padding:0 2p
 .wod .from s{text-decoration-color:var(--red);text-decoration-thickness:2px}
 .wod .word{font:700 clamp(40px,10vw,64px)/1 var(--pixel);color:var(--hi);text-shadow:0 0 14px var(--glow);overflow-wrap:anywhere}
 .wod .ru{font-size:16px}
+/* blinking terminal cursor after the big word, like typing */
+.wod .word::after,.flash .a::after{content:"_";margin-left:.04em;animation:blink 1s steps(1) infinite}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .tile{display:grid;gap:8px;align-content:start;padding:14px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .12s steps(2)}
 .tile:hover{--bd:var(--acc);transform:translate(-2px,-2px)}
@@ -285,6 +287,6 @@ mark{background:var(--mark-bg);color:var(--mark-fg);font-weight:700;padding:0 2p
   .chips .k{min-width:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){
-  .logo i,.boot::after{animation:none}
+  .logo i,.boot::after,.wod .word::after,.flash .a::after{animation:none}
   .tile{transition:none}
 }

@@ -168,27 +168,33 @@ function renderNav(route) {
   const act = BASE_ROUTES.includes(route) ? 'upgrade' : route === 'today' ? 'home' : route;
   $('#nav').innerHTML = NAV.map(([r, ic, t]) => `<a href="#${r}" class="${r === act ? 'on' : ''}"${r === act ? ' aria-current="page"' : ''}>${px(ic, 16)}<span>${t}</span></a>`).join('');
 }
-/* theme: day (7:00–19:00) = poster, evening/night = terminal; manual override cycles auto → day → night */
-const THEME_KEY = 'wordup.theme';
-const themeMode = () => { try { const m = localStorage.getItem(THEME_KEY); return m === 'day' || m === 'night' ? m : 'auto'; } catch { return 'auto'; } };
+/* theme: day (7:00–19:00) = poster, evening/night = terminal.
+   The button flips to the other look; a manual pick lasts until the next 7:00/19:00 switch, then auto resumes. */
+const THEME_KEY = 'wordup.theme.v2';
 const autoTheme = () => { const h = new Date().getHours(); return h >= 7 && h < 19 ? 'day' : 'night'; };
+const nextSwitch = () => { const d = new Date(), h = d.getHours(); const n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (h >= 19 ? 1 : 0), h >= 7 && h < 19 ? 19 : 7); return n.getTime(); };
+function manualTheme() {
+  try { const o = JSON.parse(localStorage.getItem(THEME_KEY)); if (o && (o.t === 'day' || o.t === 'night') && Date.now() < o.until) return o.t; } catch { }
+  return null;
+}
+const currentTheme = () => manualTheme() || autoTheme();
 function applyTheme() {
-  const m = themeMode(), t = m === 'auto' ? autoTheme() : m;
-  if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t;
+  const t = currentTheme();
+  if (document.documentElement.dataset.theme !== t) { document.documentElement.dataset.theme = t; if ($('#hud') && DATA) renderHud(); }
   const c = document.querySelector('meta[name=theme-color]'); if (c) c.content = t === 'day' ? '#d9f99d' : '#06100a';
 }
-const THEME_TXT = { auto: 'Тема: днём светлая, вечером тёмная', day: 'Тема: всегда светлая', night: 'Тема: всегда тёмная' };
-function cycleTheme() {
-  const next = { auto: 'day', day: 'night', night: 'auto' }[themeMode()];
-  try { if (next === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, next); } catch { }
-  applyTheme(); renderHud(); toast(THEME_TXT[next]);
+function toggleTheme() {
+  const next = currentTheme() === 'day' ? 'night' : 'day';
+  try { if (next === autoTheme()) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, JSON.stringify({ t: next, until: nextSwitch() })); } catch { }
+  applyTheme(); renderHud();
+  toast(next === autoTheme() ? 'Снова по времени: днём светлая, вечером тёмная' : (next === 'day' ? 'Светлая тема' : 'Тёмная тема') + ' до ' + (new Date(nextSwitch()).getHours() === 7 ? '7:00' : '19:00'));
 }
 setInterval(applyTheme, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) applyTheme(); });
 
 function renderHud() {
-  const s = curStreak(), m = themeMode();
-  $('#hud').innerHTML = `<span class="st" title="Дней подряд">${px('flame', 12)} ${s}</span><span class="xp" title="Очки опыта">${px('bolt', 12)} ${STATS.xp} XP</span><button class="theme" data-theme-btn title="${THEME_TXT[m]}" aria-label="${THEME_TXT[m]}. Нажми, чтобы сменить">${px(m === 'auto' ? 'auto' : m === 'day' ? 'sun' : 'moon', 12)}</button>`;
+  const s = curStreak(), t = currentTheme(), other = t === 'day' ? 'тёмную' : 'светлую';
+  $('#hud').innerHTML = `<span class="st" title="Дней подряд">${px('flame', 12)} ${s}</span><span class="xp" title="Очки опыта">${px('bolt', 12)} ${STATS.xp} XP</span><button class="theme" data-theme-btn aria-label="Сейчас ${t === 'day' ? 'светлая' : 'тёмная'} тема. Включить ${other}">${px(t === 'day' ? 'moon' : 'sun', 12)}<span>${t === 'day' ? 'ночь' : 'день'}</span></button>`;
 }
 let toastT;
 function toast(msg) {
@@ -540,7 +546,7 @@ PAGES.dict = main => {
 
 /* ---------- global clicks: add to dictionary, close clip menus ---------- */
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-theme-btn]')) return cycleTheme();
+  if (e.target.closest('[data-theme-btn]')) return toggleTheme();
   const b = e.target.closest('[data-act]');
   if (b) {
     const id = b.dataset.id;
