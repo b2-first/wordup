@@ -144,18 +144,6 @@ const dictBtn = id => inDict(id)
   ? `<button class="btn sm on" data-act="undict" data-id="${esc(id)}" aria-pressed="true">${px('check', 12)} в словаре</button>`
   : `<button class="btn sm" data-act="dict" data-id="${esc(id)}" aria-pressed="false">${px('plus', 12)} в словарь</button>`;
 
-function cardHtml(it, opts = {}) {
-  return `<article class="card">
-    ${opts.noTitle ? '' : `<div class="en">${esc(it.en)}</div>`}
-    <div class="tags">${lvTag(it.level)}${useTags(it.use)}${it.register ? `<span class="tag mute">${REG[it.register]}</span>` : ''}${it.tasks ? it.tasks.map(t => `<span class="tag mute">${TASKS[t]}</span>`).join('') : ''}</div>
-    <div class="ru">${esc(it.ru)}</div>
-    ${it.meaning ? `<div class="mean">${esc(it.meaning)}</div>` : ''}
-    ${it.colloc ? `<div class="col">сочетание: <b>${esc(it.colloc)}</b></div>` : ''}
-    ${it.example ? `<div class="ex">${markEx(it.example, it)}</div>` : ''}
-    ${noteHtml(it.note)}
-    <div class="acts">${dictBtn(it.id)}${clips(it)}</div>
-  </article>`;
-}
 
 /* ---------- shell ---------- */
 const NAV = [['home', 'cal', 'Сегодня'], ['upgrade', 'grid', 'База'], ['train', 'card', 'Учить'], ['dict', 'book', 'Словарь'], ['chal', 'spark', 'Фраза']];
@@ -182,6 +170,7 @@ function applyTheme() {
 function toggleTheme() {
   const next = currentTheme() === 'day' ? 'night' : 'day';
   try { if (next === autoTheme()) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, JSON.stringify({ t: next, until: nextSwitch() })); } catch { }
+  const root = document.documentElement; root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 500);
   applyTheme(); renderHud();
   toast(next === autoTheme() ? 'Снова по времени: днём светлая, вечером тёмная' : (next === 'day' ? 'Светлая тема' : 'Тёмная тема') + ' до ' + (new Date(nextSwitch()).getHours() === 7 ? '7:00' : '19:00'));
 }
@@ -195,7 +184,7 @@ function renderHud() {
 let toastT;
 function toast(msg) {
   let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 1800);
+  t.textContent = msg; requestAnimationFrame(() => t.classList.add('show')); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1900);
 }
 
 /* ---------- pages ---------- */
@@ -237,59 +226,100 @@ PAGES.home = main => {
     ${!isStandalone() && installHidden() ? `<p class="foot"><button class="linkish" data-install-show>Установить WordUp на рабочий стол</button></p>` : ''}`;
 };
 
-/* --- catalog (База) --- */
+/* --- catalog (База): compact rows, tap opens the details in place, filters behind one button --- */
 const F = { q: '', level: 'all', use: 'all', pos: 'all', ptype: 'idiom', task: 'all', reg: 'all' };
-const subTabs = route => `<div class="sub" role="tablist">${[['upgrade', 'Upgrade'], ['phrases', 'Фразы'], ['writing', 'Writing'], ['speaking', 'Speaking']].map(([r, t]) => `<a href="#${r}" class="${r === route ? 'on' : ''}"${r === route ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
-const chips = (key, opts, label) => `<div class="chips">${label ? `<span class="k">${label}</span>` : ''}${opts.map(([v, t]) => `<button class="chip${F[key] === v ? ' on' : ''}" data-f="${key}" data-v="${v}" aria-pressed="${F[key] === v}">${t}</button>`).join('')}</div>`;
-const searchBox = ph => `<label class="search">${px('search', 14)}<input id="q" type="search" placeholder="${ph}" value="${esc(F.q)}" autocomplete="off" aria-label="Поиск"></label>`;
+const F_DEFAULT = { level: 'all', use: 'all', pos: 'all', task: 'all', reg: 'all' };
+const SECTIONS = [['upgrade', 'Upgrade'], ['phrases', 'Фразы'], ['writing', 'Writing'], ['speaking', 'Speaking']];
+const seg = (items, cur, key) => `<div class="seg" role="tablist">${items.map(([v, t]) => key === 'route'
+  ? `<a href="#${v}" role="tab" class="${v === cur ? 'on' : ''}" aria-selected="${v === cur}">${t}</a>`
+  : `<button type="button" data-f="${key}" data-v="${v}" role="tab" class="${v === cur ? 'on' : ''}" aria-selected="${v === cur}">${t}</button>`).join('')}</div>`;
+const chips = (key, opts, label) => `<div class="chips">${label ? `<span class="k">${label}</span>` : ''}${opts.map(([v, t]) => `<button type="button" class="chip${F[key] === v ? ' on' : ''}" data-f="${key}" data-v="${v}" aria-pressed="${F[key] === v}">${t}</button>`).join('')}</div>`;
 const match = (it, q) => !q || norm([it.en, it.ru, it.colloc, it.base, it.baseRu, it.meaning, it.example].join(' ')).includes(q);
 const useOk = u => F.use === 'all' || u === F.use || u === 'both';
 
-function catalog(main, route, head, filters, listFn) {
-  main.innerHTML = `${subTabs(route)}<div class="head"><h1>${head[0]}</h1><p class="lead">${head[1]}</p></div>
-    <div class="bar">${searchBox('Поиск по-английски или по-русски')}${filters()}</div><div id="list"></div>`;
-  const draw = () => { $('#list').innerHTML = listFn(norm(F.q.trim())); };
-  draw();
-  $('.bar').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; F[b.dataset.f] = b.dataset.v; $('.bar').querySelectorAll(`[data-f="${b.dataset.f}"]`).forEach(x => { const on = x.dataset.v === b.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); draw(); });
-  $('#q').addEventListener('input', e => { F.q = e.target.value; draw(); });
+function detailHtml(it) {
+  const tags = useTags(it.use) + (it.register ? `<span class="tag mute">${REG[it.register]}</span>` : '') + (it.tasks ? it.tasks.map(t => `<span class="tag mute">${TASKS[t]}</span>`).join('') : '');
+  return `${tags ? `<div class="tags">${tags}</div>` : ''}
+    ${it.meaning ? `<div class="mean">${esc(it.meaning)}</div>` : ''}
+    ${it.colloc ? `<div class="col">сочетание: <b>${esc(it.colloc)}</b></div>` : ''}
+    ${it.example ? `<div class="ex">${markEx(it.example, it)}</div>` : ''}
+    ${noteHtml(it.note)}
+    <div class="acts">${dictBtn(it.id)}${clips(it)}</div>`;
 }
+const rowHtml = it => `<div class="ri${inDict(it.id) ? ' in' : ''}" data-id="${esc(it.id)}">
+    <button type="button" class="rh" aria-expanded="false"><span class="rt"><b class="en">${esc(it.en)}</b><span class="ru">${esc(it.ru)}</span></span>
+      <span class="rm">${it.level ? `<span class="lvl ${it.level.toLowerCase()}">${it.level}</span>` : ''}<i class="dot" title="В словаре"></i><span class="chev" aria-hidden="true">${px('play', 10)}</span></span></button>
+    <div class="rb"><div class="rbi"></div></div></div>`;
+const groupHtml = (title, sub, rows) => `<section class="grp"><h2>${title}${sub !== '' && sub != null ? ` <small>${sub}</small>` : ''}</h2><div class="rows">${rows}</div></section>`;
 const countLine = n => `<p class="count">${plural(n, 'результат', 'результата', 'результатов')}</p>`;
-const emptyLine = '<p class="empty">Ничего не нашлось. Попробуй другое слово или сбрось фильтры.</p>';
+const emptyLine = `<div class="empty"><p>Ничего не нашлось.</p><button type="button" class="btn sm" data-reset>Сбросить поиск и фильтры</button></div>`;
 
-PAGES.upgrade = main => catalog(main, 'upgrade', ['Upgrade', 'Простое слово → замена уровня C1–C2. Перевод, сочетание и пример к каждой.'],
-  () => chips('level', [['all', 'все'], ['C1', 'C1'], ['C2', 'C2']], 'уровень') + chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где') + chips('pos', [['all', 'все'], ['adj', 'прил.'], ['verb', 'глаголы'], ['noun', 'сущ.'], ['adv', 'нареч.']], 'часть речи'),
-  q => {
+function catalog(main, sec, o) {
+  const active = () => (o.keys || []).filter(k => F[k] !== F_DEFAULT[k]).length;
+  main.innerHTML = `${seg(SECTIONS, sec, 'route')}
+    <div class="tools"><label class="search">${px('search', 14)}<input id="q" type="search" placeholder="Найти слово" value="${esc(F.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Поиск"></label>
+      ${o.filters ? `<button type="button" class="fbtn" data-ftoggle aria-expanded="false" aria-controls="fpanel">${px('grid', 12)}<span>Фильтры</span><b class="badge"${active() ? '' : ' hidden'}>${active()}</b></button>` : ''}</div>
+    ${o.top ? o.top() : ''}
+    ${o.filters ? `<div class="fpanel" id="fpanel"><div class="fin"><div class="fbody">${o.filters()}</div></div></div>` : ''}
+    <div id="list"></div>`;
+  const list = $('#list', main);
+  const draw = () => { list.innerHTML = o.list(norm(F.q.trim())); const b = $('.badge', main); if (b) { b.textContent = active(); b.hidden = !active(); } };
+  draw();
+  main.addEventListener('click', e => {
+    const f = e.target.closest('[data-f]');
+    if (f) {
+      F[f.dataset.f] = f.dataset.v;
+      main.querySelectorAll(`[data-f="${f.dataset.f}"]`).forEach(x => { const on = x.dataset.v === f.dataset.v; x.classList.toggle('on', on); x.setAttribute(x.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed', on); });
+      return draw();
+    }
+    const tg = e.target.closest('[data-ftoggle]');
+    if (tg) { const p = $('#fpanel', main), open = !p.classList.contains('open'); p.classList.toggle('open', open); tg.setAttribute('aria-expanded', open); tg.classList.toggle('on', open); return; }
+    if (e.target.closest('[data-reset]')) { F.q = ''; Object.assign(F, F_DEFAULT); route(); return; }
+    const h = e.target.closest('.rh'); if (!h) return;
+    const ri = h.parentElement, open = !ri.classList.contains('open');
+    list.querySelectorAll('.ri.open').forEach(x => { if (x !== ri) { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+    const inner = $('.rbi', ri); if (open && !inner.firstChild) inner.innerHTML = `<div class="rd">${detailHtml(ITEMS[ri.dataset.id])}</div>`;
+    ri.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
+    if (open) setTimeout(() => { const r = ri.getBoundingClientRect(), bottom = innerHeight - (isPhone() ? 96 : 24); if (r.bottom > bottom) scrollBy({ top: Math.min(r.bottom - bottom, r.top - 140), behavior: 'smooth' }); }, 320);
+  });
+  $('#q', main).addEventListener('input', e => { F.q = e.target.value; draw(); });
+  $('#q', main).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+}
+
+PAGES.upgrade = main => catalog(main, 'upgrade', {
+  keys: ['level', 'use', 'pos'],
+  filters: () => chips('level', [['all', 'все'], ['C1', 'C1'], ['C2', 'C2']], 'уровень') + chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где') + chips('pos', [['all', 'все'], ['adj', 'прил.'], ['verb', 'глаголы'], ['noun', 'сущ.'], ['adv', 'нареч.']], 'часть речи'),
+  list: q => {
     let n = 0;
     const html = DATA.upgrades.filter(b => F.pos === 'all' || b.pos === F.pos).map(b => {
       const baseHit = q && norm(b.base + ' ' + b.ru).includes(q);
       const ups = b.upgrades.map(u => ITEMS[u.id]).filter(it => (F.level === 'all' || it.level === F.level) && useOk(it.use) && (baseHit || match(it, q)));
       if (!ups.length) return ''; n += ups.length;
-      return `<section class="base"><header><h3><s>${esc(b.base)}</s></h3><span class="ru">${esc(b.ru)}</span><span class="pos">${POS[b.pos] || b.pos}</span></header>
-        <div class="ups">${ups.map(it => cardHtml(it)).join('')}</div></section>`;
+      return groupHtml(`<s>${esc(b.base)}</s> →`, esc(b.ru), ups.map(rowHtml).join(''));
     }).join('');
-    return n ? countLine(n) + `<div class="list">${html}</div>` : emptyLine;
-  });
-
-PAGES.phrases = main => catalog(main, 'phrases', ['Фразы', 'Идиомы и фразы из живой речи. У каждой есть кнопка «в фильмах»: там слышно, как её говорят на самом деле.'],
-  () => chips('ptype', [['idiom', 'Идиомы'], ['spoken', 'Разговорные']]) + chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где'),
-  q => {
+    return n ? countLine(n) + html : emptyLine;
+  }
+});
+PAGES.phrases = main => catalog(main, 'phrases', {
+  keys: ['use'],
+  top: () => seg([['idiom', 'Идиомы'], ['spoken', 'Разговорные']], F.ptype, 'ptype'),
+  filters: () => chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где'),
+  list: q => {
     const its = DATA.phrases.filter(p => p.type === F.ptype).map(p => ITEMS[p.id]).filter(it => useOk(it.use) && match(it, q));
-    return its.length ? countLine(its.length) + `<div class="grid2">${its.map(it => cardHtml(it)).join('')}</div>` : emptyLine;
-  });
-
+    return its.length ? countLine(its.length) + `<div class="rows">${its.map(rowHtml).join('')}</div>` : emptyLine;
+  }
+});
 function grouped(kind, names, q, filter) {
   const its = ALL.filter(it => it.kind === kind && filter(it) && match(it, q));
   if (!its.length) return emptyLine;
-  return countLine(its.length) + Object.keys(names).map(fn => {
-    const g = its.filter(it => it.fn === fn); if (!g.length) return '';
-    return `<section class="group"><h2>${names[fn]} <small>${g.length}</small></h2><div class="grid2">${g.map(it => cardHtml(it)).join('')}</div></section>`;
-  }).join('');
+  return countLine(its.length) + Object.keys(names).map(fn => { const g = its.filter(it => it.fn === fn); return g.length ? groupHtml(names[fn], g.length, g.map(rowHtml).join('')) : ''; }).join('');
 }
-PAGES.writing = main => catalog(main, 'writing', ['Writing Kit', 'Связки и конструкции для эссе, статей, писем и обзоров, по назначению.'],
-  () => chips('task', [['all', 'все'], ...Object.entries(TASKS)], 'задание') + chips('reg', [['all', 'любой'], ...Object.entries(REG)], 'стиль'),
-  q => grouped('wr', FN_WR, q, it => (F.task === 'all' || it.tasks.includes(F.task)) && (F.reg === 'all' || it.register === F.reg)));
-PAGES.speaking = main => catalog(main, 'speaking', ['Speaking Kit', 'Фразы для устной части: потянуть время, высказать мнение, поспорить, угадать по фото.'],
-  () => '', q => grouped('sp', FN_SP, q, () => true));
+PAGES.writing = main => catalog(main, 'writing', {
+  keys: ['task', 'reg'],
+  filters: () => chips('task', [['all', 'все'], ...Object.entries(TASKS)], 'задание') + chips('reg', [['all', 'любой'], ...Object.entries(REG)], 'стиль'),
+  list: q => grouped('wr', FN_WR, q, it => (F.task === 'all' || it.tasks.includes(F.task)) && (F.reg === 'all' || it.register === F.reg))
+});
+PAGES.speaking = main => catalog(main, 'speaking', { list: q => grouped('sp', FN_SP, q, () => true) });
 
 /* --- flashcard runner (shared by «Сегодня» and «Учить») --- */
 function cardFaces(it, mode) {
@@ -322,7 +352,7 @@ function runCards(main, { ids, mode = 'mix', title, onFinish }) {
     const isNew = !inDict(c.id) || DICT.items[c.id].status === 'new';
     main.innerHTML = `<div class="runhead"><a class="btn sm" href="#home" aria-label="Выйти">✕</a><div class="prog" aria-hidden="true">${queue.map((q, k) => `<i class="${k < i ? (res[k] ? 'ok' : 'no') : k === i ? 'cur' : ''}"></i>`).join('')}</div><span class="count">${i + 1}/${total()}</span></div>
       <p class="prompt">${title}${c.again ? ' · ещё раз' : isNew ? ' · новое' : ' · повторение'}</p>
-      <section class="flash frame" aria-live="polite">${f.front}${shown ? '<hr>' + f.back : ''}</section>
+      <section class="flash frame${shown ? '' : ' enter'}" aria-live="polite">${f.front}${shown ? '<hr><div class="back">' + f.back + '</div>' : ''}</section>
       <div class="answer">${shown
         ? `<button class="btn bad big" data-a="no">Не помню<span class="kbd">1</span></button><button class="btn pri big" data-a="yes">Знаю<span class="kbd">2</span></button>`
         : `<button class="btn pri big wide" data-a="show">Показать ответ<span class="kbd">пробел</span></button>`}</div>
@@ -512,7 +542,7 @@ PAGES.dict = main => {
   };
   drawList();
   main.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; D.st = b.dataset.st; PAGES.dict(main); });
-  $('#dl').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; removeFromDict(b.dataset.del); toast('Убрано из словаря'); PAGES.dict(main); });
+  $('#dl').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; removeFromDict(b.dataset.del); toast('Убрано из словаря'); b.closest('.drow').classList.add('gone'); setTimeout(() => PAGES.dict(main), 240); });
   main.querySelector('[data-due]')?.addEventListener('click', () => { T.src = 'due'; });
   $('#addf').addEventListener('submit', e => {
     e.preventDefault();
@@ -575,6 +605,7 @@ document.addEventListener('click', e => {
   if (b) {
     const id = b.dataset.id;
     if (b.dataset.act === 'dict') addToDict(id); else { removeFromDict(id); toast('Убрано из словаря'); }
+    b.closest('.ri')?.classList.toggle('in', inDict(id));
     b.outerHTML = dictBtn(id);
   }
 });
@@ -589,6 +620,7 @@ function route() {
   const main = $('#main');
   const fresh = main.cloneNode(false); main.replaceWith(fresh); // drop old listeners
   renderNav(name); renderHud();
+  fresh.dataset.page = name;
   PAGES[name](fresh);
   document.title = name === 'home' ? 'WordUp' : ({ today: 'Сегодня', upgrade: 'Upgrade', phrases: 'Фразы', writing: 'Writing Kit', speaking: 'Speaking Kit', train: 'Учить', dict: 'Мой словарь', chal: 'Прокачай фразу' }[name]) + ' · WordUp';
   window.scrollTo(0, 0);
