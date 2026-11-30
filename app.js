@@ -219,6 +219,7 @@ PAGES.home = main => {
            <div class="meter" aria-label="Прогресс дня"><i style="width:${Math.min(100, Math.round(r.cards / GOAL_CARDS * 100))}%"></i></div>
            <div class="row"><a class="btn pri big" href="#today">${px('play', 14)} ${r.cards ? 'Продолжить' : 'Начать'}</a></div>`}
     </section>
+    <div id="install">${installCard()}</div>
     <section class="wod frame">
       <div class="prompt">слово дня</div>
       <div class="from"><s>${esc(w.base)}</s> → </div>
@@ -236,7 +237,8 @@ PAGES.home = main => {
       <a class="tile" href="#writing">${px('pen', 22)}<b>Writing Kit</b><span>${DATA.writing.length} связок для эссе и писем</span></a>
       <a class="tile" href="#speaking">${px('mic', 22)}<b>Speaking Kit</b><span>${DATA.speaking.length} фраз для устной части</span></a>
       <a class="tile" href="#chal">${px('spark', 22)}<b>Прокачай фразу</b><span>${DATA.challenges.length} простых предложений</span></a>
-    </section>`;
+    </section>
+    ${!isStandalone() && installHidden() ? `<p class="foot"><button class="linkish" data-install-show>Установить WordUp на рабочий стол</button></p>` : ''}`;
 };
 
 /* --- catalog (База) --- */
@@ -545,8 +547,34 @@ PAGES.dict = main => {
 };
 
 /* ---------- global clicks: add to dictionary, close clip menus ---------- */
+/* ---------- install to home screen (PWA) ---------- */
+let installEvt = null;
+const INSTALL_KEY = 'wordup.install.hidden';
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isPhone = () => matchMedia('(pointer: coarse)').matches;
+const installHidden = () => { try { return !!localStorage.getItem(INSTALL_KEY); } catch { return false; } };
+function installCard(force) {
+  if (isStandalone() || (!force && installHidden())) return '';
+  let how;
+  if (installEvt) how = `<button class="btn pri" data-install>${px('plus', 12)} Установить</button>`;
+  else if (isIOS()) how = `<ol class="steps"><li>Нажми «Поделиться» <span class="share" aria-hidden="true">${px('up', 10)}</span> внизу экрана</li><li>Выбери «На экран Домой»</li></ol>`;
+  else if (isPhone()) how = `<ol class="steps"><li>Открой меню браузера <b>⋮</b></li><li>Выбери «Установить приложение» или «Добавить на главный экран»</li></ol>`;
+  else return '';
+  return `<section class="install">
+    <img src="icons/icon-96.png" width="52" height="52" alt="">
+    <div class="it"><b>WordUp на рабочий стол</b><span>Своя иконка, открывается как приложение и работает без интернета.</span>${how}</div>
+    <button class="x" data-install-x aria-label="Скрыть">✕</button></section>`;
+}
+const refreshInstall = () => { const slot = $('#install'); if (slot) slot.innerHTML = installCard(); };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshInstall(); });
+addEventListener('appinstalled', () => { installEvt = null; refreshInstall(); toast('WordUp на рабочем столе'); });
+
 document.addEventListener('click', e => {
   if (e.target.closest('[data-theme-btn]')) return toggleTheme();
+  if (e.target.closest('[data-install]') && installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); ev.userChoice.finally(refreshInstall); return; }
+  if (e.target.closest('[data-install-x]')) { try { localStorage.setItem(INSTALL_KEY, today()); } catch { } route(); toast('Установить можно внизу главной'); return; }
+  if (e.target.closest('[data-install-show]')) { try { localStorage.removeItem(INSTALL_KEY); } catch { } route(); return; }
   const b = e.target.closest('[data-act]');
   if (b) {
     const id = b.dataset.id;

@@ -1,0 +1,24 @@
+{
+  "name": "WordUp — английский C1–C2 за 5 минут",
+  "short_name": "WordUp",
+  "description": "Прокачка английского до C1–C2: замены простых слов, идиомы, фразы для эссе и Speaking, 5 минут в день.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06100a",
+  "theme_color": "#06100a",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "5 минут сегодня", "short_name": "Сегодня", "url": "./#today", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Мой словарь", "short_name": "Словарь", "url": "./#dict", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}
