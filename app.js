@@ -32,7 +32,10 @@ const ICONS = {
   warn: ['...##...', '..#..#..', '..#..#..', '.#.##.#.', '.#.##.#.', '#......#', '#..##..#', '########'],
   search: ['.####...', '#....#..', '#....#..', '#....#..', '.####...', '.....##.', '......##', '........'],
   trash: ['..####..', '########', '.#....#.', '.#.##.#.', '.#.##.#.', '.#.##.#.', '.######.', '........'],
-  play: ['##......', '####....', '######..', '########', '######..', '####....', '##......', '........']
+  play: ['##......', '####....', '######..', '########', '######..', '####....', '##......', '........'],
+  sun: ['...#....', '.#.#.#..', '..###...', '#######.', '..###...', '.#.#.#..', '...#....', '........'],
+  moon: ['..###...', '.##.....', '##......', '##......', '##......', '.##...#.', '..#####.', '........'],
+  auto: ['..####..', '.##..#..', '###...#.', '###...#.', '###...#.', '###...#.', '.##..#..', '..####..']
 };
 const ICON_CACHE = {};
 const px = (name, size = 16, color = 'currentColor') => {
@@ -165,9 +168,27 @@ function renderNav(route) {
   const act = BASE_ROUTES.includes(route) ? 'upgrade' : route === 'today' ? 'home' : route;
   $('#nav').innerHTML = NAV.map(([r, ic, t]) => `<a href="#${r}" class="${r === act ? 'on' : ''}"${r === act ? ' aria-current="page"' : ''}>${px(ic, 16)}<span>${t}</span></a>`).join('');
 }
+/* theme: day (7:00–19:00) = poster, evening/night = terminal; manual override cycles auto → day → night */
+const THEME_KEY = 'wordup.theme';
+const themeMode = () => { try { const m = localStorage.getItem(THEME_KEY); return m === 'day' || m === 'night' ? m : 'auto'; } catch { return 'auto'; } };
+const autoTheme = () => { const h = new Date().getHours(); return h >= 7 && h < 19 ? 'day' : 'night'; };
+function applyTheme() {
+  const m = themeMode(), t = m === 'auto' ? autoTheme() : m;
+  if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t;
+  const c = document.querySelector('meta[name=theme-color]'); if (c) c.content = t === 'day' ? '#d9f99d' : '#06100a';
+}
+const THEME_TXT = { auto: 'Тема: днём светлая, вечером тёмная', day: 'Тема: всегда светлая', night: 'Тема: всегда тёмная' };
+function cycleTheme() {
+  const next = { auto: 'day', day: 'night', night: 'auto' }[themeMode()];
+  try { if (next === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, next); } catch { }
+  applyTheme(); renderHud(); toast(THEME_TXT[next]);
+}
+setInterval(applyTheme, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) applyTheme(); });
+
 function renderHud() {
-  const s = curStreak();
-  $('#hud').innerHTML = `<span class="st" title="Дней подряд">${px('flame', 12)} ${s}</span><span class="xp" title="Очки опыта">${px('bolt', 12)} ${STATS.xp} XP</span>`;
+  const s = curStreak(), m = themeMode();
+  $('#hud').innerHTML = `<span class="st" title="Дней подряд">${px('flame', 12)} ${s}</span><span class="xp" title="Очки опыта">${px('bolt', 12)} ${STATS.xp} XP</span><button class="theme" data-theme-btn title="${THEME_TXT[m]}" aria-label="${THEME_TXT[m]}. Нажми, чтобы сменить">${px(m === 'auto' ? 'auto' : m === 'day' ? 'sun' : 'moon', 12)}</button>`;
 }
 let toastT;
 function toast(msg) {
@@ -183,7 +204,7 @@ PAGES.home = main => {
   const w = wordOfDay(), r = todayRec(), due = dueIds().length, n = Object.keys(DICT.items).length;
   const done = r.done;
   main.innerHTML = `
-    <section class="today frame" style="--bd:var(--g2)">
+    <section class="today frame">
       <div class="prompt">сегодня · ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</div>
       ${done
         ? `<h1>Норма на сегодня есть</h1><p class="lead">${plural(r.cards, 'карточка', 'карточки', 'карточек')} и ${plural(r.chal, 'фраза', 'фразы', 'фраз')}. Серия: ${plural(curStreak(), 'день', 'дня', 'дней')} подряд.</p>
@@ -316,7 +337,7 @@ function runCards(main, { ids, mode = 'mix', title, onFinish }) {
   function finish() {
     if (onFinish) return onFinish(res);
     const good = res.filter(Boolean).length;
-    main.innerHTML = `<section class="done frame" style="--bd:var(--g2)"><b>${good}/${res.length}</b><h2>Готово</h2><p class="lead">Карточки, которые ты не вспомнил, вернутся завтра.</p><div class="row center"><a class="btn pri" href="#train">Ещё раз</a><a class="btn" href="#home">На главную</a></div></section>`;
+    main.innerHTML = `<section class="done frame"><b>${good}/${res.length}</b><h2>Готово</h2><p class="lead">Карточки, которые ты не вспомнил, вернутся завтра.</p><div class="row center"><a class="btn pri" href="#train">Ещё раз</a><a class="btn" href="#home">На главную</a></div></section>`;
   }
   const onClick = e => { const b = e.target.closest('[data-a]'); if (b) answer(b.dataset.a); };
   const onKey = e => {
@@ -348,7 +369,7 @@ PAGES.today = main => {
     onFinish: res => chalStep(main, chal, () => {
       const first = markDayDone();
       const good = res.filter(Boolean).length;
-      main.innerHTML = `<section class="done frame" style="--bd:var(--g2)">${px('flame', 48, 'var(--amber)')}<b>${curStreak()}</b>
+      main.innerHTML = `<section class="done frame">${px('flame', 48, 'var(--warn)')}<b>${curStreak()}</b>
         <h2>${first ? plural(curStreak(), 'день', 'дня', 'дней') + ' подряд' : 'Отлично, ещё подход'}</h2>
         <p class="lead">${good} из ${res.length} вспомнил${first ? ' · +10 XP за день' : ''}. Завтра будут новые слова и повторение этих.</p>
         <div class="row center"><a class="btn pri" href="#today">${px('play', 14)} Ещё 5 минут</a><a class="btn" href="#home">Готово</a></div></section>`;
@@ -519,6 +540,7 @@ PAGES.dict = main => {
 
 /* ---------- global clicks: add to dictionary, close clip menus ---------- */
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-theme-btn]')) return cycleTheme();
   const b = e.target.closest('[data-act]');
   if (b) {
     const id = b.dataset.id;
