@@ -1,0 +1,3266 @@
+[
+  {
+    "base": "important",
+    "pos": "adj",
+    "ru": "важный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "pivotal",
+        "level": "C1",
+        "use": "both",
+        "ru": "ключевой, поворотный",
+        "collocation": "play a pivotal role in",
+        "example": "Social media has played a pivotal role in how young people get their news.",
+        "id": "w-pivotal"
+      },
+      {
+        "word": "paramount",
+        "level": "C2",
+        "use": "essay",
+        "ru": "первостепенный",
+        "collocation": "be of paramount importance",
+        "example": "In any hospital, patient safety is of paramount importance.",
+        "note": "Обычно после глагола: is paramount, не 'a paramount thing'.",
+        "id": "w-paramount"
+      },
+      {
+        "word": "indispensable",
+        "level": "C1",
+        "use": "both",
+        "ru": "незаменимый",
+        "collocation": "indispensable to / for",
+        "example": "For most students, a laptop has become indispensable.",
+        "id": "w-indispensable"
+      }
+    ],
+    "id": "base-important"
+  },
+  {
+    "base": "big / huge",
+    "pos": "adj",
+    "ru": "большой, огромный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "colossal",
+        "level": "C1",
+        "use": "both",
+        "ru": "колоссальный",
+        "collocation": "a colossal waste of",
+        "example": "Building the stadium turned out to be a colossal waste of money.",
+        "id": "w-colossal"
+      },
+      {
+        "word": "staggering",
+        "level": "C1",
+        "use": "both",
+        "ru": "ошеломляющий (о цифрах)",
+        "collocation": "a staggering number / amount",
+        "example": "A staggering number of teenagers spend over six hours a day online.",
+        "id": "w-staggering"
+      },
+      {
+        "word": "immense",
+        "level": "C1",
+        "use": "both",
+        "ru": "огромный, безмерный",
+        "collocation": "immense pressure",
+        "example": "Students face immense pressure in their final year of school.",
+        "id": "w-immense"
+      }
+    ],
+    "id": "base-big-huge"
+  },
+  {
+    "base": "small",
+    "pos": "adj",
+    "ru": "маленький, незначительный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "negligible",
+        "level": "C1",
+        "use": "both",
+        "ru": "ничтожный, пренебрежимо малый",
+        "collocation": "a negligible effect / difference",
+        "example": "The new rule had a negligible effect on traffic.",
+        "id": "w-negligible"
+      },
+      {
+        "word": "minuscule",
+        "level": "C2",
+        "use": "speech",
+        "ru": "крошечный",
+        "collocation": "a minuscule amount",
+        "example": "The portions in that restaurant were minuscule.",
+        "id": "w-minuscule"
+      }
+    ],
+    "id": "base-small"
+  },
+  {
+    "base": "good",
+    "pos": "adj",
+    "ru": "хороший",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "commendable",
+        "level": "C1",
+        "use": "essay",
+        "ru": "похвальный",
+        "collocation": "a commendable effort",
+        "example": "The school's effort to reduce plastic waste is commendable.",
+        "id": "w-commendable"
+      },
+      {
+        "word": "exemplary",
+        "level": "C1",
+        "use": "both",
+        "ru": "образцовый",
+        "collocation": "exemplary behaviour",
+        "example": "Her exemplary work earned her a scholarship.",
+        "id": "w-exemplary"
+      },
+      {
+        "word": "superb",
+        "level": "C1",
+        "use": "speech",
+        "ru": "превосходный",
+        "collocation": "a superb performance",
+        "example": "The acting was superb, especially in the final scene.",
+        "id": "w-superb"
+      }
+    ],
+    "id": "base-good"
+  },
+  {
+    "base": "bad / harmful",
+    "pos": "adj",
+    "ru": "плохой, вредный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "detrimental",
+        "level": "C1",
+        "use": "essay",
+        "ru": "пагубный",
+        "collocation": "detrimental to (health / society)",
+        "example": "Lack of sleep is detrimental to teenagers' concentration.",
+        "id": "w-detrimental"
+      },
+      {
+        "word": "dire",
+        "level": "C1",
+        "use": "both",
+        "ru": "ужасный, крайне серьёзный",
+        "collocation": "dire consequences / straits",
+        "example": "Ignoring climate change could have dire consequences.",
+        "id": "w-dire"
+      },
+      {
+        "word": "abysmal",
+        "level": "C2",
+        "use": "speech",
+        "ru": "отвратительный (о качестве)",
+        "collocation": "abysmal service",
+        "example": "The Wi-Fi in that hotel was abysmal.",
+        "id": "w-abysmal"
+      }
+    ],
+    "id": "base-bad-harmful"
+  },
+  {
+    "base": "interesting",
+    "pos": "adj",
+    "ru": "интересный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "compelling",
+        "level": "C1",
+        "use": "both",
+        "ru": "убедительный; захватывающий",
+        "collocation": "a compelling argument / story",
+        "example": "The documentary makes a compelling case for banning plastic bags.",
+        "id": "w-compelling"
+      },
+      {
+        "word": "intriguing",
+        "level": "C1",
+        "use": "both",
+        "ru": "интригующий",
+        "collocation": "an intriguing question",
+        "example": "It's an intriguing question with no simple answer.",
+        "id": "w-intriguing"
+      },
+      {
+        "word": "captivating",
+        "level": "C1",
+        "use": "speech",
+        "ru": "завораживающий",
+        "collocation": "a captivating performance",
+        "example": "The guitarist gave a captivating performance.",
+        "id": "w-captivating"
+      }
+    ],
+    "id": "base-interesting"
+  },
+  {
+    "base": "boring",
+    "pos": "adj",
+    "ru": "скучный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "tedious",
+        "level": "C1",
+        "use": "both",
+        "ru": "нудный, утомительный",
+        "collocation": "a tedious task",
+        "example": "Filling in the forms was a tedious task.",
+        "id": "w-tedious"
+      },
+      {
+        "word": "mundane",
+        "level": "C1",
+        "use": "both",
+        "ru": "обыденный, приземлённый",
+        "collocation": "mundane tasks / chores",
+        "example": "Robots could free us from mundane household chores.",
+        "id": "w-mundane"
+      }
+    ],
+    "id": "base-boring"
+  },
+  {
+    "base": "difficult",
+    "pos": "adj",
+    "ru": "трудный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "daunting",
+        "level": "C1",
+        "use": "both",
+        "ru": "пугающий (своей сложностью)",
+        "collocation": "a daunting task / prospect",
+        "example": "Moving to another country can be a daunting prospect.",
+        "id": "w-daunting"
+      },
+      {
+        "word": "arduous",
+        "level": "C2",
+        "use": "essay",
+        "ru": "изнурительный, тяжёлый",
+        "collocation": "an arduous journey / process",
+        "example": "Learning a language to a high level is an arduous process.",
+        "id": "w-arduous"
+      },
+      {
+        "word": "formidable",
+        "level": "C2",
+        "use": "both",
+        "ru": "грозный, внушительный",
+        "collocation": "a formidable challenge / opponent",
+        "example": "Climate change is perhaps the most formidable challenge of our time.",
+        "id": "w-formidable"
+      }
+    ],
+    "id": "base-difficult"
+  },
+  {
+    "base": "easy / simple",
+    "pos": "adj",
+    "ru": "лёгкий, простой",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "straightforward",
+        "level": "C1",
+        "use": "both",
+        "ru": "простой, понятный",
+        "collocation": "a straightforward process",
+        "example": "Applying online is fairly straightforward.",
+        "id": "w-straightforward"
+      },
+      {
+        "word": "effortless",
+        "level": "C1",
+        "use": "both",
+        "ru": "непринуждённый, без усилий",
+        "collocation": "make it look effortless",
+        "example": "Great musicians make it look effortless.",
+        "id": "w-effortless"
+      },
+      {
+        "word": "rudimentary",
+        "level": "C2",
+        "use": "essay",
+        "ru": "элементарный, базовый",
+        "collocation": "a rudimentary knowledge of",
+        "example": "I have only a rudimentary knowledge of Romanian.",
+        "id": "w-rudimentary"
+      }
+    ],
+    "id": "base-easy-simple"
+  },
+  {
+    "base": "obvious",
+    "pos": "adj",
+    "ru": "очевидный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "self-evident",
+        "level": "C1",
+        "use": "essay",
+        "ru": "самоочевидный",
+        "collocation": "it is self-evident that",
+        "example": "It is self-evident that education benefits society as a whole.",
+        "id": "w-self-evident"
+      },
+      {
+        "word": "glaring",
+        "level": "C1",
+        "use": "both",
+        "ru": "вопиющий, бросающийся в глаза",
+        "collocation": "a glaring error / omission",
+        "example": "The report contains a glaring error in the very first table.",
+        "id": "w-glaring"
+      },
+      {
+        "word": "blatant",
+        "level": "C2",
+        "use": "both",
+        "ru": "откровенный, наглый",
+        "collocation": "a blatant lie / disregard for",
+        "example": "It was a blatant attempt to avoid paying taxes.",
+        "id": "w-blatant"
+      }
+    ],
+    "id": "base-obvious"
+  },
+  {
+    "base": "new / modern",
+    "pos": "adj",
+    "ru": "новый, современный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "cutting-edge",
+        "level": "C1",
+        "use": "both",
+        "ru": "передовой",
+        "collocation": "cutting-edge technology",
+        "example": "The lab is equipped with cutting-edge technology.",
+        "id": "w-cutting-edge"
+      },
+      {
+        "word": "unprecedented",
+        "level": "C1",
+        "use": "both",
+        "ru": "беспрецедентный",
+        "collocation": "on an unprecedented scale",
+        "example": "AI is changing the job market on an unprecedented scale.",
+        "id": "w-unprecedented"
+      },
+      {
+        "word": "groundbreaking",
+        "level": "C1",
+        "use": "both",
+        "ru": "новаторский, прорывной",
+        "collocation": "groundbreaking research",
+        "example": "Her groundbreaking research changed how we treat the disease.",
+        "id": "w-groundbreaking"
+      }
+    ],
+    "id": "base-new-modern"
+  },
+  {
+    "base": "old-fashioned",
+    "pos": "adj",
+    "ru": "устаревший",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "obsolete",
+        "level": "C1",
+        "use": "both",
+        "ru": "вышедший из употребления",
+        "collocation": "become obsolete",
+        "example": "Many jobs may become obsolete within twenty years.",
+        "id": "w-obsolete"
+      },
+      {
+        "word": "antiquated",
+        "level": "C2",
+        "use": "essay",
+        "ru": "допотопный, архаичный",
+        "collocation": "antiquated laws / methods",
+        "example": "The school still relies on antiquated teaching methods.",
+        "id": "w-antiquated"
+      }
+    ],
+    "id": "base-old-fashioned"
+  },
+  {
+    "base": "necessary",
+    "pos": "adj",
+    "ru": "необходимый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "imperative",
+        "level": "C1",
+        "use": "essay",
+        "ru": "крайне необходимый",
+        "collocation": "it is imperative that / to",
+        "example": "It is imperative that governments act now.",
+        "id": "w-imperative"
+      },
+      {
+        "word": "vital",
+        "level": "C1",
+        "use": "both",
+        "ru": "жизненно важный",
+        "collocation": "vital for / to",
+        "example": "Regular exercise is vital for mental health.",
+        "id": "w-vital"
+      },
+      {
+        "word": "requisite",
+        "level": "C2",
+        "use": "essay",
+        "ru": "требуемый",
+        "collocation": "the requisite skills",
+        "example": "Few applicants had the requisite experience.",
+        "id": "w-requisite"
+      }
+    ],
+    "id": "base-necessary"
+  },
+  {
+    "base": "common / everywhere",
+    "pos": "adj",
+    "ru": "распространённый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "ubiquitous",
+        "level": "C2",
+        "use": "both",
+        "ru": "вездесущий",
+        "collocation": "have become ubiquitous",
+        "example": "Smartphones have become ubiquitous, even among young children.",
+        "id": "w-ubiquitous"
+      },
+      {
+        "word": "prevalent",
+        "level": "C1",
+        "use": "essay",
+        "ru": "преобладающий, широко распространённый",
+        "collocation": "prevalent among",
+        "example": "Anxiety is increasingly prevalent among teenagers.",
+        "id": "w-prevalent"
+      },
+      {
+        "word": "widespread",
+        "level": "C1",
+        "use": "both",
+        "ru": "широко распространённый",
+        "collocation": "widespread belief / support",
+        "example": "There is widespread support for the new park.",
+        "id": "w-widespread"
+      }
+    ],
+    "id": "base-common-everywhere"
+  },
+  {
+    "base": "rich",
+    "pos": "adj",
+    "ru": "богатый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "affluent",
+        "level": "C1",
+        "use": "essay",
+        "ru": "состоятельный",
+        "collocation": "affluent areas / families",
+        "example": "Children from affluent families often have more opportunities.",
+        "id": "w-affluent"
+      },
+      {
+        "word": "prosperous",
+        "level": "C1",
+        "use": "both",
+        "ru": "процветающий",
+        "collocation": "a prosperous economy",
+        "example": "The town became prosperous thanks to the new factory.",
+        "id": "w-prosperous"
+      }
+    ],
+    "id": "base-rich"
+  },
+  {
+    "base": "poor",
+    "pos": "adj",
+    "ru": "бедный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "impoverished",
+        "level": "C1",
+        "use": "essay",
+        "ru": "обнищавший",
+        "collocation": "impoverished communities",
+        "example": "Volunteers built schools in impoverished communities.",
+        "id": "w-impoverished"
+      },
+      {
+        "word": "deprived",
+        "level": "C1",
+        "use": "essay",
+        "ru": "неблагополучный, обделённый",
+        "collocation": "socially deprived areas",
+        "example": "The scheme targets young people from deprived backgrounds.",
+        "id": "w-deprived"
+      }
+    ],
+    "id": "base-poor"
+  },
+  {
+    "base": "sad / upsetting",
+    "pos": "adj",
+    "ru": "грустный, печальный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "disheartening",
+        "level": "C1",
+        "use": "both",
+        "ru": "обескураживающий",
+        "collocation": "it is disheartening to see",
+        "example": "It is disheartening to see so much litter on the beach.",
+        "id": "w-disheartening"
+      },
+      {
+        "word": "harrowing",
+        "level": "C2",
+        "use": "both",
+        "ru": "душераздирающий",
+        "collocation": "a harrowing experience / account",
+        "example": "The film gives a harrowing account of life during the war.",
+        "id": "w-harrowing"
+      }
+    ],
+    "id": "base-sad-upsetting"
+  },
+  {
+    "base": "happy",
+    "pos": "adj",
+    "ru": "счастливый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "elated",
+        "level": "C1",
+        "use": "speech",
+        "ru": "в восторге, ликующий",
+        "collocation": "elated at / by the news",
+        "example": "I was elated when I heard I'd passed.",
+        "id": "w-elated"
+      },
+      {
+        "word": "content",
+        "level": "C1",
+        "use": "both",
+        "ru": "довольный (спокойно)",
+        "collocation": "content with",
+        "example": "He seems perfectly content with a simple life.",
+        "id": "w-content"
+      },
+      {
+        "word": "euphoric",
+        "level": "C2",
+        "use": "speech",
+        "ru": "в эйфории",
+        "collocation": "feel euphoric",
+        "example": "The fans were euphoric after the final whistle.",
+        "id": "w-euphoric"
+      }
+    ],
+    "id": "base-happy"
+  },
+  {
+    "base": "angry",
+    "pos": "adj",
+    "ru": "злой, сердитый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "indignant",
+        "level": "C1",
+        "use": "essay",
+        "ru": "возмущённый (несправедливостью)",
+        "collocation": "indignant at / about",
+        "example": "Residents were indignant at the decision to close the library.",
+        "id": "w-indignant"
+      },
+      {
+        "word": "livid",
+        "level": "C2",
+        "use": "speech",
+        "ru": "в бешенстве",
+        "collocation": "absolutely livid",
+        "example": "My dad was absolutely livid when he saw the bill.",
+        "id": "w-livid"
+      }
+    ],
+    "id": "base-angry"
+  },
+  {
+    "base": "surprised",
+    "pos": "adj",
+    "ru": "удивлённый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "astonished",
+        "level": "C1",
+        "use": "both",
+        "ru": "изумлённый",
+        "collocation": "astonished to find / at",
+        "example": "I was astonished to find how cheap the tickets were.",
+        "id": "w-astonished"
+      },
+      {
+        "word": "dumbfounded",
+        "level": "C2",
+        "use": "speech",
+        "ru": "ошарашенный, потерявший дар речи",
+        "collocation": "be left dumbfounded",
+        "example": "We were left dumbfounded by the ending.",
+        "id": "w-dumbfounded"
+      }
+    ],
+    "id": "base-surprised"
+  },
+  {
+    "base": "tired",
+    "pos": "adj",
+    "ru": "уставший",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "drained",
+        "level": "C1",
+        "use": "speech",
+        "ru": "выжатый (как лимон)",
+        "collocation": "feel completely drained",
+        "example": "After the exam I felt completely drained.",
+        "id": "w-drained"
+      },
+      {
+        "word": "fatigued",
+        "level": "C1",
+        "use": "essay",
+        "ru": "утомлённый",
+        "collocation": "mentally fatigued",
+        "example": "Students who are mentally fatigued struggle to concentrate.",
+        "id": "w-fatigued"
+      }
+    ],
+    "id": "base-tired"
+  },
+  {
+    "base": "clever / smart",
+    "pos": "adj",
+    "ru": "умный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "astute",
+        "level": "C2",
+        "use": "both",
+        "ru": "проницательный",
+        "collocation": "an astute observation",
+        "example": "That's a very astute observation.",
+        "id": "w-astute"
+      },
+      {
+        "word": "shrewd",
+        "level": "C1",
+        "use": "both",
+        "ru": "расчётливо умный, хваткий",
+        "collocation": "a shrewd businessman / move",
+        "example": "Buying the shares early was a shrewd move.",
+        "id": "w-shrewd"
+      },
+      {
+        "word": "perceptive",
+        "level": "C1",
+        "use": "both",
+        "ru": "наблюдательный, чуткий",
+        "collocation": "a perceptive comment",
+        "example": "She made a perceptive comment about the main character.",
+        "id": "w-perceptive"
+      }
+    ],
+    "id": "base-clever-smart"
+  },
+  {
+    "base": "stupid (idea)",
+    "pos": "adj",
+    "ru": "глупый (об идее)",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "absurd",
+        "level": "C1",
+        "use": "both",
+        "ru": "абсурдный",
+        "collocation": "it is absurd to suggest",
+        "example": "It is absurd to suggest that homework is useless.",
+        "id": "w-absurd"
+      },
+      {
+        "word": "ludicrous",
+        "level": "C2",
+        "use": "speech",
+        "ru": "нелепый, смехотворный",
+        "collocation": "a ludicrous idea / price",
+        "example": "Paying that much for a T-shirt is ludicrous.",
+        "id": "w-ludicrous"
+      },
+      {
+        "word": "ill-advised",
+        "level": "C1",
+        "use": "essay",
+        "ru": "необдуманный, неразумный",
+        "collocation": "an ill-advised decision",
+        "example": "Cutting the sports budget would be an ill-advised decision.",
+        "id": "w-ill-advised"
+      }
+    ],
+    "id": "base-stupid-idea"
+  },
+  {
+    "base": "real / true",
+    "pos": "adj",
+    "ru": "настоящий",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "genuine",
+        "level": "C1",
+        "use": "both",
+        "ru": "подлинный, искренний",
+        "collocation": "genuine interest / concern",
+        "example": "He showed genuine interest in my project.",
+        "id": "w-genuine"
+      },
+      {
+        "word": "authentic",
+        "level": "C1",
+        "use": "both",
+        "ru": "аутентичный",
+        "collocation": "authentic cuisine / experience",
+        "example": "We wanted an authentic Italian experience.",
+        "id": "w-authentic"
+      },
+      {
+        "word": "bona fide",
+        "level": "C2",
+        "use": "speech",
+        "ru": "самый настоящий",
+        "collocation": "a bona fide star",
+        "example": "After one hit song he became a bona fide star.",
+        "id": "w-bona-fide"
+      }
+    ],
+    "id": "base-real-true"
+  },
+  {
+    "base": "strange",
+    "pos": "adj",
+    "ru": "странный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "peculiar",
+        "level": "C1",
+        "use": "both",
+        "ru": "своеобразный, странный",
+        "collocation": "a peculiar smell / habit",
+        "example": "He has a rather peculiar habit of reading the last page first.",
+        "id": "w-peculiar"
+      },
+      {
+        "word": "bizarre",
+        "level": "C1",
+        "use": "speech",
+        "ru": "причудливый, дикий",
+        "collocation": "a bizarre situation",
+        "example": "It was a completely bizarre situation.",
+        "id": "w-bizarre"
+      },
+      {
+        "word": "uncanny",
+        "level": "C2",
+        "use": "both",
+        "ru": "жутковатый, сверхъестественный",
+        "collocation": "an uncanny resemblance",
+        "example": "She bears an uncanny resemblance to her grandmother.",
+        "id": "w-uncanny"
+      }
+    ],
+    "id": "base-strange"
+  },
+  {
+    "base": "dangerous",
+    "pos": "adj",
+    "ru": "опасный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "hazardous",
+        "level": "C1",
+        "use": "essay",
+        "ru": "вредный, опасный",
+        "collocation": "hazardous waste / conditions",
+        "example": "Workers were exposed to hazardous conditions.",
+        "id": "w-hazardous"
+      },
+      {
+        "word": "perilous",
+        "level": "C2",
+        "use": "essay",
+        "ru": "рискованный, гибельный",
+        "collocation": "a perilous journey",
+        "example": "Migrants often make a perilous journey across the sea.",
+        "id": "w-perilous"
+      },
+      {
+        "word": "precarious",
+        "level": "C2",
+        "use": "both",
+        "ru": "шаткий, ненадёжный",
+        "collocation": "a precarious position / situation",
+        "example": "Many freelancers are in a precarious financial position.",
+        "id": "w-precarious"
+      }
+    ],
+    "id": "base-dangerous"
+  },
+  {
+    "base": "fast / quick",
+    "pos": "adj",
+    "ru": "быстрый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "rapid",
+        "level": "C1",
+        "use": "essay",
+        "ru": "стремительный",
+        "collocation": "rapid growth / development",
+        "example": "The rapid development of AI raises new ethical questions.",
+        "id": "w-rapid"
+      },
+      {
+        "word": "swift",
+        "level": "C1",
+        "use": "both",
+        "ru": "быстрый, незамедлительный",
+        "collocation": "swift action / response",
+        "example": "The government took swift action.",
+        "id": "w-swift"
+      },
+      {
+        "word": "meteoric",
+        "level": "C2",
+        "use": "both",
+        "ru": "стремительный (о карьере, успехе)",
+        "collocation": "a meteoric rise",
+        "example": "The band's meteoric rise surprised everyone.",
+        "id": "w-meteoric"
+      }
+    ],
+    "id": "base-fast-quick"
+  },
+  {
+    "base": "slow",
+    "pos": "adj",
+    "ru": "медленный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "gradual",
+        "level": "C1",
+        "use": "both",
+        "ru": "постепенный",
+        "collocation": "a gradual decline / shift",
+        "example": "There has been a gradual shift towards online learning.",
+        "id": "w-gradual"
+      },
+      {
+        "word": "sluggish",
+        "level": "C1",
+        "use": "both",
+        "ru": "вялый",
+        "collocation": "sluggish economy / growth",
+        "example": "The economy remained sluggish for most of the year.",
+        "id": "w-sluggish"
+      }
+    ],
+    "id": "base-slow"
+  },
+  {
+    "base": "expensive",
+    "pos": "adj",
+    "ru": "дорогой",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "exorbitant",
+        "level": "C2",
+        "use": "both",
+        "ru": "непомерный",
+        "collocation": "exorbitant prices / fees",
+        "example": "Students can't afford the exorbitant rents in the city centre.",
+        "id": "w-exorbitant"
+      },
+      {
+        "word": "prohibitive",
+        "level": "C2",
+        "use": "essay",
+        "ru": "запредельный (мешающий купить)",
+        "collocation": "prohibitive cost; prohibitively expensive",
+        "example": "For many families, private tuition is prohibitively expensive.",
+        "id": "w-prohibitive"
+      }
+    ],
+    "id": "base-expensive"
+  },
+  {
+    "base": "useful",
+    "pos": "adj",
+    "ru": "полезный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "invaluable",
+        "level": "C1",
+        "use": "both",
+        "ru": "бесценный",
+        "collocation": "invaluable experience / advice",
+        "example": "My summer job gave me invaluable experience.",
+        "note": "Ловушка: invaluable = очень ценный, а НЕ 'бесполезный'.",
+        "id": "w-invaluable"
+      },
+      {
+        "word": "instrumental",
+        "level": "C1",
+        "use": "essay",
+        "ru": "сыгравший ключевую роль",
+        "collocation": "be instrumental in",
+        "example": "Volunteers were instrumental in cleaning up the park.",
+        "id": "w-instrumental"
+      }
+    ],
+    "id": "base-useful"
+  },
+  {
+    "base": "useless",
+    "pos": "adj",
+    "ru": "бесполезный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "futile",
+        "level": "C1",
+        "use": "both",
+        "ru": "тщетный",
+        "collocation": "a futile attempt / effort",
+        "example": "Arguing with him was completely futile.",
+        "id": "w-futile"
+      },
+      {
+        "word": "redundant",
+        "level": "C1",
+        "use": "essay",
+        "ru": "излишний; ставший ненужным",
+        "collocation": "become redundant",
+        "example": "Many paper documents have become redundant.",
+        "id": "w-redundant"
+      }
+    ],
+    "id": "base-useless"
+  },
+  {
+    "base": "famous",
+    "pos": "adj",
+    "ru": "знаменитый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "renowned",
+        "level": "C1",
+        "use": "both",
+        "ru": "прославленный",
+        "collocation": "renowned for",
+        "example": "The region is renowned for its wine.",
+        "id": "w-renowned"
+      },
+      {
+        "word": "iconic",
+        "level": "C1",
+        "use": "both",
+        "ru": "культовый",
+        "collocation": "an iconic building / album",
+        "example": "The Dark Side of the Moon is one of the most iconic albums ever made.",
+        "id": "w-iconic"
+      },
+      {
+        "word": "illustrious",
+        "level": "C2",
+        "use": "essay",
+        "ru": "выдающийся, блистательный",
+        "collocation": "an illustrious career",
+        "example": "He retired after an illustrious career in science.",
+        "id": "w-illustrious"
+      }
+    ],
+    "id": "base-famous"
+  },
+  {
+    "base": "typical",
+    "pos": "adj",
+    "ru": "типичный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "quintessential",
+        "level": "C2",
+        "use": "both",
+        "ru": "типичнейший, эталонный",
+        "collocation": "the quintessential example of",
+        "example": "Fish and chips is the quintessential British meal.",
+        "id": "w-quintessential"
+      },
+      {
+        "word": "characteristic",
+        "level": "C1",
+        "use": "essay",
+        "ru": "характерный",
+        "collocation": "characteristic of",
+        "example": "This style is characteristic of his early work.",
+        "id": "w-characteristic"
+      }
+    ],
+    "id": "base-typical"
+  },
+  {
+    "base": "different / various",
+    "pos": "adj",
+    "ru": "разный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "diverse",
+        "level": "C1",
+        "use": "both",
+        "ru": "разнообразный",
+        "collocation": "a diverse range of",
+        "example": "The city attracts people from diverse backgrounds.",
+        "id": "w-diverse"
+      },
+      {
+        "word": "disparate",
+        "level": "C2",
+        "use": "essay",
+        "ru": "разрозненный, несопоставимый",
+        "collocation": "disparate groups / sources",
+        "example": "The project brought together disparate groups of volunteers.",
+        "id": "w-disparate"
+      }
+    ],
+    "id": "base-different-various"
+  },
+  {
+    "base": "similar",
+    "pos": "adj",
+    "ru": "похожий",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "comparable",
+        "level": "C1",
+        "use": "both",
+        "ru": "сопоставимый",
+        "collocation": "comparable to / with",
+        "example": "Prices here are comparable to those in Germany.",
+        "id": "w-comparable"
+      },
+      {
+        "word": "akin to",
+        "level": "C2",
+        "use": "essay",
+        "ru": "сродни, подобный",
+        "collocation": "akin to",
+        "example": "For some teenagers, losing their phone is akin to losing a limb.",
+        "id": "w-akin-to"
+      }
+    ],
+    "id": "base-similar"
+  },
+  {
+    "base": "main",
+    "pos": "adj",
+    "ru": "главный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "fundamental",
+        "level": "C1",
+        "use": "both",
+        "ru": "фундаментальный",
+        "collocation": "a fundamental difference / right",
+        "example": "Access to education is a fundamental right.",
+        "id": "w-fundamental"
+      },
+      {
+        "word": "predominant",
+        "level": "C1",
+        "use": "essay",
+        "ru": "преобладающий",
+        "collocation": "the predominant view",
+        "example": "The predominant view is that the changes went too far.",
+        "id": "w-predominant"
+      }
+    ],
+    "id": "base-main"
+  },
+  {
+    "base": "enough",
+    "pos": "adj",
+    "ru": "достаточный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "sufficient",
+        "level": "C1",
+        "use": "essay",
+        "ru": "достаточный",
+        "collocation": "sufficient evidence / funding",
+        "example": "There is not sufficient evidence to support this claim.",
+        "id": "w-sufficient"
+      },
+      {
+        "word": "ample",
+        "level": "C1",
+        "use": "both",
+        "ru": "обильный, более чем достаточный",
+        "collocation": "ample time / evidence / opportunity",
+        "example": "Make sure you leave ample time to check your essay.",
+        "id": "w-ample"
+      }
+    ],
+    "id": "base-enough"
+  },
+  {
+    "base": "honest / open",
+    "pos": "adj",
+    "ru": "честный, открытый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "candid",
+        "level": "C1",
+        "use": "both",
+        "ru": "откровенный",
+        "collocation": "a candid interview / opinion",
+        "example": "In a candid interview, the singer talked about her failures.",
+        "id": "w-candid"
+      },
+      {
+        "word": "forthright",
+        "level": "C2",
+        "use": "essay",
+        "ru": "прямолинейный",
+        "collocation": "forthright views",
+        "example": "He is known for his forthright views on education.",
+        "id": "w-forthright"
+      }
+    ],
+    "id": "base-honest-open"
+  },
+  {
+    "base": "lazy / without energy",
+    "pos": "adj",
+    "ru": "ленивый, вялый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "lethargic",
+        "level": "C1",
+        "use": "both",
+        "ru": "вялый, апатичный",
+        "collocation": "feel lethargic",
+        "example": "Too much screen time can leave you feeling lethargic.",
+        "id": "w-lethargic"
+      },
+      {
+        "word": "complacent",
+        "level": "C2",
+        "use": "both",
+        "ru": "самоуспокоенный, расслабившийся",
+        "collocation": "become complacent",
+        "example": "After a few wins, the team became complacent.",
+        "note": "Не совсем 'ленивый' — 'расслабился, потому что всё и так хорошо'.",
+        "id": "w-complacent"
+      }
+    ],
+    "id": "base-lazy-without-energy"
+  },
+  {
+    "base": "brave",
+    "pos": "adj",
+    "ru": "смелый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "audacious",
+        "level": "C2",
+        "use": "both",
+        "ru": "дерзкий, смелый",
+        "collocation": "an audacious plan",
+        "example": "It was an audacious plan, but it worked.",
+        "id": "w-audacious"
+      },
+      {
+        "word": "intrepid",
+        "level": "C2",
+        "use": "essay",
+        "ru": "бесстрашный",
+        "collocation": "intrepid explorers / travellers",
+        "example": "Only the most intrepid travellers visit the region in winter.",
+        "id": "w-intrepid"
+      }
+    ],
+    "id": "base-brave"
+  },
+  {
+    "base": "worried / afraid",
+    "pos": "adj",
+    "ru": "обеспокоенный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "apprehensive",
+        "level": "C1",
+        "use": "both",
+        "ru": "встревоженный (о будущем)",
+        "collocation": "apprehensive about",
+        "example": "I was a bit apprehensive about the speaking test.",
+        "id": "w-apprehensive"
+      },
+      {
+        "word": "wary",
+        "level": "C1",
+        "use": "both",
+        "ru": "настороженный",
+        "collocation": "wary of",
+        "example": "People are increasingly wary of sharing personal data online.",
+        "id": "w-wary"
+      }
+    ],
+    "id": "base-worried-afraid"
+  },
+  {
+    "base": "unclear",
+    "pos": "adj",
+    "ru": "неясный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "ambiguous",
+        "level": "C1",
+        "use": "both",
+        "ru": "двусмысленный",
+        "collocation": "an ambiguous answer / ending",
+        "example": "The film has a deliberately ambiguous ending.",
+        "id": "w-ambiguous"
+      },
+      {
+        "word": "nebulous",
+        "level": "C2",
+        "use": "essay",
+        "ru": "туманный, расплывчатый",
+        "collocation": "a nebulous concept",
+        "example": "'Success' is a rather nebulous concept.",
+        "id": "w-nebulous"
+      }
+    ],
+    "id": "base-unclear"
+  },
+  {
+    "base": "sure to happen",
+    "pos": "adj",
+    "ru": "неизбежный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "inevitable",
+        "level": "C1",
+        "use": "both",
+        "ru": "неизбежный",
+        "collocation": "it is inevitable that",
+        "example": "Some mistakes are inevitable when you learn something new.",
+        "id": "w-inevitable"
+      },
+      {
+        "word": "inexorable",
+        "level": "C2",
+        "use": "essay",
+        "ru": "неумолимый",
+        "collocation": "the inexorable rise of",
+        "example": "We are witnessing the inexorable rise of artificial intelligence.",
+        "id": "w-inexorable"
+      }
+    ],
+    "id": "base-sure-to-happen"
+  },
+  {
+    "base": "beautiful",
+    "pos": "adj",
+    "ru": "красивый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "breathtaking",
+        "level": "C1",
+        "use": "speech",
+        "ru": "захватывающий дух",
+        "collocation": "breathtaking views",
+        "example": "The views from the top were breathtaking.",
+        "id": "w-breathtaking"
+      },
+      {
+        "word": "exquisite",
+        "level": "C1",
+        "use": "both",
+        "ru": "изысканный",
+        "collocation": "exquisite detail / taste",
+        "example": "The dress was made with exquisite detail.",
+        "id": "w-exquisite"
+      },
+      {
+        "word": "picturesque",
+        "level": "C1",
+        "use": "both",
+        "ru": "живописный",
+        "collocation": "a picturesque village",
+        "example": "We stayed in a picturesque village by the lake.",
+        "id": "w-picturesque"
+      }
+    ],
+    "id": "base-beautiful"
+  },
+  {
+    "base": "rude",
+    "pos": "adj",
+    "ru": "грубый",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "condescending",
+        "level": "C1",
+        "use": "both",
+        "ru": "снисходительный (свысока)",
+        "collocation": "a condescending tone",
+        "example": "I hate it when teachers use a condescending tone.",
+        "id": "w-condescending"
+      },
+      {
+        "word": "abrasive",
+        "level": "C2",
+        "use": "both",
+        "ru": "резкий, колючий (в общении)",
+        "collocation": "an abrasive manner",
+        "example": "His abrasive manner put many people off.",
+        "id": "w-abrasive"
+      }
+    ],
+    "id": "base-rude"
+  },
+  {
+    "base": "calm",
+    "pos": "adj",
+    "ru": "спокойный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "composed",
+        "level": "C1",
+        "use": "both",
+        "ru": "собранный, хладнокровный",
+        "collocation": "remain composed",
+        "example": "She remained composed throughout the interview.",
+        "id": "w-composed"
+      },
+      {
+        "word": "serene",
+        "level": "C1",
+        "use": "both",
+        "ru": "безмятежный",
+        "collocation": "a serene atmosphere",
+        "example": "The garden has a serene atmosphere.",
+        "id": "w-serene"
+      }
+    ],
+    "id": "base-calm"
+  },
+  {
+    "base": "unstable / changing",
+    "pos": "adj",
+    "ru": "нестабильный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "volatile",
+        "level": "C1",
+        "use": "both",
+        "ru": "изменчивый, взрывоопасный",
+        "collocation": "volatile market / situation",
+        "example": "Bitcoin is a notoriously volatile investment.",
+        "id": "w-volatile"
+      },
+      {
+        "word": "erratic",
+        "level": "C2",
+        "use": "both",
+        "ru": "непредсказуемый, сумбурный",
+        "collocation": "erratic behaviour",
+        "example": "The bus timetable here is rather erratic.",
+        "id": "w-erratic"
+      }
+    ],
+    "id": "base-unstable-changing"
+  },
+  {
+    "base": "complicated",
+    "pos": "adj",
+    "ru": "сложный, запутанный",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "intricate",
+        "level": "C1",
+        "use": "both",
+        "ru": "замысловатый, тонко сделанный",
+        "collocation": "intricate details / patterns",
+        "example": "The game has an intricate plot with many twists.",
+        "id": "w-intricate"
+      },
+      {
+        "word": "convoluted",
+        "level": "C2",
+        "use": "both",
+        "ru": "запутанный (слишком сложный)",
+        "collocation": "a convoluted explanation",
+        "example": "The instructions were so convoluted that nobody understood them.",
+        "id": "w-convoluted"
+      }
+    ],
+    "id": "base-complicated"
+  },
+  {
+    "base": "a lot of / many",
+    "pos": "det",
+    "ru": "много",
+    "category": "adjectives",
+    "upgrades": [
+      {
+        "word": "a wealth of",
+        "level": "C1",
+        "use": "both",
+        "ru": "масса (чего-то ценного)",
+        "collocation": "a wealth of information / experience",
+        "example": "The internet offers a wealth of information.",
+        "id": "w-a-wealth-of"
+      },
+      {
+        "word": "a plethora of",
+        "level": "C2",
+        "use": "both",
+        "ru": "изобилие, огромное количество",
+        "collocation": "a plethora of options",
+        "example": "Today's students have a plethora of options after school.",
+        "id": "w-a-plethora-of"
+      },
+      {
+        "word": "myriad",
+        "level": "C2",
+        "use": "essay",
+        "ru": "бесчисленные",
+        "collocation": "myriad reasons / opportunities",
+        "example": "There are myriad reasons why people move abroad.",
+        "id": "w-myriad"
+      }
+    ],
+    "id": "base-a-lot-of-many"
+  },
+  {
+    "base": "show",
+    "pos": "verb",
+    "ru": "показывать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "illustrate",
+        "level": "C1",
+        "use": "essay",
+        "ru": "иллюстрировать, показывать",
+        "collocation": "this illustrates that",
+        "example": "This example clearly illustrates the dangers of fake news.",
+        "id": "w-illustrate"
+      },
+      {
+        "word": "underscore",
+        "level": "C2",
+        "use": "both",
+        "ru": "подчёркивать (важность)",
+        "collocation": "underscore the need for",
+        "example": "The crisis underscores the need for better planning.",
+        "id": "w-underscore"
+      }
+    ],
+    "id": "base-show"
+  },
+  {
+    "base": "think / believe",
+    "pos": "verb",
+    "ru": "считать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "contend",
+        "level": "C1",
+        "use": "essay",
+        "ru": "утверждать, отстаивать",
+        "collocation": "contend that",
+        "example": "Some experts contend that homework does more harm than good.",
+        "id": "w-contend"
+      },
+      {
+        "word": "maintain",
+        "level": "C1",
+        "use": "essay",
+        "ru": "настаивать, утверждать",
+        "collocation": "maintain that",
+        "example": "He maintains that he did nothing wrong.",
+        "id": "w-maintain"
+      }
+    ],
+    "id": "base-think-believe"
+  },
+  {
+    "base": "say / claim",
+    "pos": "verb",
+    "ru": "заявлять",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "assert",
+        "level": "C1",
+        "use": "essay",
+        "ru": "утверждать (уверенно)",
+        "collocation": "assert that",
+        "example": "The author asserts that technology makes us lonelier.",
+        "id": "w-assert"
+      },
+      {
+        "word": "allege",
+        "level": "C1",
+        "use": "essay",
+        "ru": "утверждать (без доказательств)",
+        "collocation": "it is alleged that",
+        "example": "It is alleged that the company hid the results.",
+        "note": "Используется, когда факт НЕ доказан.",
+        "id": "w-allege"
+      }
+    ],
+    "id": "base-say-claim"
+  },
+  {
+    "base": "increase / rise",
+    "pos": "verb",
+    "ru": "расти, увеличиваться",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "soar",
+        "level": "C1",
+        "use": "both",
+        "ru": "взлетать (о ценах, числах)",
+        "collocation": "prices soar",
+        "example": "House prices have soared in recent years.",
+        "id": "w-soar"
+      },
+      {
+        "word": "escalate",
+        "level": "C1",
+        "use": "both",
+        "ru": "обостряться, нарастать",
+        "collocation": "the conflict / costs escalate",
+        "example": "The argument quickly escalated.",
+        "id": "w-escalate"
+      },
+      {
+        "word": "proliferate",
+        "level": "C2",
+        "use": "essay",
+        "ru": "быстро распространяться",
+        "collocation": "proliferate rapidly",
+        "example": "Fake news proliferates rapidly on social media.",
+        "id": "w-proliferate"
+      }
+    ],
+    "id": "base-increase-rise"
+  },
+  {
+    "base": "decrease / fall",
+    "pos": "verb",
+    "ru": "уменьшаться, падать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "plummet",
+        "level": "C1",
+        "use": "both",
+        "ru": "резко упасть",
+        "collocation": "sales / temperatures plummet",
+        "example": "Sales plummeted after the scandal.",
+        "id": "w-plummet"
+      },
+      {
+        "word": "dwindle",
+        "level": "C2",
+        "use": "both",
+        "ru": "постепенно сокращаться",
+        "collocation": "dwindling numbers / resources",
+        "example": "The number of bees is dwindling worldwide.",
+        "id": "w-dwindle"
+      }
+    ],
+    "id": "base-decrease-fall"
+  },
+  {
+    "base": "make worse",
+    "pos": "verb",
+    "ru": "ухудшать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "exacerbate",
+        "level": "C2",
+        "use": "both",
+        "ru": "усугублять",
+        "collocation": "exacerbate the problem",
+        "example": "Cutting funding would only exacerbate the problem.",
+        "id": "w-exacerbate"
+      },
+      {
+        "word": "aggravate",
+        "level": "C1",
+        "use": "both",
+        "ru": "отягчать, усугублять",
+        "collocation": "aggravate the situation",
+        "example": "Shouting will only aggravate the situation.",
+        "id": "w-aggravate"
+      }
+    ],
+    "id": "base-make-worse"
+  },
+  {
+    "base": "make better / improve",
+    "pos": "verb",
+    "ru": "улучшать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "enhance",
+        "level": "C1",
+        "use": "both",
+        "ru": "усиливать, улучшать",
+        "collocation": "enhance the quality / experience",
+        "example": "Good lighting can enhance the quality of your photos.",
+        "id": "w-enhance"
+      },
+      {
+        "word": "ameliorate",
+        "level": "C2",
+        "use": "essay",
+        "ru": "улучшать (тяжёлую ситуацию)",
+        "collocation": "ameliorate the conditions",
+        "example": "Measures were taken to ameliorate living conditions.",
+        "id": "w-ameliorate"
+      },
+      {
+        "word": "bolster",
+        "level": "C2",
+        "use": "both",
+        "ru": "укреплять, подкреплять",
+        "collocation": "bolster confidence / the economy",
+        "example": "Winning the match bolstered the team's confidence.",
+        "id": "w-bolster"
+      }
+    ],
+    "id": "base-make-better-improve"
+  },
+  {
+    "base": "damage / weaken",
+    "pos": "verb",
+    "ru": "вредить, ослаблять",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "undermine",
+        "level": "C1",
+        "use": "both",
+        "ru": "подрывать",
+        "collocation": "undermine trust / authority",
+        "example": "Constant lies undermine trust in politicians.",
+        "id": "w-undermine"
+      },
+      {
+        "word": "erode",
+        "level": "C1",
+        "use": "essay",
+        "ru": "постепенно разрушать",
+        "collocation": "erode trust / privacy",
+        "example": "Social media is slowly eroding our privacy.",
+        "id": "w-erode"
+      },
+      {
+        "word": "devastate",
+        "level": "C1",
+        "use": "both",
+        "ru": "опустошать, разрушать",
+        "collocation": "be devastated by",
+        "example": "The town was devastated by the floods.",
+        "id": "w-devastate"
+      }
+    ],
+    "id": "base-damage-weaken"
+  },
+  {
+    "base": "solve / deal with",
+    "pos": "verb",
+    "ru": "решать (проблему)",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "tackle",
+        "level": "C1",
+        "use": "both",
+        "ru": "браться за решение",
+        "collocation": "tackle the problem / issue",
+        "example": "We need to tackle the problem of youth unemployment.",
+        "id": "w-tackle"
+      },
+      {
+        "word": "alleviate",
+        "level": "C1",
+        "use": "essay",
+        "ru": "облегчать, смягчать",
+        "collocation": "alleviate poverty / stress",
+        "example": "Exercise can help alleviate stress.",
+        "id": "w-alleviate"
+      },
+      {
+        "word": "grapple with",
+        "level": "C2",
+        "use": "both",
+        "ru": "биться над (сложной проблемой)",
+        "collocation": "grapple with the issue",
+        "example": "Many cities are grappling with air pollution.",
+        "id": "w-grapple-with"
+      }
+    ],
+    "id": "base-solve-deal-with"
+  },
+  {
+    "base": "cause",
+    "pos": "verb",
+    "ru": "вызывать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "trigger",
+        "level": "C1",
+        "use": "both",
+        "ru": "спровоцировать",
+        "collocation": "trigger a reaction / crisis",
+        "example": "The decision triggered a wave of protests.",
+        "id": "w-trigger"
+      },
+      {
+        "word": "spark",
+        "level": "C1",
+        "use": "both",
+        "ru": "дать толчок, разжечь",
+        "collocation": "spark a debate / interest",
+        "example": "The film sparked a debate about privacy.",
+        "id": "w-spark"
+      },
+      {
+        "word": "give rise to",
+        "level": "C1",
+        "use": "essay",
+        "ru": "порождать",
+        "collocation": "give rise to concerns",
+        "example": "The new law has given rise to serious concerns.",
+        "id": "w-give-rise-to"
+      }
+    ],
+    "id": "base-cause"
+  },
+  {
+    "base": "stop / limit",
+    "pos": "verb",
+    "ru": "останавливать, ограничивать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "halt",
+        "level": "C1",
+        "use": "both",
+        "ru": "остановить",
+        "collocation": "bring to a halt",
+        "example": "The strike brought the city to a halt.",
+        "id": "w-halt"
+      },
+      {
+        "word": "curb",
+        "level": "C1",
+        "use": "essay",
+        "ru": "сдерживать, обуздывать",
+        "collocation": "curb emissions / spending",
+        "example": "Governments must curb carbon emissions.",
+        "id": "w-curb"
+      }
+    ],
+    "id": "base-stop-limit"
+  },
+  {
+    "base": "help / support",
+    "pos": "verb",
+    "ru": "помогать, способствовать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "foster",
+        "level": "C1",
+        "use": "essay",
+        "ru": "способствовать развитию",
+        "collocation": "foster creativity / cooperation",
+        "example": "Team sports foster cooperation and discipline.",
+        "id": "w-foster"
+      },
+      {
+        "word": "facilitate",
+        "level": "C1",
+        "use": "essay",
+        "ru": "облегчать, содействовать",
+        "collocation": "facilitate learning / communication",
+        "example": "Technology can facilitate communication between cultures.",
+        "id": "w-facilitate"
+      }
+    ],
+    "id": "base-help-support"
+  },
+  {
+    "base": "use",
+    "pos": "verb",
+    "ru": "использовать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "utilise",
+        "level": "C1",
+        "use": "essay",
+        "ru": "использовать, применять",
+        "collocation": "utilise resources",
+        "example": "Schools should utilise online resources more effectively.",
+        "id": "w-utilise"
+      },
+      {
+        "word": "harness",
+        "level": "C2",
+        "use": "both",
+        "ru": "обуздать и использовать",
+        "collocation": "harness the power of",
+        "example": "We should harness the power of the sun and wind.",
+        "id": "w-harness"
+      }
+    ],
+    "id": "base-use"
+  },
+  {
+    "base": "get",
+    "pos": "verb",
+    "ru": "получать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "acquire",
+        "level": "C1",
+        "use": "essay",
+        "ru": "приобретать (навыки, знания)",
+        "collocation": "acquire skills / knowledge",
+        "example": "Children acquire languages more easily than adults.",
+        "id": "w-acquire"
+      },
+      {
+        "word": "procure",
+        "level": "C2",
+        "use": "essay",
+        "ru": "раздобыть, закупать",
+        "collocation": "procure supplies",
+        "example": "The hospital struggled to procure enough masks.",
+        "id": "w-procure"
+      }
+    ],
+    "id": "base-get"
+  },
+  {
+    "base": "understand",
+    "pos": "verb",
+    "ru": "понимать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "grasp",
+        "level": "C1",
+        "use": "both",
+        "ru": "ухватить суть",
+        "collocation": "grasp the concept / idea",
+        "example": "It took me a while to grasp the concept.",
+        "id": "w-grasp"
+      },
+      {
+        "word": "comprehend",
+        "level": "C1",
+        "use": "essay",
+        "ru": "постигать",
+        "collocation": "fully comprehend",
+        "example": "Few people fully comprehend the scale of the problem.",
+        "id": "w-comprehend"
+      },
+      {
+        "word": "fathom",
+        "level": "C2",
+        "use": "speech",
+        "ru": "постичь (обычно с отрицанием)",
+        "collocation": "I can't fathom why",
+        "example": "I can't fathom why anyone would pay that much.",
+        "id": "w-fathom"
+      }
+    ],
+    "id": "base-understand"
+  },
+  {
+    "base": "explain",
+    "pos": "verb",
+    "ru": "объяснять",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "shed light on",
+        "level": "C1",
+        "use": "both",
+        "ru": "пролить свет на",
+        "collocation": "shed light on the causes",
+        "example": "The study sheds light on why teenagers sleep so late.",
+        "id": "w-shed-light-on"
+      },
+      {
+        "word": "elucidate",
+        "level": "C2",
+        "use": "essay",
+        "ru": "разъяснять",
+        "collocation": "elucidate a point",
+        "example": "Could you elucidate that point a little further?",
+        "id": "w-elucidate"
+      }
+    ],
+    "id": "base-explain"
+  },
+  {
+    "base": "avoid",
+    "pos": "verb",
+    "ru": "избегать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "circumvent",
+        "level": "C2",
+        "use": "essay",
+        "ru": "обходить (правила)",
+        "collocation": "circumvent the rules / restrictions",
+        "example": "Many users circumvent the restrictions with a VPN.",
+        "id": "w-circumvent"
+      },
+      {
+        "word": "steer clear of",
+        "level": "C1",
+        "use": "speech",
+        "ru": "держаться подальше от",
+        "collocation": "steer clear of",
+        "example": "I try to steer clear of fast food before competitions.",
+        "id": "w-steer-clear-of"
+      }
+    ],
+    "id": "base-avoid"
+  },
+  {
+    "base": "ignore",
+    "pos": "verb",
+    "ru": "игнорировать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "disregard",
+        "level": "C1",
+        "use": "essay",
+        "ru": "пренебрегать",
+        "collocation": "disregard the rules / advice",
+        "example": "Many drivers disregard the speed limit.",
+        "id": "w-disregard"
+      },
+      {
+        "word": "turn a blind eye to",
+        "level": "C1",
+        "use": "both",
+        "ru": "закрывать глаза на",
+        "collocation": "turn a blind eye to",
+        "example": "The authorities turned a blind eye to the problem.",
+        "id": "w-turn-a-blind-eye-to"
+      }
+    ],
+    "id": "base-ignore"
+  },
+  {
+    "base": "criticise",
+    "pos": "verb",
+    "ru": "критиковать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "condemn",
+        "level": "C1",
+        "use": "essay",
+        "ru": "осуждать",
+        "collocation": "be widely condemned",
+        "example": "The attack was widely condemned.",
+        "id": "w-condemn"
+      },
+      {
+        "word": "slam",
+        "level": "C1",
+        "use": "speech",
+        "ru": "разнести (в критике)",
+        "collocation": "slam the decision",
+        "example": "Fans slammed the decision to raise ticket prices.",
+        "note": "Газетное/разговорное слово, в эссе лучше criticise / condemn.",
+        "id": "w-slam"
+      }
+    ],
+    "id": "base-criticise"
+  },
+  {
+    "base": "start",
+    "pos": "verb",
+    "ru": "начинать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "embark on",
+        "level": "C1",
+        "use": "both",
+        "ru": "приступать к (чему-то большому)",
+        "collocation": "embark on a journey / career",
+        "example": "She embarked on a career in medicine.",
+        "id": "w-embark-on"
+      },
+      {
+        "word": "initiate",
+        "level": "C1",
+        "use": "essay",
+        "ru": "инициировать",
+        "collocation": "initiate a project / change",
+        "example": "The students initiated a recycling project.",
+        "id": "w-initiate"
+      }
+    ],
+    "id": "base-start"
+  },
+  {
+    "base": "end / finish",
+    "pos": "verb",
+    "ru": "заканчивать(ся)",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "culminate in",
+        "level": "C2",
+        "use": "essay",
+        "ru": "завершиться (кульминацией)",
+        "collocation": "culminate in",
+        "example": "Months of training culminated in a national title.",
+        "id": "w-culminate-in"
+      },
+      {
+        "word": "wrap up",
+        "level": "C1",
+        "use": "speech",
+        "ru": "закругляться",
+        "collocation": "let's wrap up",
+        "example": "Let's wrap up the meeting here.",
+        "id": "w-wrap-up"
+      }
+    ],
+    "id": "base-end-finish"
+  },
+  {
+    "base": "need / require",
+    "pos": "verb",
+    "ru": "требовать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "necessitate",
+        "level": "C2",
+        "use": "essay",
+        "ru": "делать необходимым",
+        "collocation": "necessitate changes",
+        "example": "The new rules necessitate major changes to the timetable.",
+        "id": "w-necessitate"
+      },
+      {
+        "word": "call for",
+        "level": "C1",
+        "use": "both",
+        "ru": "требовать, призывать к",
+        "collocation": "the situation calls for",
+        "example": "This situation calls for immediate action.",
+        "id": "w-call-for"
+      }
+    ],
+    "id": "base-need-require"
+  },
+  {
+    "base": "change",
+    "pos": "verb",
+    "ru": "менять",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "revolutionise",
+        "level": "C1",
+        "use": "both",
+        "ru": "совершить переворот в",
+        "collocation": "revolutionise the industry",
+        "example": "Smartphones revolutionised the way we communicate.",
+        "id": "w-revolutionise"
+      },
+      {
+        "word": "overhaul",
+        "level": "C1",
+        "use": "both",
+        "ru": "капитально перестроить",
+        "collocation": "overhaul the system",
+        "example": "The education system needs a complete overhaul.",
+        "id": "w-overhaul"
+      }
+    ],
+    "id": "base-change"
+  },
+  {
+    "base": "check / examine",
+    "pos": "verb",
+    "ru": "проверять, изучать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "scrutinise",
+        "level": "C1",
+        "use": "both",
+        "ru": "тщательно изучать",
+        "collocation": "closely scrutinise",
+        "example": "Every word of the contract was closely scrutinised.",
+        "id": "w-scrutinise"
+      },
+      {
+        "word": "assess",
+        "level": "C1",
+        "use": "essay",
+        "ru": "оценивать",
+        "collocation": "assess the impact",
+        "example": "It is too early to assess the impact of the reform.",
+        "id": "w-assess"
+      }
+    ],
+    "id": "base-check-examine"
+  },
+  {
+    "base": "try",
+    "pos": "verb",
+    "ru": "пытаться, стремиться",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "strive",
+        "level": "C1",
+        "use": "both",
+        "ru": "стремиться",
+        "collocation": "strive for / to do",
+        "example": "We should always strive for excellence.",
+        "id": "w-strive"
+      },
+      {
+        "word": "endeavour",
+        "level": "C2",
+        "use": "essay",
+        "ru": "прилагать усилия",
+        "collocation": "endeavour to do",
+        "example": "The school endeavours to support every student.",
+        "id": "w-endeavour"
+      }
+    ],
+    "id": "base-try"
+  },
+  {
+    "base": "hide",
+    "pos": "verb",
+    "ru": "скрывать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "conceal",
+        "level": "C1",
+        "use": "essay",
+        "ru": "скрывать",
+        "collocation": "conceal the truth",
+        "example": "He tried to conceal the truth from his parents.",
+        "id": "w-conceal"
+      },
+      {
+        "word": "obscure",
+        "level": "C2",
+        "use": "both",
+        "ru": "затемнять, затушёвывать",
+        "collocation": "obscure the fact that",
+        "example": "The statistics obscure the fact that many people are still poor.",
+        "id": "w-obscure"
+      }
+    ],
+    "id": "base-hide"
+  },
+  {
+    "base": "agree",
+    "pos": "verb",
+    "ru": "соглашаться",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "concur",
+        "level": "C2",
+        "use": "essay",
+        "ru": "соглашаться (формально)",
+        "collocation": "concur with",
+        "example": "Most experts concur with this view.",
+        "id": "w-concur"
+      },
+      {
+        "word": "see eye to eye",
+        "level": "C1",
+        "use": "speech",
+        "ru": "сходиться во взглядах",
+        "collocation": "see eye to eye on",
+        "example": "My parents and I don't always see eye to eye on music.",
+        "id": "w-see-eye-to-eye"
+      }
+    ],
+    "id": "base-agree"
+  },
+  {
+    "base": "disagree",
+    "pos": "verb",
+    "ru": "не соглашаться",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "take issue with",
+        "level": "C1",
+        "use": "both",
+        "ru": "оспаривать, не соглашаться с",
+        "collocation": "take issue with the claim",
+        "example": "I take issue with the idea that games are a waste of time.",
+        "id": "w-take-issue-with"
+      },
+      {
+        "word": "dispute",
+        "level": "C1",
+        "use": "essay",
+        "ru": "оспаривать",
+        "collocation": "few would dispute that",
+        "example": "Few would dispute that exercise is good for you.",
+        "id": "w-dispute"
+      }
+    ],
+    "id": "base-disagree"
+  },
+  {
+    "base": "exaggerate",
+    "pos": "verb",
+    "ru": "преувеличивать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "overstate",
+        "level": "C1",
+        "use": "essay",
+        "ru": "преувеличивать",
+        "collocation": "cannot be overstated",
+        "example": "The importance of sleep cannot be overstated.",
+        "id": "w-overstate"
+      },
+      {
+        "word": "blow out of proportion",
+        "level": "C1",
+        "use": "speech",
+        "ru": "раздуть (из мухи слона)",
+        "collocation": "blow sth out of proportion",
+        "example": "The media blew the story out of proportion.",
+        "id": "w-blow-out-of-proportion"
+      }
+    ],
+    "id": "base-exaggerate"
+  },
+  {
+    "base": "think about",
+    "pos": "verb",
+    "ru": "обдумывать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "contemplate",
+        "level": "C1",
+        "use": "both",
+        "ru": "размышлять, рассматривать",
+        "collocation": "contemplate the idea of",
+        "example": "I've been contemplating the idea of studying abroad.",
+        "id": "w-contemplate"
+      },
+      {
+        "word": "ponder",
+        "level": "C1",
+        "use": "both",
+        "ru": "раздумывать",
+        "collocation": "ponder the question",
+        "example": "Philosophers have pondered this question for centuries.",
+        "id": "w-ponder"
+      }
+    ],
+    "id": "base-think-about"
+  },
+  {
+    "base": "depend on",
+    "pos": "verb",
+    "ru": "зависеть от",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "hinge on",
+        "level": "C2",
+        "use": "both",
+        "ru": "целиком зависеть от",
+        "collocation": "everything hinges on",
+        "example": "The whole plan hinges on getting the funding.",
+        "id": "w-hinge-on"
+      },
+      {
+        "word": "be contingent on",
+        "level": "C2",
+        "use": "essay",
+        "ru": "обусловливаться",
+        "collocation": "be contingent on / upon",
+        "example": "The offer is contingent on your exam results.",
+        "id": "w-be-contingent-on"
+      }
+    ],
+    "id": "base-depend-on"
+  },
+  {
+    "base": "prove wrong",
+    "pos": "verb",
+    "ru": "опровергать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "debunk",
+        "level": "C1",
+        "use": "both",
+        "ru": "развенчать (миф)",
+        "collocation": "debunk a myth",
+        "example": "Scientists have debunked the myth that we only use 10% of our brain.",
+        "id": "w-debunk"
+      },
+      {
+        "word": "refute",
+        "level": "C2",
+        "use": "essay",
+        "ru": "опровергать (доводами)",
+        "collocation": "refute the claim",
+        "example": "The author refutes this claim with clear evidence.",
+        "id": "w-refute"
+      }
+    ],
+    "id": "base-prove-wrong"
+  },
+  {
+    "base": "encourage",
+    "pos": "verb",
+    "ru": "поощрять, стимулировать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "spur",
+        "level": "C1",
+        "use": "both",
+        "ru": "подстегнуть",
+        "collocation": "spur growth / innovation",
+        "example": "Low taxes may spur economic growth.",
+        "id": "w-spur"
+      },
+      {
+        "word": "incentivise",
+        "level": "C1",
+        "use": "essay",
+        "ru": "стимулировать (выгодой)",
+        "collocation": "incentivise people to",
+        "example": "Cities should incentivise people to cycle to work.",
+        "id": "w-incentivise"
+      }
+    ],
+    "id": "base-encourage"
+  },
+  {
+    "base": "ban",
+    "pos": "verb",
+    "ru": "запрещать",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "prohibit",
+        "level": "C1",
+        "use": "essay",
+        "ru": "запрещать (официально)",
+        "collocation": "be strictly prohibited",
+        "example": "Smoking is strictly prohibited on school grounds.",
+        "id": "w-prohibit"
+      },
+      {
+        "word": "outlaw",
+        "level": "C1",
+        "use": "both",
+        "ru": "объявить вне закона",
+        "collocation": "outlaw the practice",
+        "example": "Several countries have outlawed single-use plastic.",
+        "id": "w-outlaw"
+      }
+    ],
+    "id": "base-ban"
+  },
+  {
+    "base": "waste",
+    "pos": "verb",
+    "ru": "тратить впустую",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "squander",
+        "level": "C2",
+        "use": "both",
+        "ru": "растрачивать, упускать",
+        "collocation": "squander an opportunity / money",
+        "example": "Don't squander this opportunity.",
+        "id": "w-squander"
+      },
+      {
+        "word": "fritter away",
+        "level": "C2",
+        "use": "speech",
+        "ru": "профукать (по мелочам)",
+        "collocation": "fritter away time / money",
+        "example": "I frittered away the whole weekend on TikTok.",
+        "id": "w-fritter-away"
+      }
+    ],
+    "id": "base-waste"
+  },
+  {
+    "base": "get worse",
+    "pos": "verb",
+    "ru": "ухудшаться",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "deteriorate",
+        "level": "C1",
+        "use": "both",
+        "ru": "ухудшаться",
+        "collocation": "health / relations deteriorate",
+        "example": "His health deteriorated rapidly.",
+        "id": "w-deteriorate"
+      },
+      {
+        "word": "go downhill",
+        "level": "C1",
+        "use": "speech",
+        "ru": "катиться по наклонной",
+        "collocation": "it's all gone downhill",
+        "example": "The series went downhill after the third season.",
+        "id": "w-go-downhill"
+      }
+    ],
+    "id": "base-get-worse"
+  },
+  {
+    "base": "surprise",
+    "pos": "verb",
+    "ru": "удивлять",
+    "category": "verbs",
+    "upgrades": [
+      {
+        "word": "astound",
+        "level": "C1",
+        "use": "both",
+        "ru": "поражать",
+        "collocation": "be astounded by",
+        "example": "We were astounded by the size of the stadium.",
+        "id": "w-astound"
+      },
+      {
+        "word": "take aback",
+        "level": "C1",
+        "use": "speech",
+        "ru": "застать врасплох, ошеломить",
+        "collocation": "be taken aback by",
+        "example": "I was taken aback by how direct she was.",
+        "id": "w-take-aback"
+      }
+    ],
+    "id": "base-surprise"
+  },
+  {
+    "base": "problem",
+    "pos": "noun",
+    "ru": "проблема",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "predicament",
+        "level": "C2",
+        "use": "both",
+        "ru": "затруднительное положение",
+        "collocation": "be in a predicament",
+        "example": "Missing the last bus left us in a real predicament.",
+        "id": "w-predicament"
+      },
+      {
+        "word": "conundrum",
+        "level": "C2",
+        "use": "both",
+        "ru": "головоломка, неразрешимый вопрос",
+        "collocation": "a moral conundrum",
+        "example": "Self-driving cars pose a moral conundrum.",
+        "id": "w-conundrum"
+      },
+      {
+        "word": "dilemma",
+        "level": "C1",
+        "use": "both",
+        "ru": "дилемма (выбор из двух)",
+        "collocation": "face a dilemma",
+        "example": "Many graduates face the dilemma of staying or moving abroad.",
+        "id": "w-dilemma"
+      }
+    ],
+    "id": "base-problem"
+  },
+  {
+    "base": "advantage",
+    "pos": "noun",
+    "ru": "преимущество",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "merit",
+        "level": "C1",
+        "use": "essay",
+        "ru": "достоинство",
+        "collocation": "the merits of",
+        "example": "Let us consider the merits of online learning.",
+        "id": "w-merit"
+      },
+      {
+        "word": "asset",
+        "level": "C1",
+        "use": "both",
+        "ru": "ценный ресурс, плюс",
+        "collocation": "a great asset to",
+        "example": "Speaking three languages is a great asset.",
+        "id": "w-asset"
+      }
+    ],
+    "id": "base-advantage"
+  },
+  {
+    "base": "disadvantage",
+    "pos": "noun",
+    "ru": "недостаток",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "drawback",
+        "level": "C1",
+        "use": "both",
+        "ru": "минус, недостаток",
+        "collocation": "the main drawback",
+        "example": "The main drawback is the cost.",
+        "id": "w-drawback"
+      },
+      {
+        "word": "pitfall",
+        "level": "C1",
+        "use": "both",
+        "ru": "подводный камень",
+        "collocation": "avoid common pitfalls",
+        "example": "This guide helps you avoid common pitfalls in essays.",
+        "id": "w-pitfall"
+      }
+    ],
+    "id": "base-disadvantage"
+  },
+  {
+    "base": "result / consequence",
+    "pos": "noun",
+    "ru": "результат, последствие",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "repercussions",
+        "level": "C1",
+        "use": "essay",
+        "ru": "(негативные) последствия",
+        "collocation": "serious repercussions",
+        "example": "The decision could have serious repercussions for the economy.",
+        "id": "w-repercussions"
+      },
+      {
+        "word": "ramifications",
+        "level": "C2",
+        "use": "essay",
+        "ru": "далеко идущие последствия",
+        "collocation": "the full ramifications of",
+        "example": "Few people understand the full ramifications of AI.",
+        "id": "w-ramifications"
+      }
+    ],
+    "id": "base-result-consequence"
+  },
+  {
+    "base": "reason",
+    "pos": "noun",
+    "ru": "причина",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "rationale",
+        "level": "C2",
+        "use": "essay",
+        "ru": "обоснование",
+        "collocation": "the rationale behind",
+        "example": "The rationale behind the new rule is unclear.",
+        "id": "w-rationale"
+      },
+      {
+        "word": "motive",
+        "level": "C1",
+        "use": "both",
+        "ru": "мотив",
+        "collocation": "an ulterior motive",
+        "example": "I suspect he had an ulterior motive.",
+        "id": "w-motive"
+      }
+    ],
+    "id": "base-reason"
+  },
+  {
+    "base": "change",
+    "pos": "noun",
+    "ru": "изменение",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "shift",
+        "level": "C1",
+        "use": "both",
+        "ru": "сдвиг",
+        "collocation": "a shift in attitudes",
+        "example": "There has been a major shift in attitudes towards remote work.",
+        "id": "w-shift"
+      },
+      {
+        "word": "paradigm shift",
+        "level": "C2",
+        "use": "essay",
+        "ru": "смена парадигмы",
+        "collocation": "represent a paradigm shift",
+        "example": "The internet represented a paradigm shift in education.",
+        "id": "w-paradigm-shift"
+      }
+    ],
+    "id": "base-change-2"
+  },
+  {
+    "base": "idea",
+    "pos": "noun",
+    "ru": "идея, понятие",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "notion",
+        "level": "C1",
+        "use": "both",
+        "ru": "представление, понятие",
+        "collocation": "the notion that",
+        "example": "I reject the notion that young people are lazy.",
+        "id": "w-notion"
+      },
+      {
+        "word": "premise",
+        "level": "C2",
+        "use": "essay",
+        "ru": "исходная посылка",
+        "collocation": "be based on the premise that",
+        "example": "The argument is based on the premise that people act rationally.",
+        "id": "w-premise"
+      }
+    ],
+    "id": "base-idea"
+  },
+  {
+    "base": "opinion / view",
+    "pos": "noun",
+    "ru": "мнение, позиция",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "stance",
+        "level": "C1",
+        "use": "both",
+        "ru": "позиция",
+        "collocation": "take a stance on",
+        "example": "The school took a firm stance on bullying.",
+        "id": "w-stance"
+      },
+      {
+        "word": "standpoint",
+        "level": "C1",
+        "use": "essay",
+        "ru": "точка зрения",
+        "collocation": "from an economic standpoint",
+        "example": "From an economic standpoint, the plan makes sense.",
+        "id": "w-standpoint"
+      }
+    ],
+    "id": "base-opinion-view"
+  },
+  {
+    "base": "chance / opportunity",
+    "pos": "noun",
+    "ru": "шанс, перспектива",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "prospect",
+        "level": "C1",
+        "use": "both",
+        "ru": "перспектива",
+        "collocation": "the prospect of",
+        "example": "The prospect of studying in Vienna excites me.",
+        "id": "w-prospect"
+      },
+      {
+        "word": "window of opportunity",
+        "level": "C1",
+        "use": "both",
+        "ru": "окно возможностей",
+        "collocation": "a narrow window of opportunity",
+        "example": "We have a narrow window of opportunity to act.",
+        "id": "w-window-of-opportunity"
+      }
+    ],
+    "id": "base-chance-opportunity"
+  },
+  {
+    "base": "danger",
+    "pos": "noun",
+    "ru": "опасность",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "peril",
+        "level": "C2",
+        "use": "essay",
+        "ru": "серьёзная опасность",
+        "collocation": "the perils of",
+        "example": "The article warns of the perils of social media.",
+        "id": "w-peril"
+      },
+      {
+        "word": "hazard",
+        "level": "C1",
+        "use": "both",
+        "ru": "угроза, фактор риска",
+        "collocation": "a health hazard",
+        "example": "Air pollution is a major health hazard.",
+        "id": "w-hazard"
+      }
+    ],
+    "id": "base-danger"
+  },
+  {
+    "base": "lack",
+    "pos": "noun",
+    "ru": "нехватка",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "scarcity",
+        "level": "C1",
+        "use": "essay",
+        "ru": "дефицит",
+        "collocation": "scarcity of water / resources",
+        "example": "Water scarcity affects millions of people.",
+        "id": "w-scarcity"
+      },
+      {
+        "word": "dearth",
+        "level": "C2",
+        "use": "essay",
+        "ru": "острая нехватка",
+        "collocation": "a dearth of",
+        "example": "There is a dearth of affordable housing in the capital.",
+        "id": "w-dearth"
+      }
+    ],
+    "id": "base-lack"
+  },
+  {
+    "base": "growth / increase",
+    "pos": "noun",
+    "ru": "рост",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "surge",
+        "level": "C1",
+        "use": "both",
+        "ru": "резкий скачок",
+        "collocation": "a surge in",
+        "example": "There has been a surge in online shopping.",
+        "id": "w-surge"
+      },
+      {
+        "word": "upsurge",
+        "level": "C2",
+        "use": "essay",
+        "ru": "подъём, всплеск",
+        "collocation": "an upsurge in interest",
+        "example": "The film led to an upsurge in interest in chess.",
+        "id": "w-upsurge"
+      }
+    ],
+    "id": "base-growth-increase"
+  },
+  {
+    "base": "mistake",
+    "pos": "noun",
+    "ru": "ошибка",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "blunder",
+        "level": "C1",
+        "use": "speech",
+        "ru": "грубая ошибка, промах",
+        "collocation": "a costly blunder",
+        "example": "Leaving his phone at home was a costly blunder.",
+        "id": "w-blunder"
+      },
+      {
+        "word": "oversight",
+        "level": "C1",
+        "use": "essay",
+        "ru": "недосмотр",
+        "collocation": "due to an oversight",
+        "example": "Due to an oversight, the results were published late.",
+        "id": "w-oversight"
+      }
+    ],
+    "id": "base-mistake"
+  },
+  {
+    "base": "influence / effect",
+    "pos": "noun",
+    "ru": "влияние",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "bearing",
+        "level": "C2",
+        "use": "essay",
+        "ru": "отношение, влияние",
+        "collocation": "have a bearing on",
+        "example": "Your diet has a direct bearing on your energy levels.",
+        "id": "w-bearing"
+      },
+      {
+        "word": "sway",
+        "level": "C2",
+        "use": "both",
+        "ru": "власть, влияние",
+        "collocation": "hold sway over",
+        "example": "Influencers hold considerable sway over young people.",
+        "id": "w-sway"
+      }
+    ],
+    "id": "base-influence-effect"
+  },
+  {
+    "base": "aim / goal",
+    "pos": "noun",
+    "ru": "цель",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "objective",
+        "level": "C1",
+        "use": "essay",
+        "ru": "цель (конкретная)",
+        "collocation": "the main objective",
+        "example": "The main objective of the project is to reduce waste.",
+        "id": "w-objective"
+      },
+      {
+        "word": "aspiration",
+        "level": "C1",
+        "use": "both",
+        "ru": "стремление, мечта",
+        "collocation": "career aspirations",
+        "example": "What are your career aspirations?",
+        "id": "w-aspiration"
+      }
+    ],
+    "id": "base-aim-goal"
+  },
+  {
+    "base": "thing / part",
+    "pos": "noun",
+    "ru": "вещь, аспект",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "aspect",
+        "level": "C1",
+        "use": "essay",
+        "ru": "аспект",
+        "collocation": "every aspect of",
+        "example": "Technology affects every aspect of our lives.",
+        "id": "w-aspect"
+      },
+      {
+        "word": "facet",
+        "level": "C2",
+        "use": "essay",
+        "ru": "грань",
+        "collocation": "another facet of",
+        "example": "This is just one facet of a much bigger issue.",
+        "id": "w-facet"
+      }
+    ],
+    "id": "base-thing-part"
+  },
+  {
+    "base": "trend",
+    "pos": "noun",
+    "ru": "тренд",
+    "category": "nouns",
+    "upgrades": [
+      {
+        "word": "phenomenon",
+        "level": "C1",
+        "use": "essay",
+        "ru": "явление",
+        "collocation": "a global phenomenon",
+        "example": "K-pop has become a global phenomenon.",
+        "id": "w-phenomenon"
+      },
+      {
+        "word": "craze",
+        "level": "C1",
+        "use": "speech",
+        "ru": "повальное увлечение",
+        "collocation": "the latest craze",
+        "example": "Padel is the latest craze in Europe.",
+        "id": "w-craze"
+      }
+    ],
+    "id": "base-trend"
+  },
+  {
+    "base": "very",
+    "pos": "adv",
+    "ru": "очень",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "remarkably",
+        "level": "C1",
+        "use": "both",
+        "ru": "удивительно",
+        "collocation": "remarkably well / similar",
+        "example": "The two plans are remarkably similar.",
+        "id": "w-remarkably"
+      },
+      {
+        "word": "profoundly",
+        "level": "C1",
+        "use": "essay",
+        "ru": "глубоко",
+        "collocation": "profoundly affect / change",
+        "example": "The pandemic profoundly changed how we work.",
+        "id": "w-profoundly"
+      },
+      {
+        "word": "exceedingly",
+        "level": "C2",
+        "use": "essay",
+        "ru": "чрезвычайно",
+        "collocation": "exceedingly rare / difficult",
+        "example": "Such cases are exceedingly rare.",
+        "id": "w-exceedingly"
+      }
+    ],
+    "id": "base-very"
+  },
+  {
+    "base": "really / truly",
+    "pos": "adv",
+    "ru": "действительно",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "genuinely",
+        "level": "C1",
+        "use": "both",
+        "ru": "искренне, по-настоящему",
+        "collocation": "genuinely believe / interested",
+        "example": "I genuinely believe this could work.",
+        "id": "w-genuinely"
+      },
+      {
+        "word": "undeniably",
+        "level": "C1",
+        "use": "both",
+        "ru": "бесспорно",
+        "collocation": "undeniably true / useful",
+        "example": "The internet is undeniably useful, but it has its dark side.",
+        "id": "w-undeniably"
+      }
+    ],
+    "id": "base-really-truly"
+  },
+  {
+    "base": "completely",
+    "pos": "adv",
+    "ru": "полностью",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "utterly",
+        "level": "C1",
+        "use": "speech",
+        "ru": "совершенно (часто с негативом)",
+        "collocation": "utterly ridiculous / exhausted",
+        "example": "The whole idea is utterly ridiculous.",
+        "id": "w-utterly"
+      },
+      {
+        "word": "wholly",
+        "level": "C1",
+        "use": "essay",
+        "ru": "целиком",
+        "collocation": "wholly unacceptable / responsible",
+        "example": "Such behaviour is wholly unacceptable.",
+        "id": "w-wholly"
+      }
+    ],
+    "id": "base-completely"
+  },
+  {
+    "base": "almost",
+    "pos": "adv",
+    "ru": "почти",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "virtually",
+        "level": "C1",
+        "use": "both",
+        "ru": "практически",
+        "collocation": "virtually impossible / every",
+        "example": "Virtually every teenager owns a smartphone.",
+        "id": "w-virtually"
+      },
+      {
+        "word": "all but",
+        "level": "C2",
+        "use": "both",
+        "ru": "почти, едва ли не",
+        "collocation": "all but impossible / disappeared",
+        "example": "Phone boxes have all but disappeared.",
+        "note": "all but impossible = почти невозможно (не 'всё, кроме').",
+        "id": "w-all-but"
+      }
+    ],
+    "id": "base-almost"
+  },
+  {
+    "base": "often",
+    "pos": "adv",
+    "ru": "часто",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "routinely",
+        "level": "C1",
+        "use": "both",
+        "ru": "регулярно, как правило",
+        "collocation": "routinely ignored / checked",
+        "example": "Safety rules are routinely ignored on building sites.",
+        "id": "w-routinely"
+      },
+      {
+        "word": "more often than not",
+        "level": "C1",
+        "use": "both",
+        "ru": "чаще всего",
+        "collocation": "more often than not",
+        "example": "More often than not, the cheapest option costs more in the end.",
+        "id": "w-more-often-than-not"
+      }
+    ],
+    "id": "base-often"
+  },
+  {
+    "base": "obviously / clearly",
+    "pos": "adv",
+    "ru": "очевидно",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "evidently",
+        "level": "C1",
+        "use": "essay",
+        "ru": "очевидно, по всей видимости",
+        "collocation": "evidently",
+        "example": "Evidently, the campaign has not worked.",
+        "id": "w-evidently"
+      },
+      {
+        "word": "undoubtedly",
+        "level": "C1",
+        "use": "both",
+        "ru": "несомненно",
+        "collocation": "undoubtedly the best",
+        "example": "This is undoubtedly the best album of the decade.",
+        "id": "w-undoubtedly"
+      }
+    ],
+    "id": "base-obviously-clearly"
+  },
+  {
+    "base": "maybe / possibly",
+    "pos": "adv",
+    "ru": "возможно",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "arguably",
+        "level": "C1",
+        "use": "both",
+        "ru": "пожалуй, можно утверждать",
+        "collocation": "arguably the most",
+        "example": "Pink Floyd are arguably the most influential band of the 70s.",
+        "id": "w-arguably"
+      },
+      {
+        "word": "conceivably",
+        "level": "C2",
+        "use": "essay",
+        "ru": "предположительно, вполне может быть",
+        "collocation": "could conceivably",
+        "example": "The project could conceivably be finished by May.",
+        "id": "w-conceivably"
+      }
+    ],
+    "id": "base-maybe-possibly"
+  },
+  {
+    "base": "nowadays",
+    "pos": "adv",
+    "ru": "в наши дни",
+    "category": "adverbs",
+    "upgrades": [
+      {
+        "word": "in this day and age",
+        "level": "C1",
+        "use": "speech",
+        "ru": "в наше время",
+        "collocation": "in this day and age",
+        "example": "In this day and age, you can't get a job without computer skills.",
+        "id": "w-in-this-day-and-age"
+      },
+      {
+        "word": "in contemporary society",
+        "level": "C1",
+        "use": "essay",
+        "ru": "в современном обществе",
+        "collocation": "in contemporary society",
+        "example": "In contemporary society, image often matters more than substance.",
+        "id": "w-in-contemporary-society"
+      }
+    ],
+    "id": "base-nowadays"
+  }
+]

@@ -1,0 +1,549 @@
+/* WordUp — phone-first daily 5-minute trainer over the C1–C2 base in data/. Vanilla JS, hash routes. */
+'use strict';
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
+const pad = n => String(n).padStart(2, '0');
+const dayStr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => dayStr(new Date());
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return dayStr(new Date(y, m - 1, d + n)); };
+const hash = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h; };
+const shuffle = (a, seed) => { a = a.slice(); let s = seed ?? Math.floor(Math.random() * 2 ** 31); const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; return n + ' ' + (m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many); };
+
+/* ---------- 8×8 pixel icons ---------- */
+const ICONS = {
+  up: ['...##...', '..####..', '.######.', '########', '...##...', '...##...', '...##...', '...##...'],
+  chat: ['########', '#......#', '#.#.#..#', '#......#', '########', '.##.....', '##......', '#.......'],
+  pen: ['......##', '.....###', '....###.', '...###..', '..###...', '.###....', '###.....', '##......'],
+  mic: ['..####..', '..#..#..', '..#..#..', '..####..', '#.####.#', '#......#', '.######.', '...##...'],
+  book: ['###..###', '#..##..#', '#..##..#', '#..##..#', '#..##..#', '#..##..#', '########', '...##...'],
+  card: ['.######.', '########', '##....##', '##.##.##', '##....##', '########', '.######.', '........'],
+  bolt: ['....###.', '...###..', '..###...', '.######.', '...###..', '..###...', '.##.....', '#.......'],
+  flame: ['...#....', '...##...', '..###...', '..####.#', '.#######', '.##.####', '.#...##.', '..####..'],
+  cal: ['#.#..#.#', '########', '#......#', '#.##.#.#', '#......#', '#.#.##.#', '#......#', '########'],
+  grid: ['###.###.', '###.###.', '###.###.', '........', '###.###.', '###.###.', '###.###.', '........'],
+  spark: ['...#....', '...#....', '..###...', '#######.', '..###...', '...#....', '...#....', '........'],
+  plus: ['........', '...##...', '...##...', '.######.', '.######.', '...##...', '...##...', '........'],
+  check: ['........', '.......#', '......##', '#....##.', '##..##..', '.####...', '..##....', '........'],
+  film: ['########', '#.#..#.#', '########', '#......#', '#......#', '########', '#.#..#.#', '########'],
+  warn: ['...##...', '..#..#..', '..#..#..', '.#.##.#.', '.#.##.#.', '#......#', '#..##..#', '########'],
+  search: ['.####...', '#....#..', '#....#..', '#....#..', '.####...', '.....##.', '......##', '........'],
+  trash: ['..####..', '########', '.#....#.', '.#.##.#.', '.#.##.#.', '.#.##.#.', '.######.', '........'],
+  play: ['##......', '####....', '######..', '########', '######..', '####....', '##......', '........']
+};
+const ICON_CACHE = {};
+const px = (name, size = 16, color = 'currentColor') => {
+  if (!ICON_CACHE[name]) { let r = ''; ICONS[name].forEach((row, y) => { let x = 0; while (x < 8) { if (row[x] === '#') { let w = 1; while (row[x + w] === '#') w++; r += `M${x} ${y}h${w}v1h-${w}z`; x += w; } else x++; } }); ICON_CACHE[name] = r; }
+  return `<svg class="px" viewBox="0 0 8 8" width="${size}" height="${size}" fill="${color}" aria-hidden="true"><path d="${ICON_CACHE[name]}"/></svg>`;
+};
+
+/* ---------- storage ---------- */
+const DICT_KEY = 'wordup.mydict.v1', STATS_KEY = 'wordup.stats.v1';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('Не получилось сохранить: браузер не даёт доступ к хранилищу'); } };
+let DICT = load(DICT_KEY, { items: {} }); if (!DICT.items) DICT.items = {};
+let STATS = load(STATS_KEY, { xp: 0, streak: 0, lastDay: null, days: {} }); if (!STATS.days) STATS.days = {};
+const saveDict = () => save(DICT_KEY, DICT);
+const saveStats = () => save(STATS_KEY, STATS);
+const INTERVALS = [1, 2, 4, 8, 16]; // days for boxes 1..5
+const GOAL_CARDS = 10, NEW_PER_DAY = 6;
+const todayRec = () => (STATS.days[today()] ||= { cards: 0, chal: 0, done: false });
+const curStreak = () => (STATS.lastDay === today() || STATS.lastDay === addDays(today(), -1)) ? STATS.streak : 0;
+const addXP = n => { STATS.xp += n; saveStats(); renderHud(); };
+
+/* ---------- data ---------- */
+let DATA, ITEMS = {}, ALL = [], UPS = [];
+const KIND_LABEL = { up: 'слово', ph: 'фраза', wr: 'для письма', sp: 'для Speaking', custom: 'моё слово' };
+const FN_WR = { opening: 'Вступление', adding: 'Добавить мысль', contrast: 'Противопоставление', cause_effect: 'Причина и следствие', example: 'Примеры', opinion: 'Мнение', concession: 'Уступка', hedging: 'Осторожно, без категоричности', emphasis: 'Акцент', conclusion: 'Вывод', inversion: 'Инверсия', cleft: 'Cleft: выделить главное', letter: 'Письмо', review: 'Обзор' };
+const FN_SP = { buying_time: 'Потянуть время', opinion: 'Мнение', agreeing: 'Согласие', disagreeing: 'Несогласие', speculating: 'Догадки по фото', comparing: 'Сравнение', interacting: 'Вовлечь собеседника', clarifying: 'Переспросить', deciding: 'Прийти к решению' };
+const TASKS = { essay: 'эссе', article: 'статья', letter: 'письмо', review: 'обзор', report: 'отчёт' };
+const REG = { formal: 'формально', neutral: 'нейтрально', informal: 'неформально' };
+const POS = { adj: 'прил.', verb: 'глагол', noun: 'сущ.', adv: 'нареч.', det: 'det' };
+
+async function loadData() {
+  const names = ['upgrades', 'phrases', 'writing-kit', 'speaking-kit', 'challenges'];
+  const got = await Promise.all(names.map(n => fetch('data/' + n + '.json').then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+  DATA = { upgrades: got[0], phrases: got[1], writing: got[2], speaking: got[3], challenges: got[4] };
+  for (const b of DATA.upgrades) for (const u of b.upgrades) {
+    const it = { id: u.id, kind: 'up', en: u.word, ru: u.ru, level: u.level, use: u.use, colloc: u.collocation, example: u.example, note: u.note, base: b.base, baseRu: b.ru, pos: b.pos };
+    ITEMS[it.id] = it; UPS.push(it);
+  }
+  for (const p of DATA.phrases) ITEMS[p.id] = { id: p.id, kind: 'ph', en: p.phrase, ru: p.ru, level: p.level, use: p.use, type: p.type, meaning: p.meaning, example: p.example, note: p.note };
+  for (const w of DATA.writing) ITEMS[w.id] = { id: w.id, kind: 'wr', en: w.phrase, ru: w.ru, fn: w.function, register: w.register, tasks: w.tasks, example: w.example, note: w.note };
+  for (const s of DATA.speaking) ITEMS[s.id] = { id: s.id, kind: 'sp', en: s.phrase, ru: s.ru, fn: s.function, example: s.example, note: s.note };
+  ALL = Object.values(ITEMS);
+}
+const item = id => {
+  if (ITEMS[id]) return ITEMS[id];
+  const e = DICT.items[id];
+  if (e && e.custom) return { id, kind: 'custom', en: e.custom.word, ru: e.custom.ru, example: e.custom.example };
+  return null;
+};
+
+/* ---------- dictionary & Leitner ---------- */
+const inDict = id => !!DICT.items[id];
+function addToDict(id, quiet) {
+  if (inDict(id)) return false;
+  DICT.items[id] = { status: 'new', box: 1, due: today(), added: today(), custom: null };
+  saveDict(); if (!quiet) toast('Добавлено в словарь'); return true;
+}
+function removeFromDict(id) { delete DICT.items[id]; saveDict(); }
+function grade(id, ok) {
+  const e = DICT.items[id] || (DICT.items[id] = { status: 'new', box: 1, due: today(), added: today(), custom: null });
+  e.box = ok ? Math.min(5, (e.box || 1) + 1) : 1;
+  e.status = ok && e.box >= 5 ? 'known' : 'learning';
+  e.due = addDays(today(), INTERVALS[e.box - 1]);
+  e.last = today();
+  saveDict();
+  const r = todayRec(); r.cards++; saveStats();
+  addXP(ok ? 2 : 1);
+}
+const dueIds = () => Object.entries(DICT.items).filter(([id, e]) => e.status !== 'known' && e.due <= today() && item(id)).sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([id]) => id);
+function markDayDone() {
+  const r = todayRec(); if (r.done) return false;
+  r.done = true;
+  const t = today();
+  STATS.streak = STATS.lastDay === addDays(t, -1) ? STATS.streak + 1 : STATS.lastDay === t ? STATS.streak : 1;
+  STATS.lastDay = t; saveStats(); addXP(10); return true;
+}
+
+/* ---------- word of the day, clips, highlight ---------- */
+const wordOfDay = () => UPS[hash(today()) % UPS.length];
+function clipQuery(it) {
+  if (it.kind === 'up') return it.en;
+  let s = String(it.en).replace(/\(.*?\)/g, ' ').replace(/\bone's\b/gi, 'my').replace(/(\S+)\s*\/\s*\S+/g, '$1');
+  const parts = s.split(/…|\.\.\.|\bsb\b|\bsth\b|\bsomebody\b|\bsomething\b/i).map(x => x.trim()).filter(Boolean);
+  s = parts.sort((a, b) => b.length - a.length)[0] || s;
+  return s.replace(/^to\s+/i, '').replace(/^[\s,.;:!?—–-]+|[\s,.;:!?—–-]+$/g, '').replace(/\s+/g, ' ');
+}
+function clips(it) {
+  const q = encodeURIComponent(clipQuery(it));
+  return `<details class="clips"><summary class="btn sm">${px('film', 12)} в фильмах</summary><div class="menu">
+    <a href="https://www.playphrase.me/#/search?q=${q}" target="_blank" rel="noopener">PlayPhrase<span>короткие отрывки из фильмов</span></a>
+    <a href="https://getyarn.io/yarn-find?text=${q}" target="_blank" rel="noopener">Yarn<span>клипы из фильмов и сериалов</span></a>
+    <a href="https://youglish.com/pronounce/${q}/english" target="_blank" rel="noopener">YouGlish<span>как говорят на YouTube</span></a></div></details>`;
+}
+function markEx(ex, it) {
+  const t = esc(ex);
+  let terms = [];
+  if (it.kind === 'up') { const w = it.en.toLowerCase(); terms.push(w.length > 5 ? w.slice(0, w.length - (w.endsWith('e') ? 1 : 2)) : w); }
+  else terms.push(clipQuery(it).toLowerCase());
+  for (const term of terms) {
+    if (!term || term.length < 3) continue;
+    const re = new RegExp('(' + esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + (it.kind === 'up' ? "[\\w'-]*" : '') + ')', 'i');
+    if (re.test(t)) return t.replace(re, '<mark>$1</mark>');
+  }
+  return t;
+}
+const lvTag = l => l ? `<span class="tag lv ${l.toLowerCase()}">${l}</span>` : '';
+const useTags = u => (u === 'essay' || u === 'both' ? `<span class="tag">${px('pen', 10)} эссе</span>` : '') + (u === 'speech' || u === 'both' ? `<span class="tag">${px('mic', 10)} речь</span>` : '');
+const noteHtml = n => n ? `<div class="note">${px('warn', 12)}<span><b>Важно:</b> ${esc(n)}</span></div>` : '';
+const dictBtn = id => inDict(id)
+  ? `<button class="btn sm on" data-act="undict" data-id="${esc(id)}" aria-pressed="true">${px('check', 12)} в словаре</button>`
+  : `<button class="btn sm" data-act="dict" data-id="${esc(id)}" aria-pressed="false">${px('plus', 12)} в словарь</button>`;
+
+function cardHtml(it, opts = {}) {
+  return `<article class="card">
+    ${opts.noTitle ? '' : `<div class="en">${esc(it.en)}</div>`}
+    <div class="tags">${lvTag(it.level)}${useTags(it.use)}${it.register ? `<span class="tag mute">${REG[it.register]}</span>` : ''}${it.tasks ? it.tasks.map(t => `<span class="tag mute">${TASKS[t]}</span>`).join('') : ''}</div>
+    <div class="ru">${esc(it.ru)}</div>
+    ${it.meaning ? `<div class="mean">${esc(it.meaning)}</div>` : ''}
+    ${it.colloc ? `<div class="col">сочетание: <b>${esc(it.colloc)}</b></div>` : ''}
+    ${it.example ? `<div class="ex">${markEx(it.example, it)}</div>` : ''}
+    ${noteHtml(it.note)}
+    <div class="acts">${dictBtn(it.id)}${clips(it)}</div>
+  </article>`;
+}
+
+/* ---------- shell ---------- */
+const NAV = [['home', 'cal', 'Сегодня'], ['upgrade', 'grid', 'База'], ['train', 'card', 'Учить'], ['dict', 'book', 'Словарь'], ['chal', 'spark', 'Фраза']];
+const BASE_ROUTES = ['upgrade', 'phrases', 'writing', 'speaking'];
+function renderNav(route) {
+  const act = BASE_ROUTES.includes(route) ? 'upgrade' : route === 'today' ? 'home' : route;
+  $('#nav').innerHTML = NAV.map(([r, ic, t]) => `<a href="#${r}" class="${r === act ? 'on' : ''}"${r === act ? ' aria-current="page"' : ''}>${px(ic, 16)}<span>${t}</span></a>`).join('');
+}
+function renderHud() {
+  const s = curStreak();
+  $('#hud').innerHTML = `<span class="st" title="Дней подряд">${px('flame', 12)} ${s}</span><span class="xp" title="Очки опыта">${px('bolt', 12)} ${STATS.xp} XP</span>`;
+}
+let toastT;
+function toast(msg) {
+  let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 1800);
+}
+
+/* ---------- pages ---------- */
+const PAGES = {};
+let cleanup = null;
+
+PAGES.home = main => {
+  const w = wordOfDay(), r = todayRec(), due = dueIds().length, n = Object.keys(DICT.items).length;
+  const done = r.done;
+  main.innerHTML = `
+    <section class="today frame" style="--bd:var(--g2)">
+      <div class="prompt">сегодня · ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</div>
+      ${done
+        ? `<h1>Норма на сегодня есть</h1><p class="lead">${plural(r.cards, 'карточка', 'карточки', 'карточек')} и ${plural(r.chal, 'фраза', 'фразы', 'фраз')}. Серия: ${plural(curStreak(), 'день', 'дня', 'дней')} подряд.</p>
+           <div class="row"><a class="btn pri big" href="#today">${px('play', 14)} Ещё 5 минут</a></div>`
+        : `<h1>5 минут английского</h1><p class="lead">Слово дня, ${due ? plural(Math.min(due, GOAL_CARDS), 'карточка', 'карточки', 'карточек') + ' на повторение' : 'новые слова'} и одна фраза, которую нужно прокачать.</p>
+           <div class="meter" aria-label="Прогресс дня"><i style="width:${Math.min(100, Math.round(r.cards / GOAL_CARDS * 100))}%"></i></div>
+           <div class="row"><a class="btn pri big" href="#today">${px('play', 14)} ${r.cards ? 'Продолжить' : 'Начать'}</a></div>`}
+    </section>
+    <section class="wod frame">
+      <div class="prompt">слово дня</div>
+      <div class="from"><s>${esc(w.base)}</s> → </div>
+      <div class="word">${esc(w.en)}</div>
+      <div class="tags">${lvTag(w.level)}${useTags(w.use)}</div>
+      <div class="ru">${esc(w.ru)}</div>
+      <div class="ex card-ex">${markEx(w.example, w)}</div>
+      ${noteHtml(w.note)}
+      <div class="acts">${dictBtn(w.id)}${clips(w)}</div>
+    </section>
+    <section class="tiles">
+      <a class="tile" href="#dict">${px('book', 22)}<b>Мой словарь</b><span>${n ? plural(n, 'слово', 'слова', 'слов') + (due ? ' · ' + due + ' к повторению' : '') : 'пока пусто'}</span></a>
+      <a class="tile" href="#upgrade">${px('up', 22)}<b>Upgrade</b><span>${DATA.upgrades.length} простых слов → ${UPS.length} замен</span></a>
+      <a class="tile" href="#phrases">${px('chat', 22)}<b>Фразы</b><span>${DATA.phrases.filter(p => p.type === 'idiom').length} идиом · ${DATA.phrases.filter(p => p.type === 'spoken').length} из живой речи</span></a>
+      <a class="tile" href="#writing">${px('pen', 22)}<b>Writing Kit</b><span>${DATA.writing.length} связок для эссе и писем</span></a>
+      <a class="tile" href="#speaking">${px('mic', 22)}<b>Speaking Kit</b><span>${DATA.speaking.length} фраз для устной части</span></a>
+      <a class="tile" href="#chal">${px('spark', 22)}<b>Прокачай фразу</b><span>${DATA.challenges.length} простых предложений</span></a>
+    </section>`;
+};
+
+/* --- catalog (База) --- */
+const F = { q: '', level: 'all', use: 'all', pos: 'all', ptype: 'idiom', task: 'all', reg: 'all' };
+const subTabs = route => `<div class="sub" role="tablist">${[['upgrade', 'Upgrade'], ['phrases', 'Фразы'], ['writing', 'Writing'], ['speaking', 'Speaking']].map(([r, t]) => `<a href="#${r}" class="${r === route ? 'on' : ''}"${r === route ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
+const chips = (key, opts, label) => `<div class="chips">${label ? `<span class="k">${label}</span>` : ''}${opts.map(([v, t]) => `<button class="chip${F[key] === v ? ' on' : ''}" data-f="${key}" data-v="${v}" aria-pressed="${F[key] === v}">${t}</button>`).join('')}</div>`;
+const searchBox = ph => `<label class="search">${px('search', 14)}<input id="q" type="search" placeholder="${ph}" value="${esc(F.q)}" autocomplete="off" aria-label="Поиск"></label>`;
+const match = (it, q) => !q || norm([it.en, it.ru, it.colloc, it.base, it.baseRu, it.meaning, it.example].join(' ')).includes(q);
+const useOk = u => F.use === 'all' || u === F.use || u === 'both';
+
+function catalog(main, route, head, filters, listFn) {
+  main.innerHTML = `${subTabs(route)}<div class="head"><h1>${head[0]}</h1><p class="lead">${head[1]}</p></div>
+    <div class="bar">${searchBox('Поиск по-английски или по-русски')}${filters()}</div><div id="list"></div>`;
+  const draw = () => { $('#list').innerHTML = listFn(norm(F.q.trim())); };
+  draw();
+  $('.bar').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; F[b.dataset.f] = b.dataset.v; $('.bar').querySelectorAll(`[data-f="${b.dataset.f}"]`).forEach(x => { const on = x.dataset.v === b.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); draw(); });
+  $('#q').addEventListener('input', e => { F.q = e.target.value; draw(); });
+}
+const countLine = n => `<p class="count">${plural(n, 'результат', 'результата', 'результатов')}</p>`;
+const emptyLine = '<p class="empty">Ничего не нашлось. Попробуй другое слово или сбрось фильтры.</p>';
+
+PAGES.upgrade = main => catalog(main, 'upgrade', ['Upgrade', 'Простое слово → замена уровня C1–C2. Перевод, сочетание и пример к каждой.'],
+  () => chips('level', [['all', 'все'], ['C1', 'C1'], ['C2', 'C2']], 'уровень') + chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где') + chips('pos', [['all', 'все'], ['adj', 'прил.'], ['verb', 'глаголы'], ['noun', 'сущ.'], ['adv', 'нареч.']], 'часть речи'),
+  q => {
+    let n = 0;
+    const html = DATA.upgrades.filter(b => F.pos === 'all' || b.pos === F.pos).map(b => {
+      const baseHit = q && norm(b.base + ' ' + b.ru).includes(q);
+      const ups = b.upgrades.map(u => ITEMS[u.id]).filter(it => (F.level === 'all' || it.level === F.level) && useOk(it.use) && (baseHit || match(it, q)));
+      if (!ups.length) return ''; n += ups.length;
+      return `<section class="base"><header><h3><s>${esc(b.base)}</s></h3><span class="ru">${esc(b.ru)}</span><span class="pos">${POS[b.pos] || b.pos}</span></header>
+        <div class="ups">${ups.map(it => cardHtml(it)).join('')}</div></section>`;
+    }).join('');
+    return n ? countLine(n) + `<div class="list">${html}</div>` : emptyLine;
+  });
+
+PAGES.phrases = main => catalog(main, 'phrases', ['Фразы', 'Идиомы и фразы из живой речи. У каждой есть кнопка «в фильмах»: там слышно, как её говорят на самом деле.'],
+  () => chips('ptype', [['idiom', 'Идиомы'], ['spoken', 'Разговорные']]) + chips('use', [['all', 'везде'], ['essay', 'эссе'], ['speech', 'речь']], 'где'),
+  q => {
+    const its = DATA.phrases.filter(p => p.type === F.ptype).map(p => ITEMS[p.id]).filter(it => useOk(it.use) && match(it, q));
+    return its.length ? countLine(its.length) + `<div class="grid2">${its.map(it => cardHtml(it)).join('')}</div>` : emptyLine;
+  });
+
+function grouped(kind, names, q, filter) {
+  const its = ALL.filter(it => it.kind === kind && filter(it) && match(it, q));
+  if (!its.length) return emptyLine;
+  return countLine(its.length) + Object.keys(names).map(fn => {
+    const g = its.filter(it => it.fn === fn); if (!g.length) return '';
+    return `<section class="group"><h2>${names[fn]} <small>${g.length}</small></h2><div class="grid2">${g.map(it => cardHtml(it)).join('')}</div></section>`;
+  }).join('');
+}
+PAGES.writing = main => catalog(main, 'writing', ['Writing Kit', 'Связки и конструкции для эссе, статей, писем и обзоров, по назначению.'],
+  () => chips('task', [['all', 'все'], ...Object.entries(TASKS)], 'задание') + chips('reg', [['all', 'любой'], ...Object.entries(REG)], 'стиль'),
+  q => grouped('wr', FN_WR, q, it => (F.task === 'all' || it.tasks.includes(F.task)) && (F.reg === 'all' || it.register === F.reg)));
+PAGES.speaking = main => catalog(main, 'speaking', ['Speaking Kit', 'Фразы для устной части: потянуть время, высказать мнение, поспорить, угадать по фото.'],
+  () => '', q => grouped('sp', FN_SP, q, () => true));
+
+/* --- flashcard runner (shared by «Сегодня» and «Учить») --- */
+function cardFaces(it, mode) {
+  const m = it.kind === 'up' && mode !== 'ru' ? 'up' : 'ru';
+  const front = m === 'up'
+    ? `<div class="q"><s>${esc(it.base)}</s> → ?</div><div class="hint">${esc(it.ru)} · ${it.level}</div>`
+    : `<div class="q">${esc(it.ru)}</div><div class="hint">${it.kind === 'up' ? `${it.level} · вместо «${esc(it.base)}»` : KIND_LABEL[it.kind]}${it.kind === 'wr' ? ' · ' + (FN_WR[it.fn] || '') : it.kind === 'sp' ? ' · ' + (FN_SP[it.fn] || '') : ''}</div>`;
+  const back = `<div class="a">${esc(it.en)}</div>
+    ${it.colloc ? `<div class="hint">сочетание: ${esc(it.colloc)}</div>` : ''}
+    ${it.example ? `<div class="ex">${markEx(it.example, it)}</div>` : ''}${noteHtml(it.note)}`;
+  return { front, back };
+}
+function pickNew(n, seed, kinds) {
+  const pool = ALL.filter(it => !inDict(it.id) && (!kinds || kinds.includes(it.kind)));
+  const ups = shuffle(pool.filter(i => i.kind === 'up'), seed), rest = shuffle(pool.filter(i => i.kind !== 'up'), seed + 1);
+  const out = []; let a = 0, b = 0;
+  while (out.length < n && (a < ups.length || b < rest.length)) { if ((out.length % 3 !== 2 && a < ups.length) || b >= rest.length) out.push(ups[a++]); else out.push(rest[b++]); }
+  return out.map(i => i.id);
+}
+
+function runCards(main, { ids, mode = 'mix', title, onFinish }) {
+  const queue = ids.map(id => ({ id, again: false }));
+  const res = [];
+  let i = 0, shown = false;
+  const total = () => queue.length;
+  function draw() {
+    if (i >= queue.length) return finish();
+    const c = queue[i], it = item(c.id); if (!it) { i++; return draw(); }
+    const f = cardFaces(it, mode);
+    const isNew = !inDict(c.id) || DICT.items[c.id].status === 'new';
+    main.innerHTML = `<div class="runhead"><a class="btn sm" href="#home" aria-label="Выйти">✕</a><div class="prog" aria-hidden="true">${queue.map((q, k) => `<i class="${k < i ? (res[k] ? 'ok' : 'no') : k === i ? 'cur' : ''}"></i>`).join('')}</div><span class="count">${i + 1}/${total()}</span></div>
+      <p class="prompt">${title}${c.again ? ' · ещё раз' : isNew ? ' · новое' : ' · повторение'}</p>
+      <section class="flash frame" aria-live="polite">${f.front}${shown ? '<hr>' + f.back : ''}</section>
+      <div class="answer">${shown
+        ? `<button class="btn bad big" data-a="no">Не помню<span class="kbd">1</span></button><button class="btn pri big" data-a="yes">Знаю<span class="kbd">2</span></button>`
+        : `<button class="btn pri big wide" data-a="show">Показать ответ<span class="kbd">пробел</span></button>`}</div>
+      ${shown ? `<div class="row center">${clips(it)}</div>` : ''}`;
+    main.querySelector('[data-a]').focus({ preventScroll: true });
+  }
+  function answer(a) {
+    const c = queue[i];
+    if (a === 'show') { shown = true; return draw(); }
+    const ok = a === 'yes';
+    if (!c.again) grade(c.id, ok);
+    res[i] = ok;
+    if (!ok && !c.again) queue.push({ id: c.id, again: true });
+    i++; shown = false; draw();
+  }
+  function finish() {
+    if (onFinish) return onFinish(res);
+    const good = res.filter(Boolean).length;
+    main.innerHTML = `<section class="done frame" style="--bd:var(--g2)"><b>${good}/${res.length}</b><h2>Готово</h2><p class="lead">Карточки, которые ты не вспомнил, вернутся завтра.</p><div class="row center"><a class="btn pri" href="#train">Ещё раз</a><a class="btn" href="#home">На главную</a></div></section>`;
+  }
+  const onClick = e => { const b = e.target.closest('[data-a]'); if (b) answer(b.dataset.a); };
+  const onKey = e => {
+    if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (i >= queue.length) return;
+    if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); answer('show'); }
+    else if (shown && e.key === '1') answer('no');
+    else if (shown && (e.key === '2' || e.key === ' ')) { e.preventDefault(); answer('yes'); }
+  };
+  main.addEventListener('click', onClick); document.addEventListener('keydown', onKey);
+  cleanup = () => { main.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); };
+  if (!queue.length) return finish();
+  draw();
+}
+
+/* --- «Сегодня»: the daily 5 minutes --- */
+PAGES.today = main => {
+  const r = todayRec();
+  const due = dueIds().slice(0, GOAL_CARDS);
+  const newToday = Object.values(DICT.items).filter(e => e.added === today() && !e.custom).length;
+  const nNew = Math.max(0, Math.min(GOAL_CARDS - due.length, r.done ? NEW_PER_DAY : NEW_PER_DAY - Math.min(newToday, NEW_PER_DAY)));
+  const fresh = pickNew(nNew, hash(today() + ':' + r.cards));
+  const w = wordOfDay();
+  const ids = [...due, ...fresh];
+  if (!inDict(w.id) && !ids.includes(w.id)) ids.unshift(w.id);
+  const chal = pickChallenge();
+  runCards(main, {
+    ids, title: r.done ? 'ещё 5 минут' : 'сегодня',
+    onFinish: res => chalStep(main, chal, () => {
+      const first = markDayDone();
+      const good = res.filter(Boolean).length;
+      main.innerHTML = `<section class="done frame" style="--bd:var(--g2)">${px('flame', 48, 'var(--amber)')}<b>${curStreak()}</b>
+        <h2>${first ? plural(curStreak(), 'день', 'дня', 'дней') + ' подряд' : 'Отлично, ещё подход'}</h2>
+        <p class="lead">${good} из ${res.length} вспомнил${first ? ' · +10 XP за день' : ''}. Завтра будут новые слова и повторение этих.</p>
+        <div class="row center"><a class="btn pri" href="#today">${px('play', 14)} Ещё 5 минут</a><a class="btn" href="#home">Готово</a></div></section>`;
+      renderHud();
+    })
+  });
+};
+function pickChallenge() {
+  const done = STATS.chalDone || {};
+  const order = shuffle(DATA.challenges, hash('chal'));
+  return order.find(c => !done[c.id]) || order[hash(today()) % order.length];
+}
+
+/* --- «Прокачай фразу» --- */
+function chalStep(main, c, onDone, nav) {
+  main.innerHTML = `${nav ? nav.head : `<p class="prompt">последний шаг · прокачай фразу</p>`}
+    <section class="chal frame">
+      <div class="prompt">простая фраза</div>
+      <div class="simple">${esc(c.simple)}</div>
+      <label class="l" for="ans">Перепиши на уровне C1. Сначала подумай сам, подсказка ниже.</label>
+      <textarea id="ans" class="f" rows="3" placeholder="Напиши свой вариант по-английски…" autocomplete="off" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" data-c="hint">Подсказка</button><button class="btn" data-c="check">Проверить</button><button class="btn" data-c="model">Показать эталон</button></div>
+      <div id="out" aria-live="polite"></div>
+    </section>
+    <div class="row">${onDone ? `<button class="btn pri big wide" data-c="next">${nav ? 'Следующая фраза' : 'Дальше'}</button>` : ''}${nav ? nav.extra : ''}</div>`;
+  const out = $('#out', main), st = { hint: false, check: false, model: false };
+  const hintsIn = txt => c.hints.map(h => { const stem = norm(h).split(/\s+/).map(w => w.length > 5 ? w.slice(0, w.length - 2) : w); return { h, hit: stem.every(s => norm(txt).includes(s)) }; });
+  const paint = () => {
+    const txt = $('#ans', main).value.trim();
+    let html = '';
+    if (st.check) {
+      if (!txt) html += `<p class="verdict">Сначала напиши свой вариант.</p>`;
+      else { const hs = hintsIn(txt), n = hs.filter(x => x.hit).length; html += `<p class="verdict${n ? ' ok' : ''}">${n ? `Есть ${n === hs.length ? 'всё' : n + ' из ' + hs.length} из подсказок: ` : 'Слов из подсказки пока нет. Сравни с эталоном: '}${hs.map(x => `<span class="${x.hit ? 'hit' : 'miss'}">${esc(x.h)}</span>`).join(' ')}</p>`; }
+    }
+    if (st.hint && !st.check) html += `<div class="reveal"><span class="k">попробуй использовать</span><div class="tags">${c.hints.map(h => `<span class="tag">${esc(h)}</span>`).join('')}</div></div>`;
+    if (st.model) html += `<div class="reveal"><span class="k">эталон</span>${c.models.map(m => `<div class="model">${esc(m)}</div>`).join('')}</div>`;
+    out.innerHTML = html;
+  };
+  const onClick = e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    const a = b.dataset.c;
+    if (a === 'next') { mainCleanup(); return onDone(); }
+    st[a] = true;
+    if (a === 'check' && $('#ans', main).value.trim()) countChal(c.id);
+    if (a === 'model') countChal(c.id);
+    paint();
+  };
+  main.addEventListener('click', onClick);
+  const mainCleanup = () => main.removeEventListener('click', onClick);
+  const prev = cleanup; cleanup = () => { prev && prev(); mainCleanup(); };
+}
+function countChal(id) {
+  STATS.chalDone ||= {}; if (STATS.chalDone[id]) return;
+  STATS.chalDone[id] = today(); todayRec().chal++; saveStats(); addXP(3);
+}
+let chalIdx = null;
+PAGES.chal = main => {
+  const order = shuffle(DATA.challenges, hash('chal'));
+  if (chalIdx === null) { const k = order.findIndex(c => !(STATS.chalDone || {})[c.id]); chalIdx = k < 0 ? 0 : k; }
+  const c = order[chalIdx % order.length];
+  const solved = Object.keys(STATS.chalDone || {}).length;
+  chalStep(main, c, () => { chalIdx = (chalIdx + 1) % order.length; PAGES.chal(main); }, {
+    head: `<div class="head"><h1>Прокачай фразу</h1><p class="lead">Простое предложение → твой вариант уровня C1–C2. Сначала сам, потом подсказка и эталон.</p><p class="count">${chalIdx % order.length + 1} из ${order.length} · сделано ${solved}</p></div>`,
+    extra: ''
+  });
+};
+
+/* --- «Учить»: free training --- */
+const T = { src: 'dict', mode: 'mix', n: 10 };
+PAGES.train = main => {
+  const nd = Object.keys(DICT.items).length, due = dueIds().length;
+  main.innerHTML = `<div class="head"><h1>Учить</h1><p class="lead">Карточки по системе Лейтнера: «Знаю» отодвигает слово на 1 → 2 → 4 → 8 → 16 дней, «Не помню» возвращает его на завтра.</p></div>
+    <section class="form">
+      ${tChips('src', [['dict', `Мой словарь · ${nd}`], ['due', `К повторению · ${due}`], ['all', 'Вся база']], 'откуда')}
+      ${tChips('mode', [['mix', 'вперемешку'], ['ru', 'RU → EN'], ['up', 'простое → upgrade']], 'режим')}
+      ${tChips('n', [['10', '10'], ['20', '20'], ['40', '40']], 'карточек')}
+      <button class="btn pri big wide" id="go">${px('play', 14)} Начать</button>
+      <p class="count" id="tinfo"></p>
+    </section>`;
+  const info = () => {
+    const ids = trainIds();
+    $('#tinfo').textContent = ids.length ? `Будет ${plural(ids.length, 'карточка', 'карточки', 'карточек')}.` : (T.src === 'all' ? 'Нет подходящих карточек.' : 'В словаре пока нет таких карточек. Добавь слова кнопкой «в словарь» или выбери «Вся база».');
+    $('#go').disabled = !ids.length;
+  };
+  info();
+  main.querySelector('.form').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]'); if (!b) return;
+    T[b.dataset.t] = b.dataset.t === 'n' ? +b.dataset.v : b.dataset.v;
+    main.querySelectorAll(`[data-t="${b.dataset.t}"]`).forEach(x => { const on = String(T[b.dataset.t]) === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    info();
+  });
+  $('#go').addEventListener('click', () => { const ids = trainIds(); if (ids.length) runCards(main, { ids, mode: T.mode, title: 'тренировка' }); });
+};
+const tChips = (key, opts, label) => `<div class="chips"><span class="k">${label}</span>${opts.map(([v, t]) => `<button class="chip${String(T[key]) === v ? ' on' : ''}" data-t="${key}" data-v="${v}" aria-pressed="${String(T[key]) === v}">${t}</button>`).join('')}</div>`;
+function trainIds() {
+  const okMode = id => { const it = item(id); return it && (T.mode !== 'up' || it.kind === 'up'); };
+  let ids;
+  if (T.src === 'due') ids = dueIds().filter(okMode);
+  else if (T.src === 'dict') ids = shuffle(Object.keys(DICT.items).filter(okMode).sort((a, b) => (DICT.items[a].due || '').localeCompare(DICT.items[b].due || '')).slice(0, T.n * 2));
+  else ids = shuffle(ALL.filter(it => T.mode !== 'up' || it.kind === 'up').map(it => it.id));
+  return ids.slice(0, T.n);
+}
+
+/* --- «Словарь» --- */
+const D = { st: 'all' };
+PAGES.dict = main => {
+  const ent = Object.entries(DICT.items).filter(([id]) => item(id));
+  const cnt = s => ent.filter(([, e]) => e.status === s).length;
+  const due = dueIds().length;
+  main.innerHTML = `<div class="head"><h1>Мой словарь</h1><p class="lead">Слова и фразы, которые ты учишь. Хранятся в этом браузере: для другого устройства есть экспорт.</p></div>
+    <div class="stats">
+      <div class="stat"><b>${ent.length}</b><span>всего</span></div>
+      <div class="stat"><b>${due}</b><span>к повторению</span></div>
+      <div class="stat"><b>${cnt('learning') + cnt('new')}</b><span>учу</span></div>
+      <div class="stat"><b>${cnt('known')}</b><span>знаю</span></div>
+    </div>
+    ${due ? `<a class="btn pri big wide" href="#train" data-due="1">${px('play', 14)} Повторить ${plural(due, 'карточку', 'карточки', 'карточек')}</a>` : ''}
+    <details class="form" id="addbox"><summary class="btn">${px('plus', 12)} Добавить своё слово</summary>
+      <form id="addf" class="form" style="padding:12px 0 0">
+        <div class="two"><label class="l" for="aw">Слово или фраза<input id="aw" class="f" required autocomplete="off" spellcheck="false"></label>
+        <label class="l" for="ar">Перевод<input id="ar" class="f" required autocomplete="off"></label></div>
+        <label class="l" for="ae">Пример (необязательно)<input id="ae" class="f" autocomplete="off"></label>
+        <button class="btn pri" type="submit">Добавить</button>
+      </form></details>
+    <div class="bar"><div class="chips">${['all', 'new', 'learning', 'known'].map(s => `<button class="chip${D.st === s ? ' on' : ''}" data-st="${s}" aria-pressed="${D.st === s}">${{ all: 'все', new: 'новые', learning: 'учу', known: 'знаю' }[s]}</button>`).join('')}</div></div>
+    <div id="dl" class="list"></div>
+    <div class="row"><button class="btn sm" id="exp">Экспорт .json</button><label class="btn sm" for="imp">Импорт .json</label><input id="imp" type="file" accept=".json,application/json" hidden></div>`;
+  const ST = { new: 'новое', learning: 'учу', known: 'знаю' };
+  const drawList = () => {
+    const rows = ent.filter(([, e]) => D.st === 'all' || e.status === D.st).sort((a, b) => (b[1].added || '').localeCompare(a[1].added || ''));
+    $('#dl').innerHTML = rows.length ? rows.map(([id, e]) => { const it = item(id); return `<div class="drow">
+      <div><div class="w">${esc(it.en)}</div><div class="r">${esc(it.ru)}</div></div>
+      <button class="btn sm" data-del="${esc(id)}" aria-label="Убрать «${esc(it.en)}» из словаря">${px('trash', 12)}</button>
+      <div class="meta"><span class="tag st-${e.status}">${ST[e.status]}</span><span class="boxes" title="Коробка ${e.box} из 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= e.box ? 'f' : ''}"></i>`).join('')}</span><span class="count">${e.status === 'known' ? 'выучено' : e.due <= today() ? 'повторить сегодня' : 'повтор ' + new Date(e.due + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}</span><span class="tag mute">${KIND_LABEL[it.kind]}</span></div></div>`; }).join('')
+      : `<p class="empty">${ent.length ? 'Таких слов нет.' : 'Словарь пуст. Нажимай «в словарь» на любой карточке в Базе, или просто пройди «Сегодня»: новые слова попадут сюда сами.'}</p>`;
+  };
+  drawList();
+  main.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; D.st = b.dataset.st; PAGES.dict(main); });
+  $('#dl').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; removeFromDict(b.dataset.del); toast('Убрано из словаря'); PAGES.dict(main); });
+  main.querySelector('[data-due]')?.addEventListener('click', () => { T.src = 'due'; });
+  $('#addf').addEventListener('submit', e => {
+    e.preventDefault();
+    const word = $('#aw').value.trim(), ru = $('#ar').value.trim(), example = $('#ae').value.trim();
+    if (!word || !ru) return;
+    const id = 'custom-' + Date.now();
+    DICT.items[id] = { status: 'new', box: 1, due: today(), added: today(), custom: { word, ru, example: example || null } };
+    saveDict(); toast('Добавлено: ' + word); D.st = 'all'; PAGES.dict(main); $('#addbox').open = true; $('#aw').focus();
+  });
+  $('#exp').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ app: 'wordup', v: 1, exported: today(), ...DICT }, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wordup-slovar-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#imp').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d || typeof d.items !== 'object') throw new Error('format');
+      let added = 0;
+      for (const [id, v] of Object.entries(d.items)) {
+        if (!v || typeof v !== 'object' || !(ITEMS[id] || (v.custom && v.custom.word))) continue;
+        const cur = DICT.items[id];
+        if (!cur || (v.box || 0) > (cur.box || 0)) { DICT.items[id] = { status: ['new', 'learning', 'known'].includes(v.status) ? v.status : 'new', box: Math.min(5, Math.max(1, +v.box || 1)), due: /^\d{4}-\d\d-\d\d$/.test(v.due) ? v.due : today(), added: v.added || today(), custom: v.custom ? { word: String(v.custom.word), ru: String(v.custom.ru || ''), example: v.custom.example ? String(v.custom.example) : null } : null }; added++; }
+      }
+      saveDict(); toast('Импортировано: ' + added); PAGES.dict(main);
+    } catch { toast('Это не файл словаря WordUp'); }
+  });
+};
+
+/* ---------- global clicks: add to dictionary, close clip menus ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) {
+    const id = b.dataset.id;
+    if (b.dataset.act === 'dict') addToDict(id); else { removeFromDict(id); toast('Убрано из словаря'); }
+    b.outerHTML = dictBtn(id);
+  }
+  document.querySelectorAll('details.clips[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.clips[open]').forEach(d => { d.open = false; }); });
+
+/* ---------- router ---------- */
+let lastRoute = null;
+function route() {
+  const r = (location.hash.slice(1) || 'home').split('?')[0];
+  const name = PAGES[r] ? r : 'home';
+  if (cleanup) { cleanup(); cleanup = null; }
+  if (name !== lastRoute) F.q = ''; lastRoute = name; // each catalog section starts with an empty search
+  const main = $('#main');
+  const fresh = main.cloneNode(false); main.replaceWith(fresh); // drop old listeners
+  renderNav(name); renderHud();
+  PAGES[name](fresh);
+  document.title = name === 'home' ? 'WordUp' : ({ today: 'Сегодня', upgrade: 'Upgrade', phrases: 'Фразы', writing: 'Writing Kit', speaking: 'Speaking Kit', train: 'Учить', dict: 'Мой словарь', chal: 'Прокачай фразу' }[name]) + ' · WordUp';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+loadData().then(route).catch(() => {
+  $('#main').innerHTML = '<p class="empty">Не удалось загрузить базу слов. Проверь интернет и обнови страницу.</p>';
+});

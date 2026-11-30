@@ -1,0 +1,347 @@
+[
+  {
+    "simple": "This problem is very important.",
+    "hints": [
+      "paramount",
+      "pivotal"
+    ],
+    "models": [
+      "This issue is of paramount importance.",
+      "Tackling this issue is pivotal to our future."
+    ],
+    "focus": "upgrade",
+    "id": "ch-01"
+  },
+  {
+    "simple": "Social media is good and bad.",
+    "hints": [
+      "double-edged sword"
+    ],
+    "models": [
+      "Social media is a double-edged sword."
+    ],
+    "focus": "idiom",
+    "id": "ch-02"
+  },
+  {
+    "simple": "Prices went up very fast.",
+    "hints": [
+      "soar",
+      "staggering"
+    ],
+    "models": [
+      "Prices have soared at a staggering rate."
+    ],
+    "focus": "upgrade",
+    "id": "ch-03"
+  },
+  {
+    "simple": "Smartphones are everywhere now.",
+    "hints": [
+      "ubiquitous",
+      "in this day and age"
+    ],
+    "models": [
+      "In this day and age, smartphones have become ubiquitous."
+    ],
+    "focus": "upgrade",
+    "id": "ch-04"
+  },
+  {
+    "simple": "This will make the problem worse.",
+    "hints": [
+      "exacerbate"
+    ],
+    "models": [
+      "This will only exacerbate the problem."
+    ],
+    "focus": "upgrade",
+    "id": "ch-05"
+  },
+  {
+    "simple": "We have never had so much information.",
+    "hints": [
+      "Never before…"
+    ],
+    "models": [
+      "Never before have we had access to so much information."
+    ],
+    "focus": "inversion",
+    "id": "ch-06"
+  },
+  {
+    "simple": "I am worried most about pollution.",
+    "hints": [
+      "What… is…"
+    ],
+    "models": [
+      "What worries me most is pollution."
+    ],
+    "focus": "cleft",
+    "id": "ch-07"
+  },
+  {
+    "simple": "There are many reasons why people move abroad.",
+    "hints": [
+      "myriad",
+      "a plethora of"
+    ],
+    "models": [
+      "There are myriad reasons why people move abroad.",
+      "People move abroad for a plethora of reasons."
+    ],
+    "focus": "upgrade",
+    "id": "ch-08"
+  },
+  {
+    "simple": "Many people think homework is useless, but I don't agree.",
+    "hints": [
+      "It is often argued that",
+      "take issue with"
+    ],
+    "models": [
+      "It is often argued that homework is futile; however, I take issue with this view."
+    ],
+    "focus": "upgrade",
+    "id": "ch-09"
+  },
+  {
+    "simple": "Cycling saves money and it is healthy.",
+    "hints": [
+      "Not only does…"
+    ],
+    "models": [
+      "Not only does cycling save money, but it also keeps you fit."
+    ],
+    "focus": "inversion",
+    "id": "ch-10"
+  },
+  {
+    "simple": "The town closed the centre to cars. Pollution went down.",
+    "hints": [
+      "thereby"
+    ],
+    "models": [
+      "The town closed its centre to cars, thereby reducing pollution."
+    ],
+    "focus": "structure",
+    "id": "ch-11"
+  },
+  {
+    "simple": "Failing the test was bad, but later it helped me.",
+    "hints": [
+      "a blessing in disguise"
+    ],
+    "models": [
+      "Failing the test turned out to be a blessing in disguise."
+    ],
+    "focus": "idiom",
+    "id": "ch-12"
+  },
+  {
+    "simple": "The government must do something now.",
+    "hints": [
+      "imperative",
+      "swift action"
+    ],
+    "models": [
+      "It is imperative that the government takes swift action."
+    ],
+    "focus": "upgrade",
+    "id": "ch-13"
+  },
+  {
+    "simple": "The number of bees is getting smaller.",
+    "hints": [
+      "dwindle"
+    ],
+    "models": [
+      "The number of bees is dwindling worldwide."
+    ],
+    "focus": "upgrade",
+    "id": "ch-14"
+  },
+  {
+    "simple": "I don't understand why people like this song.",
+    "hints": [
+      "fathom"
+    ],
+    "models": [
+      "I can't fathom why people like this song."
+    ],
+    "focus": "upgrade",
+    "id": "ch-15"
+  },
+  {
+    "simple": "This is a big challenge.",
+    "hints": [
+      "formidable",
+      "daunting"
+    ],
+    "models": [
+      "This is a formidable challenge.",
+      "It is a daunting challenge."
+    ],
+    "focus": "upgrade",
+    "id": "ch-16"
+  },
+  {
+    "simple": "Teenagers need to find a balance between school and rest.",
+    "hints": [
+      "strike a balance"
+    ],
+    "models": [
+      "Teenagers need to strike a balance between study and leisure."
+    ],
+    "focus": "idiom",
+    "id": "ch-17"
+  },
+  {
+    "simple": "If the government banned cars, the air would be cleaner.",
+    "hints": [
+      "Were the government to…"
+    ],
+    "models": [
+      "Were the government to ban cars, the air would be cleaner."
+    ],
+    "focus": "inversion",
+    "id": "ch-18"
+  },
+  {
+    "simple": "The good things are more than the bad things.",
+    "hints": [
+      "outweigh"
+    ],
+    "models": [
+      "The advantages far outweigh the drawbacks."
+    ],
+    "focus": "upgrade",
+    "id": "ch-19"
+  },
+  {
+    "simple": "This is only a small part of the problem.",
+    "hints": [
+      "the tip of the iceberg"
+    ],
+    "models": [
+      "This is just the tip of the iceberg."
+    ],
+    "focus": "idiom",
+    "id": "ch-20"
+  },
+  {
+    "simple": "Sport helps children become creative and work in teams.",
+    "hints": [
+      "foster"
+    ],
+    "models": [
+      "Sport fosters creativity and teamwork in children."
+    ],
+    "focus": "upgrade",
+    "id": "ch-21"
+  },
+  {
+    "simple": "The rules are not clear.",
+    "hints": [
+      "ambiguous",
+      "convoluted"
+    ],
+    "models": [
+      "The rules are ambiguous.",
+      "The rules are so convoluted that nobody follows them."
+    ],
+    "focus": "upgrade",
+    "id": "ch-22"
+  },
+  {
+    "simple": "Rents in the capital are very expensive.",
+    "hints": [
+      "exorbitant",
+      "prohibitively"
+    ],
+    "models": [
+      "Rents in the capital are exorbitant.",
+      "Rents in the capital are prohibitively expensive."
+    ],
+    "focus": "upgrade",
+    "id": "ch-23"
+  },
+  {
+    "simple": "I didn't know that this trip would change my life.",
+    "hints": [
+      "Little did I know…"
+    ],
+    "models": [
+      "Little did I know that this trip would change my life."
+    ],
+    "focus": "inversion",
+    "id": "ch-24"
+  },
+  {
+    "simple": "Online learning is a big change in education.",
+    "hints": [
+      "paradigm shift"
+    ],
+    "models": [
+      "Online learning represents a paradigm shift in education."
+    ],
+    "focus": "upgrade",
+    "id": "ch-25"
+  },
+  {
+    "simple": "People often say that money can't buy happiness. I think it's partly true.",
+    "hints": [
+      "It is often argued that",
+      "to a certain extent"
+    ],
+    "models": [
+      "It is often argued that money cannot buy happiness, and to a certain extent, I agree."
+    ],
+    "focus": "structure",
+    "id": "ch-26"
+  },
+  {
+    "simple": "The plan depends completely on the money.",
+    "hints": [
+      "hinge on"
+    ],
+    "models": [
+      "The whole plan hinges on the funding."
+    ],
+    "focus": "upgrade",
+    "id": "ch-27"
+  },
+  {
+    "simple": "Poor countries suffer most from climate change.",
+    "hints": [
+      "bear the brunt of"
+    ],
+    "models": [
+      "Poor countries bear the brunt of climate change."
+    ],
+    "focus": "idiom",
+    "id": "ch-28"
+  },
+  {
+    "simple": "This study helps us understand why teenagers sleep late.",
+    "hints": [
+      "shed light on"
+    ],
+    "models": [
+      "This study sheds light on why teenagers sleep so late."
+    ],
+    "focus": "upgrade",
+    "id": "ch-29"
+  },
+  {
+    "simple": "We can only solve this if we work together.",
+    "hints": [
+      "Only by…"
+    ],
+    "models": [
+      "Only by working together can we solve this problem."
+    ],
+    "focus": "inversion",
+    "id": "ch-30"
+  }
+]

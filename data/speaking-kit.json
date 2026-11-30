@@ -1,0 +1,291 @@
+[
+  {
+    "phrase": "That's an interesting question — let me think for a moment.",
+    "function": "buying_time",
+    "ru": "Интересный вопрос — дайте подумать.",
+    "example": "That's an interesting question — let me think for a moment. I'd say…",
+    "id": "sp-that-s-an-interesting-question-let-me-think-for-a-"
+  },
+  {
+    "phrase": "I've never really thought about it, but…",
+    "function": "buying_time",
+    "ru": "Никогда об этом не задумывался, но…",
+    "example": "I've never really thought about it, but I suppose I'd choose the city.",
+    "id": "sp-i-ve-never-really-thought-about-it-but"
+  },
+  {
+    "phrase": "Off the top of my head, I'd say…",
+    "function": "buying_time",
+    "ru": "Навскидку я бы сказал…",
+    "example": "Off the top of my head, I'd say about three hours a day.",
+    "id": "sp-off-the-top-of-my-head-i-d-say"
+  },
+  {
+    "phrase": "How can I put this?",
+    "function": "buying_time",
+    "ru": "Как бы это сказать?",
+    "example": "How can I put this? It's not my favourite kind of music.",
+    "id": "sp-how-can-i-put-this"
+  },
+  {
+    "phrase": "That's a tricky one.",
+    "function": "buying_time",
+    "ru": "Это сложный вопрос.",
+    "example": "Hmm, that's a tricky one. I'd probably go with…",
+    "id": "sp-that-s-a-tricky-one"
+  },
+  {
+    "phrase": "As far as I'm concerned, …",
+    "function": "opinion",
+    "ru": "Что касается меня…",
+    "example": "As far as I'm concerned, homework should be optional.",
+    "id": "sp-as-far-as-i-m-concerned"
+  },
+  {
+    "phrase": "I'm inclined to think that…",
+    "function": "opinion",
+    "ru": "Я склонен думать, что…",
+    "example": "I'm inclined to think that people were happier before social media.",
+    "id": "sp-i-m-inclined-to-think-that"
+  },
+  {
+    "phrase": "To be perfectly honest, …",
+    "function": "opinion",
+    "ru": "Если совсем честно…",
+    "example": "To be perfectly honest, I find museums a bit boring.",
+    "id": "sp-to-be-perfectly-honest"
+  },
+  {
+    "phrase": "If I had to choose, I'd go for…",
+    "function": "opinion",
+    "ru": "Если бы пришлось выбирать, я бы выбрал…",
+    "example": "If I had to choose, I'd go for the mountains.",
+    "id": "sp-if-i-had-to-choose-i-d-go-for"
+  },
+  {
+    "phrase": "It depends on…, really.",
+    "function": "opinion",
+    "ru": "Зависит от…, на самом деле.",
+    "example": "It depends on the person, really.",
+    "id": "sp-it-depends-on-really"
+  },
+  {
+    "phrase": "I couldn't agree more.",
+    "function": "agreeing",
+    "ru": "Полностью согласен.",
+    "example": "I couldn't agree more — exercise is essential.",
+    "id": "sp-i-couldn-t-agree-more"
+  },
+  {
+    "phrase": "That's exactly what I was thinking.",
+    "function": "agreeing",
+    "ru": "Я как раз об этом думал.",
+    "example": "That's exactly what I was thinking!",
+    "id": "sp-that-s-exactly-what-i-was-thinking"
+  },
+  {
+    "phrase": "I'm with you on that.",
+    "function": "agreeing",
+    "ru": "Тут я с тобой.",
+    "example": "I'm with you on that — the price is too high.",
+    "id": "sp-i-m-with-you-on-that"
+  },
+  {
+    "phrase": "Absolutely, and on top of that…",
+    "function": "agreeing",
+    "ru": "Абсолютно, и к тому же…",
+    "example": "Absolutely, and on top of that it's good for the environment.",
+    "id": "sp-absolutely-and-on-top-of-that"
+  },
+  {
+    "phrase": "I see where you're coming from, but…",
+    "function": "disagreeing",
+    "ru": "Понимаю твою логику, но…",
+    "example": "I see where you're coming from, but I think it's too expensive.",
+    "id": "sp-i-see-where-you-re-coming-from-but"
+  },
+  {
+    "phrase": "You've got a point, but…",
+    "function": "disagreeing",
+    "ru": "В чём-то ты прав, но…",
+    "example": "You've got a point, but what about safety?",
+    "id": "sp-you-ve-got-a-point-but"
+  },
+  {
+    "phrase": "I'm not entirely convinced that…",
+    "function": "disagreeing",
+    "ru": "Я не совсем уверен, что…",
+    "example": "I'm not entirely convinced that it would work in a small town.",
+    "id": "sp-i-m-not-entirely-convinced-that"
+  },
+  {
+    "phrase": "I'd beg to differ.",
+    "function": "disagreeing",
+    "ru": "Позволю себе не согласиться.",
+    "example": "I'd beg to differ — I think books are still more popular.",
+    "id": "sp-i-d-beg-to-differ"
+  },
+  {
+    "phrase": "That's true to some extent, but…",
+    "function": "disagreeing",
+    "ru": "Отчасти это так, но…",
+    "example": "That's true to some extent, but not everyone can afford it.",
+    "id": "sp-that-s-true-to-some-extent-but"
+  },
+  {
+    "phrase": "It looks as if / as though…",
+    "function": "speculating",
+    "ru": "Похоже, что…",
+    "example": "It looks as if they're preparing for a celebration.",
+    "id": "sp-it-looks-as-if-as-though"
+  },
+  {
+    "phrase": "They might / could be…",
+    "function": "speculating",
+    "ru": "Они, возможно,…",
+    "example": "They might be waiting for a train.",
+    "id": "sp-they-might-could-be"
+  },
+  {
+    "phrase": "I'd imagine that…",
+    "function": "speculating",
+    "ru": "Мне представляется, что…",
+    "example": "I'd imagine that they feel quite nervous.",
+    "id": "sp-i-d-imagine-that"
+  },
+  {
+    "phrase": "Judging by their expressions, …",
+    "function": "speculating",
+    "ru": "Судя по выражению их лиц…",
+    "example": "Judging by their expressions, they're having a great time.",
+    "id": "sp-judging-by-their-expressions"
+  },
+  {
+    "phrase": "It's hard to tell, but…",
+    "function": "speculating",
+    "ru": "Сложно сказать, но…",
+    "example": "It's hard to tell, but it might be early morning.",
+    "id": "sp-it-s-hard-to-tell-but"
+  },
+  {
+    "phrase": "They must have just…",
+    "function": "speculating",
+    "ru": "Они, должно быть, только что…",
+    "example": "They must have just finished a race — they look exhausted.",
+    "note": "must have + V3 — уверенная догадка о прошлом, звучит очень сильно.",
+    "id": "sp-they-must-have-just"
+  },
+  {
+    "phrase": "Whereas the first picture shows…, the second…",
+    "function": "comparing",
+    "ru": "Тогда как на первой картинке…, на второй…",
+    "example": "Whereas the first picture shows a busy city, the second shows a quiet village.",
+    "id": "sp-whereas-the-first-picture-shows-the-second"
+  },
+  {
+    "phrase": "What both pictures have in common is…",
+    "function": "comparing",
+    "ru": "Общее у обеих картинок —…",
+    "example": "What both pictures have in common is that people are working together.",
+    "id": "sp-what-both-pictures-have-in-common-is"
+  },
+  {
+    "phrase": "The main difference is that…",
+    "function": "comparing",
+    "ru": "Главное отличие в том, что…",
+    "example": "The main difference is that one is indoors and the other is outdoors.",
+    "id": "sp-the-main-difference-is-that"
+  },
+  {
+    "phrase": "…, while…",
+    "function": "comparing",
+    "ru": "…, в то время как…",
+    "example": "The man looks relaxed, while the woman seems stressed.",
+    "id": "sp-while"
+  },
+  {
+    "phrase": "What's your take on this?",
+    "function": "interacting",
+    "ru": "Что ты об этом думаешь?",
+    "example": "I think it's a good idea. What's your take on this?",
+    "id": "sp-what-s-your-take-on-this"
+  },
+  {
+    "phrase": "Would you agree?",
+    "function": "interacting",
+    "ru": "Согласен?",
+    "example": "It seems the most practical option. Would you agree?",
+    "id": "sp-would-you-agree"
+  },
+  {
+    "phrase": "Shall we move on to…?",
+    "function": "interacting",
+    "ru": "Перейдём к…?",
+    "example": "Shall we move on to the next option?",
+    "id": "sp-shall-we-move-on-to"
+  },
+  {
+    "phrase": "Let's weigh up the options.",
+    "function": "interacting",
+    "ru": "Давай взвесим варианты.",
+    "example": "OK, let's weigh up the options before we decide.",
+    "id": "sp-let-s-weigh-up-the-options"
+  },
+  {
+    "phrase": "Sorry, I didn't catch that — could you say it again?",
+    "function": "interacting",
+    "ru": "Простите, не расслышал — повторите?",
+    "example": "Sorry, I didn't catch that — could you say it again?",
+    "id": "sp-sorry-i-didn-t-catch-that-could-you-say-it-again"
+  },
+  {
+    "phrase": "What I mean is…",
+    "function": "clarifying",
+    "ru": "Я имею в виду, что…",
+    "example": "What I mean is, it's not about money.",
+    "id": "sp-what-i-mean-is"
+  },
+  {
+    "phrase": "In other words, …",
+    "function": "clarifying",
+    "ru": "Другими словами…",
+    "example": "In other words, it's a waste of time.",
+    "id": "sp-in-other-words"
+  },
+  {
+    "phrase": "What's the word I'm looking for… It's a kind of…",
+    "function": "clarifying",
+    "ru": "Как же это слово… Это такой…",
+    "example": "What's the word I'm looking for… it's a kind of tool for cutting wood.",
+    "note": "Спасает, когда забыл слово: описываешь его.",
+    "id": "sp-what-s-the-word-i-m-looking-for-it-s-a-kind-of"
+  },
+  {
+    "phrase": "So, have we reached a decision?",
+    "function": "deciding",
+    "ru": "Итак, мы приняли решение?",
+    "example": "So, have we reached a decision?",
+    "id": "sp-so-have-we-reached-a-decision"
+  },
+  {
+    "phrase": "It's a close call between… and…",
+    "function": "deciding",
+    "ru": "Сложный выбор между… и…",
+    "example": "It's a close call between the museum and the concert.",
+    "id": "sp-it-s-a-close-call-between-and"
+  },
+  {
+    "phrase": "I think we can both agree on…",
+    "function": "deciding",
+    "ru": "Думаю, мы оба согласимся на…",
+    "example": "I think we can both agree on the second option.",
+    "id": "sp-i-think-we-can-both-agree-on"
+  },
+  {
+    "phrase": "Let's go with… then.",
+    "function": "deciding",
+    "ru": "Тогда выбираем…",
+    "example": "Let's go with the sports centre then.",
+    "id": "sp-let-s-go-with-then"
+  }
+]

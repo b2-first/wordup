@@ -1,0 +1,820 @@
+[
+  {
+    "phrase": "It is often argued that…",
+    "function": "opening",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Часто утверждается, что…",
+    "example": "It is often argued that technology has made us less sociable.",
+    "id": "wr-it-is-often-argued-that"
+  },
+  {
+    "phrase": "There is no denying that…",
+    "function": "opening",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Нельзя отрицать, что…",
+    "example": "There is no denying that the internet has transformed education.",
+    "id": "wr-there-is-no-denying-that"
+  },
+  {
+    "phrase": "Few would dispute that…",
+    "function": "opening",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Мало кто станет спорить, что…",
+    "example": "Few would dispute that clean air is a basic human right.",
+    "id": "wr-few-would-dispute-that"
+  },
+  {
+    "phrase": "In an era of…, …",
+    "function": "opening",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "article"
+    ],
+    "ru": "В эпоху…",
+    "example": "In an era of fast fashion, buying second-hand is a quiet revolution.",
+    "id": "wr-in-an-era-of"
+  },
+  {
+    "phrase": "The question of whether… has long been a subject of debate.",
+    "function": "opening",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Вопрос о том, … давно вызывает споры.",
+    "example": "The question of whether school uniforms are necessary has long been a subject of debate.",
+    "id": "wr-the-question-of-whether-has-long-been-a-subject-of"
+  },
+  {
+    "phrase": "Have you ever wondered…?",
+    "function": "opening",
+    "register": "informal",
+    "tasks": [
+      "article"
+    ],
+    "ru": "Вы когда-нибудь задумывались…?",
+    "example": "Have you ever wondered what life was like before smartphones?",
+    "note": "Риторический вопрос — классика для article, но не для essay.",
+    "id": "wr-have-you-ever-wondered"
+  },
+  {
+    "phrase": "Picture this: …",
+    "function": "opening",
+    "register": "informal",
+    "tasks": [
+      "article",
+      "review"
+    ],
+    "ru": "Представьте себе: …",
+    "example": "Picture this: a city with no cars, only bikes and trams.",
+    "id": "wr-picture-this"
+  },
+  {
+    "phrase": "Furthermore, / Moreover, …",
+    "function": "adding",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report",
+      "letter"
+    ],
+    "ru": "Более того…",
+    "example": "Moreover, public transport reduces traffic jams.",
+    "id": "wr-furthermore-moreover"
+  },
+  {
+    "phrase": "What is more, …",
+    "function": "adding",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Более того / К тому же…",
+    "example": "What is more, cycling is completely free.",
+    "id": "wr-what-is-more"
+  },
+  {
+    "phrase": "Not only… but also…",
+    "function": "adding",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Не только…, но и…",
+    "example": "Sport not only keeps you fit but also teaches discipline.",
+    "id": "wr-not-only-but-also"
+  },
+  {
+    "phrase": "Equally important is…",
+    "function": "adding",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Не менее важно…",
+    "example": "Equally important is the role of parents.",
+    "id": "wr-equally-important-is"
+  },
+  {
+    "phrase": "Coupled with this, …",
+    "function": "adding",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Наряду с этим…",
+    "example": "Coupled with this, rents have risen sharply.",
+    "id": "wr-coupled-with-this"
+  },
+  {
+    "phrase": "On top of that, …",
+    "function": "adding",
+    "register": "informal",
+    "tasks": [
+      "article",
+      "review",
+      "letter"
+    ],
+    "ru": "Вдобавок ко всему…",
+    "example": "On top of that, the staff were incredibly rude.",
+    "id": "wr-on-top-of-that"
+  },
+  {
+    "phrase": "Nevertheless, / Nonetheless, …",
+    "function": "contrast",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report",
+      "letter"
+    ],
+    "ru": "Тем не менее…",
+    "example": "Nevertheless, there are clear benefits.",
+    "id": "wr-nevertheless-nonetheless"
+  },
+  {
+    "phrase": "That being said, …",
+    "function": "contrast",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "При этом / Тем не менее…",
+    "example": "That being said, the plan is not without its flaws.",
+    "id": "wr-that-being-said"
+  },
+  {
+    "phrase": "Conversely, …",
+    "function": "contrast",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "И наоборот…",
+    "example": "Conversely, rural areas have seen their populations fall.",
+    "id": "wr-conversely"
+  },
+  {
+    "phrase": "While it is true that…, …",
+    "function": "contrast",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Хотя верно, что…, …",
+    "example": "While it is true that exams cause stress, they also motivate students.",
+    "id": "wr-while-it-is-true-that"
+  },
+  {
+    "phrase": "Be that as it may, …",
+    "function": "contrast",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Как бы то ни было…",
+    "example": "Be that as it may, the decision has already been made.",
+    "id": "wr-be-that-as-it-may"
+  },
+  {
+    "phrase": "Consequently, / As a consequence, …",
+    "function": "cause_effect",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report",
+      "letter"
+    ],
+    "ru": "Следовательно…",
+    "example": "Consequently, many young people leave their hometowns.",
+    "id": "wr-consequently-as-a-consequence"
+  },
+  {
+    "phrase": "This, in turn, leads to…",
+    "function": "cause_effect",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Это, в свою очередь, ведёт к…",
+    "example": "Stress affects sleep. This, in turn, leads to poor concentration.",
+    "id": "wr-this-in-turn-leads-to"
+  },
+  {
+    "phrase": "Owing to… / Due to…",
+    "function": "cause_effect",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report",
+      "letter"
+    ],
+    "ru": "Из-за… / Благодаря…",
+    "example": "Owing to the heavy rain, the match was cancelled.",
+    "id": "wr-owing-to-due-to"
+  },
+  {
+    "phrase": "Hence, …",
+    "function": "cause_effect",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Отсюда / Следовательно…",
+    "example": "Prices have doubled; hence, fewer people can afford them.",
+    "id": "wr-hence"
+  },
+  {
+    "phrase": "…, thereby + -ing",
+    "function": "cause_effect",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "…, тем самым…",
+    "example": "The city banned cars from the centre, thereby reducing pollution.",
+    "note": "Сильная конструкция C1: одно предложение вместо двух.",
+    "id": "wr-thereby-ing"
+  },
+  {
+    "phrase": "A case in point is…",
+    "function": "example",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "article"
+    ],
+    "ru": "Наглядный пример —…",
+    "example": "A case in point is Amsterdam, where cycling is the norm.",
+    "id": "wr-a-case-in-point-is"
+  },
+  {
+    "phrase": "To illustrate, …",
+    "function": "example",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Для иллюстрации…",
+    "example": "To illustrate, in Finland homework is minimal yet results are excellent.",
+    "id": "wr-to-illustrate"
+  },
+  {
+    "phrase": "Take… for instance.",
+    "function": "example",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Возьмём, к примеру,…",
+    "example": "Take Japan, for instance.",
+    "id": "wr-take-for-instance"
+  },
+  {
+    "phrase": "From my perspective, …",
+    "function": "opinion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "С моей точки зрения…",
+    "example": "From my perspective, the benefits outweigh the drawbacks.",
+    "id": "wr-from-my-perspective"
+  },
+  {
+    "phrase": "I would argue that…",
+    "function": "opinion",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Я бы утверждал, что…",
+    "example": "I would argue that education should be free for everyone.",
+    "id": "wr-i-would-argue-that"
+  },
+  {
+    "phrase": "I am firmly convinced that…",
+    "function": "opinion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "letter"
+    ],
+    "ru": "Я твёрдо убеждён, что…",
+    "example": "I am firmly convinced that sport should be compulsory.",
+    "id": "wr-i-am-firmly-convinced-that"
+  },
+  {
+    "phrase": "It strikes me that…",
+    "function": "opinion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Мне кажется / Меня поражает, что…",
+    "example": "It strikes me that we rarely question advertising.",
+    "id": "wr-it-strikes-me-that"
+  },
+  {
+    "phrase": "…outweigh…",
+    "function": "opinion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "…перевешивают…",
+    "example": "In my view, the advantages far outweigh the disadvantages.",
+    "note": "Must-have для essay с двумя сторонами.",
+    "id": "wr-outweigh"
+  },
+  {
+    "phrase": "Admittedly, …",
+    "function": "concession",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Надо признать…",
+    "example": "Admittedly, online courses lack face-to-face contact.",
+    "id": "wr-admittedly"
+  },
+  {
+    "phrase": "Granted, …, but…",
+    "function": "concession",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Допустим…, но…",
+    "example": "Granted, it's expensive, but it lasts for years.",
+    "id": "wr-granted-but"
+  },
+  {
+    "phrase": "Critics might argue that…, yet…",
+    "function": "concession",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Критики могут возразить, что…, однако…",
+    "example": "Critics might argue that games are a waste of time, yet many develop problem-solving skills.",
+    "id": "wr-critics-might-argue-that-yet"
+  },
+  {
+    "phrase": "To a certain extent, …",
+    "function": "hedging",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "В определённой степени…",
+    "example": "To a certain extent, I agree with this statement.",
+    "id": "wr-to-a-certain-extent"
+  },
+  {
+    "phrase": "It could be argued that…",
+    "function": "hedging",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Можно утверждать, что…",
+    "example": "It could be argued that social media has improved democracy.",
+    "id": "wr-it-could-be-argued-that"
+  },
+  {
+    "phrase": "It is worth noting that…",
+    "function": "emphasis",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Стоит отметить, что…",
+    "example": "It is worth noting that the study involved only 100 people.",
+    "id": "wr-it-is-worth-noting-that"
+  },
+  {
+    "phrase": "Crucially, …",
+    "function": "emphasis",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Что особенно важно…",
+    "example": "Crucially, the scheme costs nothing to join.",
+    "id": "wr-crucially"
+  },
+  {
+    "phrase": "Above all, …",
+    "function": "emphasis",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Прежде всего / Главное…",
+    "example": "Above all, the city needs more green spaces.",
+    "id": "wr-above-all"
+  },
+  {
+    "phrase": "All things considered, …",
+    "function": "conclusion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Учитывая всё вышесказанное…",
+    "example": "All things considered, I believe the change would be positive.",
+    "id": "wr-all-things-considered"
+  },
+  {
+    "phrase": "On balance, …",
+    "function": "conclusion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "В целом / Взвесив всё…",
+    "example": "On balance, the advantages seem to outweigh the risks.",
+    "id": "wr-on-balance"
+  },
+  {
+    "phrase": "Taking everything into account, …",
+    "function": "conclusion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Принимая всё во внимание…",
+    "example": "Taking everything into account, public transport is the better option.",
+    "id": "wr-taking-everything-into-account"
+  },
+  {
+    "phrase": "Ultimately, …",
+    "function": "conclusion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "В конечном счёте…",
+    "example": "Ultimately, it is up to each individual to decide.",
+    "id": "wr-ultimately"
+  },
+  {
+    "phrase": "So, next time you…, why not…?",
+    "function": "conclusion",
+    "register": "informal",
+    "tasks": [
+      "article"
+    ],
+    "ru": "Так что в следующий раз, когда…, почему бы не…?",
+    "example": "So, next time you're bored, why not pick up a book?",
+    "id": "wr-so-next-time-you-why-not"
+  },
+  {
+    "phrase": "Never before has / have…",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "article"
+    ],
+    "ru": "Никогда прежде не…",
+    "example": "Never before has information been so easy to access.",
+    "note": "Инверсия: вспомогательный глагол ПЕРЕД подлежащим.",
+    "id": "wr-never-before-has-have"
+  },
+  {
+    "phrase": "Not only does… but…",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "article"
+    ],
+    "ru": "Не только…, но и…",
+    "example": "Not only does cycling save money, but it also keeps you fit.",
+    "id": "wr-not-only-does-but"
+  },
+  {
+    "phrase": "Rarely do we…",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "article"
+    ],
+    "ru": "Редко мы…",
+    "example": "Rarely do we stop to think about where our food comes from.",
+    "id": "wr-rarely-do-we"
+  },
+  {
+    "phrase": "Only by… can we…",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Только… мы сможем…",
+    "example": "Only by working together can we solve this problem.",
+    "id": "wr-only-by-can-we"
+  },
+  {
+    "phrase": "Under no circumstances should…",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay",
+      "report"
+    ],
+    "ru": "Ни при каких обстоятельствах не следует…",
+    "example": "Under no circumstances should students be punished for asking questions.",
+    "id": "wr-under-no-circumstances-should"
+  },
+  {
+    "phrase": "Little did I know that…",
+    "function": "inversion",
+    "register": "neutral",
+    "tasks": [
+      "article",
+      "review"
+    ],
+    "ru": "Я и не подозревал, что…",
+    "example": "Little did I know that this trip would change my life.",
+    "note": "Идеально для story/article.",
+    "id": "wr-little-did-i-know-that"
+  },
+  {
+    "phrase": "Were + subject + to…, …",
+    "function": "inversion",
+    "register": "formal",
+    "tasks": [
+      "essay"
+    ],
+    "ru": "Если бы… (условие без if)",
+    "example": "Were the government to ban cars, the air would be cleaner.",
+    "id": "wr-were-subject-to"
+  },
+  {
+    "phrase": "Had I known…, I would have…",
+    "function": "inversion",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Если бы я знал…",
+    "example": "Had I known about the traffic, I would have left earlier.",
+    "id": "wr-had-i-known-i-would-have"
+  },
+  {
+    "phrase": "What… is…",
+    "function": "cleft",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Что действительно… — так это…",
+    "example": "What concerns me most is the lack of green spaces.",
+    "note": "Cleft sentence: выделяет главное.",
+    "id": "wr-what-is"
+  },
+  {
+    "phrase": "It is… that…",
+    "function": "cleft",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Именно… (выделение)",
+    "example": "It is the teachers, not the buildings, that make a good school.",
+    "id": "wr-it-is-that"
+  },
+  {
+    "phrase": "The reason why… is that…",
+    "function": "cleft",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Причина, по которой…, в том, что…",
+    "example": "The reason why I love this album is that every song tells a story.",
+    "id": "wr-the-reason-why-is-that"
+  },
+  {
+    "phrase": "All (that) we need is…",
+    "function": "cleft",
+    "register": "neutral",
+    "tasks": [
+      "essay",
+      "article",
+      "letter",
+      "review",
+      "report"
+    ],
+    "ru": "Всё, что нам нужно, — это…",
+    "example": "All we need is a little more patience.",
+    "id": "wr-all-that-we-need-is"
+  },
+  {
+    "phrase": "I am writing to enquire about…",
+    "function": "letter",
+    "register": "formal",
+    "tasks": [
+      "letter"
+    ],
+    "ru": "Пишу, чтобы узнать о…",
+    "example": "I am writing to enquire about the summer course advertised on your website.",
+    "id": "wr-i-am-writing-to-enquire-about"
+  },
+  {
+    "phrase": "I would be grateful if you could…",
+    "function": "letter",
+    "register": "formal",
+    "tasks": [
+      "letter"
+    ],
+    "ru": "Был бы признателен, если бы вы…",
+    "example": "I would be grateful if you could send me further details.",
+    "id": "wr-i-would-be-grateful-if-you-could"
+  },
+  {
+    "phrase": "I look forward to hearing from you.",
+    "function": "letter",
+    "register": "formal",
+    "tasks": [
+      "letter"
+    ],
+    "ru": "С нетерпением жду вашего ответа.",
+    "example": "I look forward to hearing from you. Yours faithfully, …",
+    "note": "Dear Sir/Madam → Yours faithfully; Dear Mr Smith → Yours sincerely.",
+    "id": "wr-i-look-forward-to-hearing-from-you"
+  },
+  {
+    "phrase": "It was great to hear from you!",
+    "function": "letter",
+    "register": "informal",
+    "tasks": [
+      "letter"
+    ],
+    "ru": "Был рад получить от тебя весточку!",
+    "example": "It was great to hear from you — sorry I took so long to reply.",
+    "id": "wr-it-was-great-to-hear-from-you"
+  },
+  {
+    "phrase": "I wholeheartedly recommend…",
+    "function": "review",
+    "register": "neutral",
+    "tasks": [
+      "review"
+    ],
+    "ru": "Искренне рекомендую…",
+    "example": "I wholeheartedly recommend this album to anyone who loves guitar music.",
+    "id": "wr-i-wholeheartedly-recommend"
+  },
+  {
+    "phrase": "…is well worth + -ing",
+    "function": "review",
+    "register": "neutral",
+    "tasks": [
+      "review",
+      "article"
+    ],
+    "ru": "…определённо стоит…",
+    "example": "The museum is well worth visiting.",
+    "id": "wr-is-well-worth-ing"
+  },
+  {
+    "phrase": "…falls short of expectations",
+    "function": "review",
+    "register": "neutral",
+    "tasks": [
+      "review"
+    ],
+    "ru": "…не оправдывает ожиданий",
+    "example": "Sadly, the sequel falls short of expectations.",
+    "id": "wr-falls-short-of-expectations"
+  },
+  {
+    "phrase": "a must-see / a must-read / a must-have",
+    "function": "review",
+    "register": "informal",
+    "tasks": [
+      "review",
+      "article"
+    ],
+    "ru": "обязательно к просмотру / прочтению",
+    "example": "If you like thrillers, this film is a must-see.",
+    "id": "wr-a-must-see-a-must-read-a-must-have"
+  }
+]

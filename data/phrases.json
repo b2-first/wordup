@@ -1,0 +1,1246 @@
+[
+  {
+    "phrase": "the elephant in the room",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "очевидная проблема, о которой все молчат",
+    "meaning": "an obvious problem nobody wants to talk about",
+    "example": "Let's address the elephant in the room: the budget is far too small.",
+    "id": "p-the-elephant-in-the-room"
+  },
+  {
+    "phrase": "a double-edged sword",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "палка о двух концах",
+    "meaning": "something with both good and bad effects",
+    "example": "Social media is a double-edged sword: it connects us but also isolates us.",
+    "note": "Отлично работает в эссе как вывод.",
+    "id": "p-a-double-edged-sword"
+  },
+  {
+    "phrase": "a blessing in disguise",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "не было бы счастья, да несчастье помогло",
+    "meaning": "something that seems bad at first but turns out good",
+    "example": "Failing that test was a blessing in disguise — it made me study properly.",
+    "id": "p-a-blessing-in-disguise"
+  },
+  {
+    "phrase": "the tip of the iceberg",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "верхушка айсберга",
+    "meaning": "a small visible part of a much bigger problem",
+    "example": "Reported cases are just the tip of the iceberg.",
+    "id": "p-the-tip-of-the-iceberg"
+  },
+  {
+    "phrase": "a drop in the ocean",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "капля в море",
+    "meaning": "an amount too small to make a difference",
+    "example": "The money raised is a drop in the ocean compared to what's needed.",
+    "id": "p-a-drop-in-the-ocean"
+  },
+  {
+    "phrase": "a vicious circle",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "замкнутый круг",
+    "meaning": "a situation where one problem causes another which makes the first worse",
+    "example": "Poor sleep leads to stress, which leads to poor sleep — a vicious circle.",
+    "id": "p-a-vicious-circle"
+  },
+  {
+    "phrase": "a slippery slope",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "скользкая дорожка",
+    "meaning": "a small step that could lead to something much worse",
+    "example": "Banning one website could be a slippery slope towards censorship.",
+    "id": "p-a-slippery-slope"
+  },
+  {
+    "phrase": "a wake-up call",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "тревожный звонок",
+    "meaning": "an event that makes people realise there is a problem",
+    "example": "The floods were a wake-up call for the whole region.",
+    "id": "p-a-wake-up-call"
+  },
+  {
+    "phrase": "a game changer",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "то, что меняет правила игры",
+    "meaning": "something that completely changes a situation",
+    "example": "Electric bikes have been a real game changer for commuters.",
+    "id": "p-a-game-changer"
+  },
+  {
+    "phrase": "a steep learning curve",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сложно на старте, быстро учишься",
+    "meaning": "something that is hard to learn at first",
+    "example": "Starting a new job always involves a steep learning curve.",
+    "id": "p-a-steep-learning-curve"
+  },
+  {
+    "phrase": "a catch-22",
+    "type": "idiom",
+    "level": "C2",
+    "use": "both",
+    "ru": "замкнутый круг, ситуация без выхода",
+    "meaning": "a situation where you can't win because of contradictory rules",
+    "example": "You need experience to get a job, but you need a job to get experience — it's a catch-22.",
+    "id": "p-a-catch-22"
+  },
+  {
+    "phrase": "the jury is still out",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "вопрос пока открыт",
+    "meaning": "people have not decided yet",
+    "example": "The jury is still out on whether AI will create more jobs than it destroys.",
+    "id": "p-the-jury-is-still-out"
+  },
+  {
+    "phrase": "food for thought",
+    "type": "idiom",
+    "level": "B2",
+    "use": "both",
+    "ru": "пища для размышлений",
+    "meaning": "something worth thinking about seriously",
+    "example": "The documentary gave me plenty of food for thought.",
+    "id": "p-food-for-thought"
+  },
+  {
+    "phrase": "by and large",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "в целом",
+    "meaning": "generally, on the whole",
+    "example": "By and large, the experiment was a success.",
+    "id": "p-by-and-large"
+  },
+  {
+    "phrase": "a far cry from",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сильно отличается от",
+    "meaning": "very different from",
+    "example": "Today's phones are a far cry from the ones our parents had.",
+    "id": "p-a-far-cry-from"
+  },
+  {
+    "phrase": "to stand the test of time",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "выдержать проверку временем",
+    "meaning": "to remain popular or useful for a long time",
+    "example": "Dire Straits' music has stood the test of time.",
+    "id": "p-to-stand-the-test-of-time"
+  },
+  {
+    "phrase": "to see the bigger picture",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "видеть картину целиком",
+    "meaning": "to understand the whole situation, not just details",
+    "example": "We need to see the bigger picture instead of focusing on short-term profit.",
+    "id": "p-to-see-the-bigger-picture"
+  },
+  {
+    "phrase": "to sit on the fence",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "занимать нейтральную позицию",
+    "meaning": "to avoid choosing a side",
+    "example": "In an opinion essay, you can't sit on the fence — pick a side.",
+    "id": "p-to-sit-on-the-fence"
+  },
+  {
+    "phrase": "to play devil's advocate",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сыграть адвоката дьявола",
+    "meaning": "to argue the opposite view to test an idea",
+    "example": "Just to play devil's advocate: what if homework actually helps?",
+    "id": "p-to-play-devil-s-advocate"
+  },
+  {
+    "phrase": "to hit the nail on the head",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "попасть в точку",
+    "meaning": "to describe exactly what is causing a situation",
+    "example": "You've hit the nail on the head — the real problem is time.",
+    "id": "p-to-hit-the-nail-on-the-head"
+  },
+  {
+    "phrase": "to think outside the box",
+    "type": "idiom",
+    "level": "B2",
+    "use": "both",
+    "ru": "мыслить нестандартно",
+    "meaning": "to think creatively",
+    "example": "To solve this, we'll need to think outside the box.",
+    "id": "p-to-think-outside-the-box"
+  },
+  {
+    "phrase": "to go the extra mile",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сделать больше, чем требуется",
+    "meaning": "to make more effort than expected",
+    "example": "Good teachers always go the extra mile for their students.",
+    "id": "p-to-go-the-extra-mile"
+  },
+  {
+    "phrase": "to cut corners",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "халтурить, экономить на качестве",
+    "meaning": "to do something badly to save time or money",
+    "example": "The builders cut corners, and the roof started leaking.",
+    "id": "p-to-cut-corners"
+  },
+  {
+    "phrase": "to jump on the bandwagon",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "примкнуть к модному течению",
+    "meaning": "to start doing something because it's popular",
+    "example": "Every brand is jumping on the AI bandwagon.",
+    "id": "p-to-jump-on-the-bandwagon"
+  },
+  {
+    "phrase": "to bite off more than you can chew",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "взять на себя слишком много",
+    "meaning": "to try to do more than you can manage",
+    "example": "With three projects at once, I bit off more than I could chew.",
+    "id": "p-to-bite-off-more-than-you-can-chew"
+  },
+  {
+    "phrase": "to beat around the bush",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "ходить вокруг да около",
+    "meaning": "to avoid saying something directly",
+    "example": "Stop beating around the bush and tell me what happened.",
+    "id": "p-to-beat-around-the-bush"
+  },
+  {
+    "phrase": "to get the ball rolling",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "запустить процесс",
+    "meaning": "to start something",
+    "example": "Let's get the ball rolling — who wants to go first?",
+    "id": "p-to-get-the-ball-rolling"
+  },
+  {
+    "phrase": "to call it a day",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "закругляться на сегодня",
+    "meaning": "to stop working for the day",
+    "example": "We've done enough — let's call it a day.",
+    "id": "p-to-call-it-a-day"
+  },
+  {
+    "phrase": "to have a lot on one's plate",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "быть по горло в делах",
+    "meaning": "to have a lot of work or problems",
+    "example": "I can't help right now, I've got a lot on my plate.",
+    "id": "p-to-have-a-lot-on-one-s-plate"
+  },
+  {
+    "phrase": "to be on the same page",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "понимать друг друга одинаково",
+    "meaning": "to agree about what is happening",
+    "example": "Before we start, let's make sure we're on the same page.",
+    "id": "p-to-be-on-the-same-page"
+  },
+  {
+    "phrase": "to take sth with a pinch of salt",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "относиться скептически",
+    "meaning": "not to completely believe something",
+    "example": "Take online reviews with a pinch of salt.",
+    "id": "p-to-take-sth-with-a-pinch-of-salt"
+  },
+  {
+    "phrase": "to add insult to injury",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "вдобавок ко всему",
+    "meaning": "to make a bad situation even worse",
+    "example": "The flight was delayed and, to add insult to injury, they lost my bag.",
+    "id": "p-to-add-insult-to-injury"
+  },
+  {
+    "phrase": "to kill two birds with one stone",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "убить двух зайцев",
+    "meaning": "to achieve two things with one action",
+    "example": "Cycling to school kills two birds with one stone: exercise and no traffic.",
+    "id": "p-to-kill-two-birds-with-one-stone"
+  },
+  {
+    "phrase": "to be in the same boat",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "быть в одной лодке",
+    "meaning": "to be in the same difficult situation",
+    "example": "Don't worry, we're all in the same boat before exams.",
+    "id": "p-to-be-in-the-same-boat"
+  },
+  {
+    "phrase": "to learn the ropes",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "освоиться, вникнуть",
+    "meaning": "to learn how to do a job",
+    "example": "It took me a few weeks to learn the ropes.",
+    "id": "p-to-learn-the-ropes"
+  },
+  {
+    "phrase": "to miss the boat",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "упустить шанс",
+    "meaning": "to miss an opportunity",
+    "example": "If you don't apply now, you'll miss the boat.",
+    "id": "p-to-miss-the-boat"
+  },
+  {
+    "phrase": "out of the blue",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "как гром среди ясного неба",
+    "meaning": "suddenly and unexpectedly",
+    "example": "He called me out of the blue after five years.",
+    "id": "p-out-of-the-blue"
+  },
+  {
+    "phrase": "once in a blue moon",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "раз в сто лет",
+    "meaning": "very rarely",
+    "example": "I only eat fast food once in a blue moon.",
+    "id": "p-once-in-a-blue-moon"
+  },
+  {
+    "phrase": "to break the ice",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "растопить лёд",
+    "meaning": "to make people feel relaxed at first meeting",
+    "example": "A good joke helps break the ice.",
+    "id": "p-to-break-the-ice"
+  },
+  {
+    "phrase": "to cost an arm and a leg",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "стоить целое состояние",
+    "meaning": "to be very expensive",
+    "example": "That guitar cost an arm and a leg.",
+    "id": "p-to-cost-an-arm-and-a-leg"
+  },
+  {
+    "phrase": "to burn the midnight oil",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "засиживаться допоздна (за работой)",
+    "meaning": "to work late into the night",
+    "example": "I burned the midnight oil before the exam.",
+    "id": "p-to-burn-the-midnight-oil"
+  },
+  {
+    "phrase": "to hit the ground running",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сразу взяться за дело в полную силу",
+    "meaning": "to start something new quickly and successfully",
+    "example": "The new coach hit the ground running.",
+    "id": "p-to-hit-the-ground-running"
+  },
+  {
+    "phrase": "to throw in the towel",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "сдаться",
+    "meaning": "to give up",
+    "example": "Don't throw in the towel after one bad result.",
+    "id": "p-to-throw-in-the-towel"
+  },
+  {
+    "phrase": "to stand one's ground",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "стоять на своём",
+    "meaning": "to refuse to change your opinion",
+    "example": "She stood her ground despite the criticism.",
+    "id": "p-to-stand-one-s-ground"
+  },
+  {
+    "phrase": "the ball is in your court",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "теперь ход за тобой",
+    "meaning": "it's your turn to decide or act",
+    "example": "I've made my offer — the ball is in your court.",
+    "id": "p-the-ball-is-in-your-court"
+  },
+  {
+    "phrase": "easier said than done",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "легче сказать, чем сделать",
+    "meaning": "much harder to do than to talk about",
+    "example": "'Just relax before the exam.' Easier said than done!",
+    "id": "p-easier-said-than-done"
+  },
+  {
+    "phrase": "to read between the lines",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "читать между строк",
+    "meaning": "to understand a hidden meaning",
+    "example": "Reading between the lines, the company is in trouble.",
+    "id": "p-to-read-between-the-lines"
+  },
+  {
+    "phrase": "to keep one's options open",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "не отказываться от вариантов",
+    "meaning": "to avoid making a final decision",
+    "example": "I'm applying to several universities to keep my options open.",
+    "id": "p-to-keep-one-s-options-open"
+  },
+  {
+    "phrase": "to cross that bridge when we come to it",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "будем решать проблемы по мере поступления",
+    "meaning": "to deal with a problem only when it happens",
+    "example": "What if it rains? We'll cross that bridge when we come to it.",
+    "id": "p-to-cross-that-bridge-when-we-come-to-it"
+  },
+  {
+    "phrase": "to give sb the benefit of the doubt",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "поверить на слово, не судить сразу",
+    "meaning": "to believe someone although you're not sure",
+    "example": "Let's give him the benefit of the doubt — maybe he really was ill.",
+    "id": "p-to-give-sb-the-benefit-of-the-doubt"
+  },
+  {
+    "phrase": "to put all your eggs in one basket",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "ставить всё на одну карту",
+    "meaning": "to depend on just one thing",
+    "example": "Investors are told not to put all their eggs in one basket.",
+    "id": "p-to-put-all-your-eggs-in-one-basket"
+  },
+  {
+    "phrase": "to go down the rabbit hole",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "залипнуть, углубиться с головой",
+    "meaning": "to get lost in a topic for a long time",
+    "example": "I went down a YouTube rabbit hole and lost three hours.",
+    "id": "p-to-go-down-the-rabbit-hole"
+  },
+  {
+    "phrase": "the devil is in the details",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "дьявол кроется в деталях",
+    "meaning": "the small details cause the problems",
+    "example": "The plan sounds great, but the devil is in the details.",
+    "id": "p-the-devil-is-in-the-details"
+  },
+  {
+    "phrase": "to move the goalposts",
+    "type": "idiom",
+    "level": "C2",
+    "use": "both",
+    "ru": "менять правила по ходу игры",
+    "meaning": "to change the rules unfairly",
+    "example": "Every time we meet the target, the boss moves the goalposts.",
+    "id": "p-to-move-the-goalposts"
+  },
+  {
+    "phrase": "to have second thoughts",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "засомневаться",
+    "meaning": "to start doubting a decision",
+    "example": "I'm having second thoughts about the trip.",
+    "id": "p-to-have-second-thoughts"
+  },
+  {
+    "phrase": "in a nutshell",
+    "type": "idiom",
+    "level": "B2",
+    "use": "both",
+    "ru": "в двух словах",
+    "meaning": "in a few words",
+    "example": "In a nutshell, the film is about friendship.",
+    "id": "p-in-a-nutshell"
+  },
+  {
+    "phrase": "word of mouth",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сарафанное радио",
+    "meaning": "information passed from person to person",
+    "example": "The café became popular purely through word of mouth.",
+    "id": "p-word-of-mouth"
+  },
+  {
+    "phrase": "par for the course",
+    "type": "idiom",
+    "level": "C2",
+    "use": "speech",
+    "ru": "в порядке вещей (неприятное)",
+    "meaning": "normal, expected (usually bad)",
+    "example": "Delays are par for the course on this route.",
+    "id": "p-par-for-the-course"
+  },
+  {
+    "phrase": "to make ends meet",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "сводить концы с концами",
+    "meaning": "to have just enough money to live",
+    "example": "Many families struggle to make ends meet.",
+    "id": "p-to-make-ends-meet"
+  },
+  {
+    "phrase": "not my cup of tea",
+    "type": "idiom",
+    "level": "B2",
+    "use": "speech",
+    "ru": "не моё",
+    "meaning": "not something I like",
+    "example": "Horror films aren't really my cup of tea.",
+    "id": "p-not-my-cup-of-tea"
+  },
+  {
+    "phrase": "up in the air",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "под вопросом, не решено",
+    "meaning": "uncertain, not decided",
+    "example": "Our summer plans are still up in the air.",
+    "id": "p-up-in-the-air"
+  },
+  {
+    "phrase": "to get carried away",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "увлечься, перестараться",
+    "meaning": "to become too excited and lose control",
+    "example": "I got carried away and bought five albums.",
+    "id": "p-to-get-carried-away"
+  },
+  {
+    "phrase": "to call the shots",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "заправлять, принимать решения",
+    "meaning": "to be in control",
+    "example": "At home, my mum calls the shots.",
+    "id": "p-to-call-the-shots"
+  },
+  {
+    "phrase": "a long shot",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "мало шансов, но попробовать стоит",
+    "meaning": "something unlikely to succeed",
+    "example": "It's a long shot, but I'll apply anyway.",
+    "id": "p-a-long-shot"
+  },
+  {
+    "phrase": "to face the music",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "отвечать за последствия",
+    "meaning": "to accept punishment for what you did",
+    "example": "He broke the window and now he has to face the music.",
+    "id": "p-to-face-the-music"
+  },
+  {
+    "phrase": "to bite the bullet",
+    "type": "idiom",
+    "level": "C1",
+    "use": "speech",
+    "ru": "стиснуть зубы и сделать",
+    "meaning": "to do something unpleasant that you've been avoiding",
+    "example": "I bit the bullet and started my essay.",
+    "id": "p-to-bite-the-bullet"
+  },
+  {
+    "phrase": "the best of both worlds",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "лучшее из двух миров",
+    "meaning": "the advantages of two different things at once",
+    "example": "Hybrid learning offers the best of both worlds.",
+    "id": "p-the-best-of-both-worlds"
+  },
+  {
+    "phrase": "to pave the way for",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "проложить путь для",
+    "meaning": "to make something possible in the future",
+    "example": "These discoveries paved the way for modern medicine.",
+    "note": "Отлично звучит в эссе.",
+    "id": "p-to-pave-the-way-for"
+  },
+  {
+    "phrase": "to come to terms with",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "смириться, принять",
+    "meaning": "to accept a difficult situation",
+    "example": "It took him years to come to terms with the loss.",
+    "id": "p-to-come-to-terms-with"
+  },
+  {
+    "phrase": "to strike a balance",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "найти баланс",
+    "meaning": "to find a middle way between two things",
+    "example": "Teenagers need to strike a balance between study and rest.",
+    "note": "Одна из лучших фраз для эссе.",
+    "id": "p-to-strike-a-balance"
+  },
+  {
+    "phrase": "to be a far-reaching issue",
+    "type": "idiom",
+    "level": "C1",
+    "use": "essay",
+    "ru": "проблема с далеко идущими последствиями",
+    "meaning": "a problem with wide effects",
+    "example": "Climate change is a far-reaching issue that affects every country.",
+    "id": "p-to-be-a-far-reaching-issue"
+  },
+  {
+    "phrase": "to stem the tide of",
+    "type": "idiom",
+    "level": "C2",
+    "use": "essay",
+    "ru": "остановить поток (чего-то плохого)",
+    "meaning": "to stop something bad from increasing",
+    "example": "New laws aim to stem the tide of plastic pollution.",
+    "id": "p-to-stem-the-tide-of"
+  },
+  {
+    "phrase": "to be at a crossroads",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "быть на распутье",
+    "meaning": "to be at a point where an important decision must be made",
+    "example": "After school, many young people find themselves at a crossroads.",
+    "id": "p-to-be-at-a-crossroads"
+  },
+  {
+    "phrase": "to bear the brunt of",
+    "type": "idiom",
+    "level": "C2",
+    "use": "both",
+    "ru": "принять на себя основной удар",
+    "meaning": "to suffer the worst part of something",
+    "example": "Poor countries bear the brunt of climate change.",
+    "id": "p-to-bear-the-brunt-of"
+  },
+  {
+    "phrase": "to fall on deaf ears",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "остаться неуслышанным",
+    "meaning": "to be ignored",
+    "example": "Our complaints fell on deaf ears.",
+    "id": "p-to-fall-on-deaf-ears"
+  },
+  {
+    "phrase": "to scratch the surface",
+    "type": "idiom",
+    "level": "C1",
+    "use": "both",
+    "ru": "лишь слегка коснуться темы",
+    "meaning": "to deal with only a small part of a subject",
+    "example": "This essay only scratches the surface of the problem.",
+    "id": "p-to-scratch-the-surface"
+  },
+  {
+    "phrase": "Here's the thing…",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Дело вот в чём…",
+    "meaning": "used to introduce the most important point",
+    "example": "Here's the thing: I'd love to come, but I have no money.",
+    "id": "p-here-s-the-thing"
+  },
+  {
+    "phrase": "I'm not gonna sugarcoat it.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Не буду приукрашивать.",
+    "meaning": "I'll tell you the unpleasant truth directly",
+    "example": "I'm not gonna sugarcoat it — your essay needs a lot of work.",
+    "id": "p-i-m-not-gonna-sugarcoat-it"
+  },
+  {
+    "phrase": "Fair enough.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Справедливо. / Резонно.",
+    "meaning": "I accept that",
+    "example": "'I'm too tired to go out.' 'Fair enough.'",
+    "id": "p-fair-enough"
+  },
+  {
+    "phrase": "Tell me about it!",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "И не говори!",
+    "meaning": "I completely agree (from my own experience)",
+    "example": "'This homework is endless.' 'Tell me about it!'",
+    "id": "p-tell-me-about-it"
+  },
+  {
+    "phrase": "You can say that again.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Это точно!",
+    "meaning": "I strongly agree",
+    "example": "'It's freezing today.' 'You can say that again.'",
+    "id": "p-you-can-say-that-again"
+  },
+  {
+    "phrase": "That's a bit of a stretch.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Это уже натяжка.",
+    "meaning": "that's an exaggeration / hard to believe",
+    "example": "Calling him a genius is a bit of a stretch.",
+    "id": "p-that-s-a-bit-of-a-stretch"
+  },
+  {
+    "phrase": "It is what it is.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Что есть, то есть.",
+    "meaning": "we have to accept the situation",
+    "example": "We lost the match. It is what it is.",
+    "id": "p-it-is-what-it-is"
+  },
+  {
+    "phrase": "I'll take your word for it.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Поверю тебе на слово.",
+    "meaning": "I believe you without checking",
+    "example": "You say the film is great? I'll take your word for it.",
+    "id": "p-i-ll-take-your-word-for-it"
+  },
+  {
+    "phrase": "Don't get me wrong…",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Пойми меня правильно…",
+    "meaning": "used before a criticism so you don't sound negative",
+    "example": "Don't get me wrong, I like him — he's just always late.",
+    "id": "p-don-t-get-me-wrong"
+  },
+  {
+    "phrase": "Let's not get ahead of ourselves.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Не будем забегать вперёд.",
+    "meaning": "let's not plan too far in advance",
+    "example": "We haven't even got the results — let's not get ahead of ourselves.",
+    "id": "p-let-s-not-get-ahead-of-ourselves"
+  },
+  {
+    "phrase": "I couldn't care less.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Мне абсолютно всё равно.",
+    "meaning": "I don't care at all",
+    "example": "Honestly, I couldn't care less about celebrity gossip.",
+    "note": "Частая ошибка: 'I could care less' — это американский разговорный вариант, лучше говорить couldn't.",
+    "id": "p-i-couldn-t-care-less"
+  },
+  {
+    "phrase": "That's beside the point.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Это к делу не относится.",
+    "meaning": "that's not relevant",
+    "example": "Yes, it's cheap, but that's beside the point.",
+    "id": "p-that-s-beside-the-point"
+  },
+  {
+    "phrase": "You've got a point there.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Тут ты прав.",
+    "meaning": "I accept part of your argument",
+    "example": "Hmm, you've got a point there.",
+    "id": "p-you-ve-got-a-point-there"
+  },
+  {
+    "phrase": "Point taken.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Понял, принято.",
+    "meaning": "I accept your criticism",
+    "example": "'You always interrupt.' 'Point taken.'",
+    "id": "p-point-taken"
+  },
+  {
+    "phrase": "I'm all ears.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Я весь внимание.",
+    "meaning": "I'm ready to listen",
+    "example": "You've got a better idea? I'm all ears.",
+    "id": "p-i-m-all-ears"
+  },
+  {
+    "phrase": "Say no more.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Можешь не продолжать. / Понял.",
+    "meaning": "I understand, no need to explain",
+    "example": "'Free pizza after training.' 'Say no more!'",
+    "id": "p-say-no-more"
+  },
+  {
+    "phrase": "Not gonna lie…",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Не буду врать… / Честно говоря…",
+    "meaning": "honestly",
+    "example": "Not gonna lie, that exam was tougher than I expected.",
+    "id": "p-not-gonna-lie"
+  },
+  {
+    "phrase": "Fingers crossed.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Скрестим пальцы.",
+    "meaning": "I hope it goes well",
+    "example": "Results come out next week — fingers crossed.",
+    "id": "p-fingers-crossed"
+  },
+  {
+    "phrase": "Knock yourself out.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Да пожалуйста, на здоровье.",
+    "meaning": "go ahead, do it as much as you like",
+    "example": "'Can I use your laptop?' 'Knock yourself out.'",
+    "id": "p-knock-yourself-out"
+  },
+  {
+    "phrase": "Suit yourself.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Как хочешь. / Дело твоё.",
+    "meaning": "do what you want (I don't agree)",
+    "example": "You don't want to come? Suit yourself.",
+    "id": "p-suit-yourself"
+  },
+  {
+    "phrase": "Now we're talking!",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Вот это другое дело!",
+    "meaning": "that's a much better offer / idea",
+    "example": "'How about pizza instead?' 'Now we're talking!'",
+    "id": "p-now-we-re-talking"
+  },
+  {
+    "phrase": "What's the catch?",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "В чём подвох?",
+    "meaning": "what's the hidden problem",
+    "example": "A free phone? What's the catch?",
+    "id": "p-what-s-the-catch"
+  },
+  {
+    "phrase": "I'll give it a shot.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Попробую.",
+    "meaning": "I'll try",
+    "example": "I've never surfed before, but I'll give it a shot.",
+    "id": "p-i-ll-give-it-a-shot"
+  },
+  {
+    "phrase": "Better safe than sorry.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Лучше перестраховаться.",
+    "meaning": "it's better to be careful",
+    "example": "Take an umbrella — better safe than sorry.",
+    "id": "p-better-safe-than-sorry"
+  },
+  {
+    "phrase": "That makes two of us.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Я тоже. / Нас таких двое.",
+    "meaning": "I feel the same",
+    "example": "'I'm exhausted.' 'That makes two of us.'",
+    "id": "p-that-makes-two-of-us"
+  },
+  {
+    "phrase": "I stand corrected.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Признаю, был неправ.",
+    "meaning": "I accept that I was wrong",
+    "example": "Oh, it was 1973, not 1975? I stand corrected.",
+    "id": "p-i-stand-corrected"
+  },
+  {
+    "phrase": "It's not rocket science.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Это не бином Ньютона.",
+    "meaning": "it's not difficult",
+    "example": "Just follow the instructions — it's not rocket science.",
+    "id": "p-it-s-not-rocket-science"
+  },
+  {
+    "phrase": "I'll believe it when I see it.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Поверю, когда увижу.",
+    "meaning": "I doubt it will happen",
+    "example": "He says he'll start running every day? I'll believe it when I see it.",
+    "id": "p-i-ll-believe-it-when-i-see-it"
+  },
+  {
+    "phrase": "Let's agree to disagree.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Останемся каждый при своём.",
+    "meaning": "we have different opinions and that's OK",
+    "example": "We'll never agree on this film — let's agree to disagree.",
+    "id": "p-let-s-agree-to-disagree"
+  },
+  {
+    "phrase": "No hard feelings.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Без обид.",
+    "meaning": "I'm not angry with you",
+    "example": "You won fair and square — no hard feelings.",
+    "id": "p-no-hard-feelings"
+  },
+  {
+    "phrase": "That rings a bell.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Что-то знакомое.",
+    "meaning": "that sounds familiar",
+    "example": "Her name rings a bell, but I can't remember where from.",
+    "id": "p-that-rings-a-bell"
+  },
+  {
+    "phrase": "Cut to the chase.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Ближе к делу.",
+    "meaning": "get to the point",
+    "example": "Let's cut to the chase — how much does it cost?",
+    "id": "p-cut-to-the-chase"
+  },
+  {
+    "phrase": "You're telling me!",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Ещё бы! / Кому ты рассказываешь!",
+    "meaning": "I know that very well",
+    "example": "'That test was hard.' 'You're telling me!'",
+    "id": "p-you-re-telling-me"
+  },
+  {
+    "phrase": "Go figure.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Поди пойми. / Вот и разберись.",
+    "meaning": "it's strange and hard to explain",
+    "example": "He studied all night and still failed. Go figure.",
+    "id": "p-go-figure"
+  },
+  {
+    "phrase": "It's a no-brainer.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Тут и думать нечего.",
+    "meaning": "a very easy decision",
+    "example": "Free tickets to the concert? It's a no-brainer.",
+    "id": "p-it-s-a-no-brainer"
+  },
+  {
+    "phrase": "I can't wrap my head around it.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Не могу это уложить в голове.",
+    "meaning": "I can't understand it",
+    "example": "I still can't wrap my head around how big the universe is.",
+    "id": "p-i-can-t-wrap-my-head-around-it"
+  },
+  {
+    "phrase": "Long story short…",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Короче говоря…",
+    "meaning": "to tell it briefly",
+    "example": "Long story short, we missed the train.",
+    "id": "p-long-story-short"
+  },
+  {
+    "phrase": "No pun intended.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Каламбур не намеренный.",
+    "meaning": "said after an accidental joke with words",
+    "example": "The bakery business is on a roll — no pun intended.",
+    "id": "p-no-pun-intended"
+  },
+  {
+    "phrase": "Speak of the devil.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Лёгок на помине.",
+    "meaning": "said when the person you're talking about appears",
+    "example": "Speak of the devil — here's Max now!",
+    "id": "p-speak-of-the-devil"
+  },
+  {
+    "phrase": "I've got your back.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Я тебя прикрою. / Я на твоей стороне.",
+    "meaning": "I'll support you",
+    "example": "Don't worry about the presentation — I've got your back.",
+    "id": "p-i-ve-got-your-back"
+  },
+  {
+    "phrase": "Call it a hunch.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Назови это предчувствием.",
+    "meaning": "it's just a feeling",
+    "example": "I think he'll say yes. Call it a hunch.",
+    "id": "p-call-it-a-hunch"
+  },
+  {
+    "phrase": "Spare me the details.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Избавь меня от подробностей.",
+    "meaning": "don't tell me everything",
+    "example": "You had food poisoning? Spare me the details!",
+    "id": "p-spare-me-the-details"
+  },
+  {
+    "phrase": "That's the spirit!",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Вот это настрой!",
+    "meaning": "that's a good attitude",
+    "example": "'I'll try again tomorrow.' 'That's the spirit!'",
+    "id": "p-that-s-the-spirit"
+  },
+  {
+    "phrase": "Easy does it.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Тише, аккуратнее.",
+    "meaning": "do it slowly and carefully",
+    "example": "Easy does it — that box is heavy.",
+    "id": "p-easy-does-it"
+  },
+  {
+    "phrase": "Make yourself at home.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Чувствуй себя как дома.",
+    "meaning": "relax in my home",
+    "example": "Come in and make yourself at home.",
+    "id": "p-make-yourself-at-home"
+  },
+  {
+    "phrase": "Fair play to you.",
+    "type": "spoken",
+    "level": "C1",
+    "use": "speech",
+    "ru": "Респект, уважаю. (брит.)",
+    "meaning": "well done (British)",
+    "example": "You ran 10 km? Fair play to you!",
+    "id": "p-fair-play-to-you"
+  },
+  {
+    "phrase": "I'm on it.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Уже занимаюсь.",
+    "meaning": "I'm dealing with it",
+    "example": "'Can you book the tickets?' 'I'm on it.'",
+    "id": "p-i-m-on-it"
+  },
+  {
+    "phrase": "My bad.",
+    "type": "spoken",
+    "level": "B2",
+    "use": "speech",
+    "ru": "Моя ошибка, сорян.",
+    "meaning": "it's my fault (informal)",
+    "example": "Oops, I took your seat. My bad.",
+    "id": "p-my-bad"
+  }
+]
