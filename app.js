@@ -267,7 +267,9 @@ PAGES.home = main => {
       <a class="tile" href="#speaking">${px('mic', 22)}<b>Speaking Kit</b><span>${DATA.speaking.length} фраз для устной части</span></a>
       <a class="tile" href="#chal">${px('spark', 22)}<b>Прокачай фразу</b><span>${DATA.challenges.length} простых предложений</span></a>
     </section>
-    ${!isStandalone() && installHidden() ? `<p class="foot"><button class="linkish" data-install-show>Установить WordUp на рабочий стол</button></p>` : ''}`;
+    ${isStandalone() ? '' : !isPhone() && !isIOS()
+      ? `<p class="foot bm">${px('plus', 10)} Добавь WordUp в закладки: <kbd>${/Mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'}</kbd>+<kbd>D</kbd></p>`
+      : installHidden() ? `<p class="foot"><button class="linkish" data-install-show>Установить WordUp на рабочий стол</button></p>` : ''}`;
 };
 
 /* --- catalog (База): compact rows, tap opens the details in place, filters behind one button --- */
@@ -626,6 +628,7 @@ const isPhone = () => matchMedia('(pointer: coarse)').matches;
 const installHidden = () => { try { return !!localStorage.getItem(INSTALL_KEY); } catch { return false; } };
 function installCard(force) {
   if (isStandalone() || (!force && installHidden())) return '';
+  if (!isPhone() && !isIOS()) return ''; // computers: no install card, just a quiet bookmark hint at the bottom
   let how;
   if (installEvt) how = `<button class="btn pri" data-install>${px('plus', 12)} Установить</button>`;
   else if (isIOS()) how = `<ol class="steps"><li>Нажми «Поделиться» <span class="share" aria-hidden="true">${px('up', 10)}</span> внизу экрана</li><li>Выбери «На экран Домой»</li></ol>`;

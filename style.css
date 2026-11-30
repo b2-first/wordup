@@ -477,3 +477,7 @@ html.ios .nav a:active{transform:none}
 html.ios main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 html.ios .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media (min-width:1024px){html.ios main{padding-top:24px}}
+
+/* computers: quiet bookmark hint instead of an install card */
+.foot.bm{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:12px}
+.foot.bm kbd{font:600 11px/1 var(--mono);padding:3px 5px;color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--track)}
