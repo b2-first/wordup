@@ -2,7 +2,7 @@
    Pages: network first (fresh version when online), cache when offline.
    Own files: served from cache at once and refreshed in the background.
    Google Fonts: cache first. Bump VERSION to drop old caches. */
-const VERSION = 'wordup-v2';
+const VERSION = 'wordup-v3';
 const CORE = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './favicon.svg', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',

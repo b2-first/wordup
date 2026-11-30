@@ -150,8 +150,60 @@ const NAV = [['home', 'cal', 'Сегодня'], ['upgrade', 'grid', 'База'],
 const BASE_ROUTES = ['upgrade', 'phrases', 'writing', 'speaking'];
 function renderNav(route) {
   const act = BASE_ROUTES.includes(route) ? 'upgrade' : route === 'today' ? 'home' : route;
-  $('#nav').innerHTML = NAV.map(([r, ic, t]) => `<a href="#${r}" class="${r === act ? 'on' : ''}"${r === act ? ' aria-current="page"' : ''}>${px(ic, 16)}<span>${t}</span></a>`).join('');
+  const nav = $('#nav');
+  if (!nav.dataset.built) { // built once, so the glass lens can glide between tabs
+    nav.innerHTML = '<i class="lens" aria-hidden="true"></i>' + NAV.map(([r, ic, t]) => `<a href="#${r}" data-r="${r}">${px(ic, 16)}<span>${t}</span></a>`).join('');
+    nav.dataset.built = '1';
+  }
+  nav.querySelectorAll('a').forEach(x => { const on = x.dataset.r === act; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  moveLens(true);
 }
+
+/* iOS «Liquid Glass» tab bar: floating glass capsule; the lens glides (with a little jelly) to the active tab,
+   and you can press and slide a finger along the bar like in Telegram — release opens the tab under the finger. */
+function moveLens(animate) {
+  const nav = $('#nav'), lens = nav && $('.lens', nav), on = nav && $('a.on', nav);
+  if (!lens || !on || !document.documentElement.classList.contains('ios')) return;
+  const x = on.offsetLeft, w = on.offsetWidth;
+  const moved = lens.dataset.x !== String(x);
+  lens.style.width = w + 'px'; lens.style.transform = `translateX(${x}px)`; lens.dataset.x = x;
+  if (animate && moved && lens.dataset.ready) { lens.classList.remove('jelly'); void lens.offsetWidth; lens.classList.add('jelly'); }
+  lens.dataset.ready = '1';
+}
+addEventListener('resize', () => moveLens(false));
+(function lensDrag() {
+  const nav = $('#nav'); if (!nav) return;
+  let press = null, dragging = false, swallowClick = false;
+  const items = () => [...nav.querySelectorAll('a')];
+  const nearest = cx => items().reduce((b, a) => { const r = a.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - cx); return d < b.d ? { a, d } : b; }, { a: null, d: 1e9 }).a;
+  nav.addEventListener('pointerdown', e => {
+    if (!document.documentElement.classList.contains('ios') || !e.isPrimary) return;
+    press = { x: e.clientX, id: e.pointerId }; dragging = false;
+    $('.lens', nav)?.classList.add('held');
+  });
+  nav.addEventListener('pointermove', e => {
+    if (!press || e.pointerId !== press.id) return;
+    if (!dragging && Math.abs(e.clientX - press.x) < 6) return;
+    if (!dragging) { dragging = true; try { nav.setPointerCapture(e.pointerId); } catch { } nav.classList.add('dragging'); }
+    const lens = $('.lens', nav), n = nav.getBoundingClientRect(), w = lens.offsetWidth;
+    const x = Math.max(4, Math.min(n.width - w - 4, e.clientX - n.left - w / 2));
+    lens.style.transform = `translateX(${x}px)`;
+    const t = nearest(e.clientX); items().forEach(a => a.classList.toggle('near', a === t));
+  });
+  const end = e => {
+    if (!press || (e && e.pointerId !== press.id)) return;
+    const lens = $('.lens', nav); lens?.classList.remove('held'); nav.classList.remove('dragging');
+    items().forEach(a => a.classList.remove('near'));
+    if (dragging && e && e.type === 'pointerup') {
+      swallowClick = true; setTimeout(() => { swallowClick = false; }, 400);
+      const t = nearest(e.clientX);
+      if (t && !t.classList.contains('on')) location.hash = t.getAttribute('href'); else moveLens(true);
+    } else if (dragging) moveLens(true);
+    press = null; dragging = false;
+  };
+  nav.addEventListener('pointerup', end); nav.addEventListener('pointercancel', end);
+  nav.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
+})();
 /* theme: day (7:00–19:00) = poster, evening/night = terminal.
    The button flips to the other look; a manual pick lasts until the next 7:00/19:00 switch, then auto resumes. */
 const THEME_KEY = 'wordup.theme.v2';
