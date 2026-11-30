@@ -436,6 +436,8 @@ html.theming,html.theming *{transition:background-color .45s var(--ease),color .
   main[data-page="home"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
   main[data-page="home"]>#install,main[data-page="home"]>.tiles,main[data-page="home"]>.foot{grid-column:1/-1}
   main[data-page="home"]>#install:empty{display:none}
+  /* the install card must not sit between «Сегодня» and «Слово дня», or it breaks the pair */
+  main[data-page="home"]>.today{order:1}main[data-page="home"]>.wod{order:2}main[data-page="home"]>#install{order:3}main[data-page="home"]>.tiles{order:4}main[data-page="home"]>.foot{order:5}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   main:is([data-page="upgrade"],[data-page="phrases"],[data-page="writing"],[data-page="speaking"],[data-page="dict"],[data-page="train"],[data-page="chal"],[data-page="today"]){max-width:820px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
