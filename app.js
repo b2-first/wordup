@@ -44,12 +44,10 @@ const px = (name, size = 16, color = 'currentColor') => {
 };
 
 /* ---------- pictures: small «stickers» that make the site feel alive ---------- */
-const PICS = [
-  { src: 'img/cat-nihao.webp', alt: 'Три котика и надпись «nihao»' },
-  { src: 'img/cat-bike.webp', alt: 'Кот едет на старинном велосипеде, надпись «Destination unknown»' },
-  { src: 'img/cat-table.webp', alt: 'Кот за столом с рождественским пудингом и кексами' }
-];
-const sticker = (i, cls = '', tag = 'div') => `<${tag} class="sticker ${cls}"${tag === 'button' ? ' type="button" data-pic aria-label="Следующая картинка"' : ''}><img src="${PICS[i].src}" alt="${PICS[i].alt}" width="400" height="560" decoding="async"></${tag}>`;
+const PICS = [{"src": "img/cat-nihao.webp", "alt": "Три котика и надпись «nihao»", "w": 401, "h": 560}, {"src": "img/cat-bike.webp", "alt": "Кот едет на старинном велосипеде, надпись «Destination unknown»", "w": 438, "h": 560}, {"src": "img/cat-table.webp", "alt": "Кот за столом с рождественским пудингом и кексами", "w": 413, "h": 560}, {"src": "img/kitten-lion.webp", "alt": "Котёнок смотрит в зеркало и видит льва, надпись «lie to yourself»", "w": 447, "h": 447}, {"src": "img/listen-learn.webp", "alt": "Знаки «не говорить» и «тише», надпись «I am talking, listen and learn»", "w": 558, "h": 560}, {"src": "img/ballin.webp", "alt": "Обезьянка в тёмных очках, надпись «to be ballin, you gotta b-all-in»", "w": 236, "h": 295}, {"src": "img/lock-in.webp", "alt": "Две обезьяны в деловых костюмах, надпись «lock in»", "w": 560, "h": 530}, {"src": "img/use-it.webp", "alt": "Мужчина держит мозг, надпись «Use it»", "w": 225, "h": 225}, {"src": "img/bear.webp", "alt": "Медведь смотрит в камеру, надпись «If you feel sad I can eat you»", "w": 460, "h": 515}, {"src": "img/use-ai.webp", "alt": "Мужчина отказывается от мозга, надпись «No thanks I use ai»", "w": 560, "h": 560}, {"src": "img/wizard.webp", "alt": "Волшебник идёт по лесной тропе, надпись «No, I will not be on time»", "w": 560, "h": 560}, {"src": "img/hater.webp", "alt": "Афганская борзая с развевающейся шерстью, надпись «I’m a hater.»", "w": 560, "h": 469}, {"src": "img/lowkey-forgot.webp", "alt": "Задумчивая обезьяна, надпись «When they ask how my day was but I lowkey forgot»", "w": 535, "h": 560}, {"src": "img/just-a-girl.webp", "alt": "Корги в очках у компьютера, надпись «dear professor have we considered I am just a girl»", "w": 560, "h": 448}, {"src": "img/listen-to-him.webp", "alt": "Белая собака на траве и стрелка, надпись «Listen to him»", "w": 560, "h": 359}, {"src": "img/goated.webp", "alt": "Кот и стрелка, надпись «Is he goated?»", "w": 516, "h": 388}, {"src": "img/less-i-know.webp", "alt": "Два кота на камне у моря, надпись «the less I know, the better»", "w": 560, "h": 420}, {"src": "img/moon-kittens.webp", "alt": "Три серых котёнка под луной", "w": 560, "h": 560}, {"src": "img/brrr.webp", "alt": "Белка в снегу, надпись «Brrrrrr…»", "w": 526, "h": 411}, {"src": "img/hedgehog.webp", "alt": "Ёж на клавиатуре, надпись «I have no idea what I’m doing»", "w": 407, "h": 401}, {"src": "img/chipmunk.webp", "alt": "Бурундук в колпаке с будильником", "w": 560, "h": 560}, {"src": "img/doge.webp", "alt": "Доге с крыльями и сердцем, надпись «Much generous, so kind, very heart»", "w": 204, "h": 204}, {"src": "img/thank-you.webp", "alt": "Попугай, надпись «Thank you!»", "w": 236, "h": 289}, {"src": "img/later-nerds.webp", "alt": "Улитка на скейтборде, надпись «Later Nerds»", "w": 560, "h": 511}, {"src": "img/nothing-like-yall.webp", "alt": "Улитка прыгает над другими улитками, надпись «im nothing like yall»", "w": 560, "h": 501}, {"src": "img/pepsi-dog.webp", "alt": "Щенок пьёт газировку через трубочку", "w": 360, "h": 360}, {"src": "img/party-dog.webp", "alt": "Бульдог в праздничном колпаке", "w": 315, "h": 560}];
+const PIC_REWARD = [0, 22, 21, 15, 23, 24], PIC_LOST = [1, 19, 16], PIC_HUNGRY = [2, 8];
+const dayPick = (list, salt) => list[hash(today() + ':' + salt) % list.length];
+const sticker = (i, cls = '', tag = 'div') => `<${tag} class="sticker ${cls}"${tag === 'button' ? ' type="button" data-pic aria-label="Следующая картинка"' : ''}><img src="${PICS[i].src}" alt="${PICS[i].alt}" width="${PICS[i].w}" height="${PICS[i].h}" decoding="async"></${tag}>`;
 let picShift = 0; // taps on the home sticker step through the set
 
 /* ---------- storage ---------- */
@@ -310,7 +308,7 @@ const rowHtml = it => `<div class="ri${inDict(it.id) ? ' in' : ''}" data-id="${e
     <div class="rb"><div class="rbi"></div></div></div>`;
 const groupHtml = (title, sub, rows) => `<section class="grp"><h2>${title}${sub !== '' && sub != null ? ` <small>${sub}</small>` : ''}</h2><div class="rows">${rows}</div></section>`;
 const countLine = n => `<p class="count">${plural(n, 'результат', 'результата', 'результатов')}</p>`;
-const emptyLine = `<div class="empty">${sticker(1, 'mid')}<p><b>Ничего не нашлось.</b> Такого слова пока нет в базе.</p><button type="button" class="btn sm" data-reset>Сбросить поиск и фильтры</button></div>`;
+const emptyLine = `<div class="empty">${sticker(dayPick(PIC_LOST, 'lost'), 'mid')}<p><b>Ничего не нашлось.</b> Такого слова пока нет в базе.</p><button type="button" class="btn sm" data-reset>Сбросить поиск и фильтры</button></div>`;
 
 function catalog(main, sec, o) {
   const active = () => (o.keys || []).filter(k => F[k] !== F_DEFAULT[k]).length;
@@ -461,7 +459,7 @@ PAGES.today = main => {
     onFinish: res => chalStep(main, chal, () => {
       const first = markDayDone();
       const good = res.filter(Boolean).length;
-      main.innerHTML = `<section class="done frame">${sticker(0, 'reward')}<div class="streak">${px('flame', 30, 'var(--warn)')}<b>${curStreak()}</b></div>
+      main.innerHTML = `<section class="done frame">${sticker(dayPick(PIC_REWARD, 'reward'), 'reward')}<div class="streak">${px('flame', 30, 'var(--warn)')}<b>${curStreak()}</b></div>
         <h2>${first ? plural(curStreak(), 'день', 'дня', 'дней') + ' подряд' : 'Отлично, ещё подход'}</h2>
         <p class="lead">${good} из ${res.length} вспомнил${first ? ' · +10 XP за день' : ''}. Завтра будут новые слова и повторение этих.</p>
         <div class="row center"><a class="btn pri" href="#today">${px('play', 14)} Ещё 5 минут</a><a class="btn" href="#home">Готово</a></div></section>`;
@@ -597,7 +595,7 @@ PAGES.dict = main => {
       <button class="btn sm" data-del="${esc(id)}" aria-label="Убрать «${esc(it.en)}» из словаря">${px('trash', 12)}</button>
       <div class="meta"><span class="tag st-${e.status}">${ST[e.status]}</span><span class="boxes" title="Коробка ${e.box} из 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= e.box ? 'f' : ''}"></i>`).join('')}</span><span class="count">${e.status === 'known' ? 'выучено' : e.due <= today() ? 'повторить сегодня' : 'повтор ' + new Date(e.due + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}</span><span class="tag mute">${KIND_LABEL[it.kind]}</span></div></div>`; }).join('')
       : ent.length ? `<p class="empty">Таких слов нет.</p>`
-      : `<div class="empty">${sticker(2, 'mid')}<p><b>Словарь голодный.</b> Покорми его: нажимай «в словарь» на карточках в Базе или пройди «Сегодня», и новые слова попадут сюда сами.</p><a class="btn pri" href="#today">${px('play', 14)} Пройти «Сегодня»</a></div>`;
+      : `<div class="empty">${sticker(dayPick(PIC_HUNGRY, 'hungry'), 'mid')}<p><b>Словарь голодный.</b> Покорми его: нажимай «в словарь» на карточках в Базе или пройди «Сегодня», и новые слова попадут сюда сами.</p><a class="btn pri" href="#today">${px('play', 14)} Пройти «Сегодня»</a></div>`;
   };
   drawList();
   main.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; D.st = b.dataset.st; PAGES.dict(main); });
@@ -659,7 +657,7 @@ addEventListener('appinstalled', () => { installEvt = null; refreshInstall(); to
 document.addEventListener('click', e => {
   if (e.target.closest('[data-theme-btn]')) return toggleTheme();
   const pic = e.target.closest('[data-pic]');
-  if (pic) { picShift++; const i = (hash(today() + ':pic') + picShift) % PICS.length, img = pic.querySelector('img'); img.src = PICS[i].src; img.alt = PICS[i].alt; pic.classList.remove('wiggle'); void pic.offsetWidth; pic.classList.add('wiggle'); return; }
+  if (pic) { picShift++; const i = (hash(today() + ':pic') + picShift) % PICS.length, img = pic.querySelector('img'); img.src = PICS[i].src; img.alt = PICS[i].alt; img.width = PICS[i].w; img.height = PICS[i].h; pic.classList.remove('wiggle'); void pic.offsetWidth; pic.classList.add('wiggle'); return; }
   if (e.target.closest('[data-install]') && installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); ev.userChoice.finally(refreshInstall); return; }
   if (e.target.closest('[data-install-x]')) { try { localStorage.setItem(INSTALL_KEY, today()); } catch { } route(); toast('Установить можно внизу главной'); return; }
   if (e.target.closest('[data-install-show]')) { try { localStorage.removeItem(INSTALL_KEY); } catch { } route(); return; }
